@@ -61,6 +61,7 @@ Instead of "browser pushes directly to core backend," the gateway decouples inge
 ```
 
 ### Why Pull-Based Edge Buffering Beats Direct Webhooks
+
 - **Zero Lead Loss**: Even if your core backend is offline for hours during maintenance, submissions are durably committed to Cloudflare D1 in milliseconds and drained automatically once the backend recovers.
 - **Zero Public Attack Surface on Core**: If your backend runs inside a private VPC or only allows outbound connections, you never need to expose inbound webhook ports to the public internet.
 - **Natural Spike Absorption**: Traffic bursts and bot probes are absorbed or rejected at Cloudflare's edge, while your backend consumes buffered records at its own steady pace.
@@ -108,6 +109,7 @@ CREATE INDEX IF NOT EXISTS idx_buffered_status_lease
 ```
 
 ### 2. State Transitions
+
 - **`pending -> leased`**: On a pull request, the Worker atomically claims up to N rows (e.g., 50) where `status = 'pending'` or `status = 'leased' AND lease_until < now`, setting a **90-second `lease_until`** and a random `lease_token`.
 - **`leased -> acked`**: Only after the core backend commits the record to its primary database (e.g., PostgreSQL) does it call `/internal/ack` with `edge_id` and `lease_token` to mark the row `acked`.
 - **Crash Recovery & Idempotency**: If the backend crashes mid-batch, the 90-second lease expires and the next pull re-delivers the item. The backend enforces a unique constraint on `edge_id` (`ON CONFLICT (edge_id) DO NOTHING`), achieving **at-least-once delivery with end-to-end idempotency**.
@@ -120,7 +122,9 @@ CREATE INDEX IF NOT EXISTS idx_buffered_status_lease
 The `/internal/pull` and `/internal/ack` endpoints between your backend and the Worker must never rely on a bare static Bearer token alone.
 
 ### Canonical Signing Scheme
+
 The backend attaches three headers to every internal request:
+
 - `X-Timestamp`: Current UTC Unix timestamp in seconds
 - `X-Nonce`: Random 16-byte hex string
 - `X-Signature`: HMAC-SHA256 over the canonical request string using a shared `RELAY_SECRET`
@@ -130,6 +134,7 @@ The backend attaches three headers to every internal request:
 ```
 
 The Worker enforces three checks:
+
 1. **Replay Window**: Reject requests where `|now - X-Timestamp| > 300` seconds with `401 Unauthorized`.
 2. **Constant-Time Verification**: Verify the signature via Web Crypto (`crypto.subtle.verify`) to prevent timing side-channels.
 3. **Mutual Response Signing (Recommended)**: Have the Worker sign its JSON pull response with the same `RELAY_SECRET` so the backend can verify payload integrity end-to-end.
@@ -139,7 +144,7 @@ The Worker enforces three checks:
 async function verifyHmacSignature(
   secret: string,
   canonical: string,
-  signatureHex: string,
+  signatureHex: string
 ): Promise<boolean> {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -147,11 +152,11 @@ async function verifyHmacSignature(
     encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["verify"],
+    ["verify"]
   );
 
   const sigBytes = new Uint8Array(
-    signatureHex.match(/.{1,2}/g)?.map((b) => parseInt(b, 16)) ?? [],
+    signatureHex.match(/.{1,2}/g)?.map(b => parseInt(b, 16)) ?? []
   );
 
   return crypto.subtle.verify("HMAC", key, sigBytes, encoder.encode(canonical));
@@ -165,6 +170,7 @@ async function verifyHmacSignature(
 Form fields evolve frequently across landing pages and product lines. Adding a new relational database column for every custom field quickly becomes unmaintainable.
 
 A cleaner pattern is **Fixed Core Columns + Versioned Custom Fields**:
+
 1. **Fixed Core Columns**: Store universal fields (`contact_name`, `email`, `message`, `privacy_consent`) in strongly typed SQL columns for fast indexing and querying.
 2. **Immutable Versioned Schemas**: Publish each form revision as an immutable `form_version` (e.g., `v1`, `v2`) and store `custom_fields` alongside `form_version`.
    - Updating field labels, types, or dropdown options creates a new version without mutating historical submissions, ensuring old records always render with their original field definitions.

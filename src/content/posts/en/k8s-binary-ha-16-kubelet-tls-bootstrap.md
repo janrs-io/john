@@ -12,7 +12,7 @@ description: "Configuring kubelet TLS Bootstrapping with auth-token.csv, bootstr
 > [!TIP]
 > Kubernetes Binary Deployment — `kubelet` TLS Bootstrapping
 
-***
+---
 
 # 1. `kubelet` TLS Bootstrapping
 
@@ -20,6 +20,7 @@ description: "Configuring kubelet TLS Bootstrapping with auth-token.csv, bootstr
 > **Key distinction:** **TLS Bootstrapping** automates issuing and rotating `kubelet`'s **client** certificates (signed by `kube-apiserver`'s CA), whereas manual and self-signed modes in Parts 11 and 15 govern `kubelet`'s **server** certificate.
 
 Official references:
+
 - [Bootstrap Tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/)
 - [TLS Bootstrapping](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/)
 - [Static Token File](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#static-token-file)
@@ -272,7 +273,7 @@ EOF
 kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.yaml
 ```
 
-***
+---
 
 # 2. Summary
 
@@ -280,4 +281,4 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.
 - **CSR Permission**: Without binding `system:node-bootstrapper` to `system:bootstrappers`, `kubelet` passes token auth but fails immediately when submitting its CSR.
 - **Manual / Self-Signed vs. TLS Bootstrap**: Manual and self-signed modes control `kubelet`'s `server` certificate; TLS Bootstrapping manages `kubelet`'s `client` certificate (and optionally rotates `server` certificates via `serverTLSBootstrap: true`).
 
-***
+---

@@ -61,6 +61,7 @@ description: "一套完全通用的静态站/独立站表单接入架构：利�
 ```
 
 ### 为什么选择“边缘缓冲 + 后端拉取”而不是 Worker 直接回调后端？
+
 - **抗后端宕机（Zero Data Loss）**：即便核心后端停机维护数小时，访客提交的表单依然毫秒级落盘在 Cloudflare D1 中，前端始终收到确定的成功响应，后端恢复后自动补拉。
 - **零公网暴露面**：如果核心后端运行在内网、私有云或仅允许出站访问的环境，拉取模式无需把核心业务端口暴露到公网接收 Webhook，安全性大幅提升。
 - **天然削峰**：突发流量或爬虫试探全部在 Cloudflare 边缘节点被拦截或缓冲，后端按自身吞吐能力匀速拉取消费。
@@ -108,6 +109,7 @@ CREATE INDEX IF NOT EXISTS idx_buffered_status_lease
 ```
 
 ### 2. 状态流转机制
+
 - **`pending -> leased`**：后端拉取时，Worker 将最多 N 条（如 50 条）`status = 'pending'` 或 `status = 'leased' AND lease_until < now` 的记录，原子更新为 `leased`，并赋予一个 **90 秒的 `lease_until`** 和随机 `lease_token`。
 - **`leased -> acked`**：后端完成业务逻辑校验并成功写入核心数据库（例如 PostgreSQL）后，携带 `edge_id` 与 `lease_token` 调用 `/internal/ack`，将记录标记为 `acked`。
 - **超时自动重投**：如果后端拉取后在写入数据库前崩溃，90 秒后租约自动过期，下一次拉取会重新分配该消息；后端凭借 `edge_id` 做数据库唯一约束（`ON CONFLICT (edge_id) DO NOTHING`），实现 **At-Least-Once 投递 + 端到端幂等**。
@@ -120,7 +122,9 @@ CREATE INDEX IF NOT EXISTS idx_buffered_status_lease
 由于 Worker 对外提供 `/internal/pull` 与 `/internal/ack` 接口给核心后端调用，这部分内部通道必须具备强鉴权，绝不能仅靠一个静态 Bearer Token 裸奔。
 
 ### 1. 签名构造规范
+
 请求方（核心后端）在每次调用边缘拉取/确认接口时，生成以下 Header：
+
 - `X-Timestamp`：当前 UTC Unix 秒级时间戳
 - `X-Nonce`：随机 16 字节十六进制字符串
 - `X-Signature`：基于共享密钥 `RELAY_SECRET` 计算的 HMAC-SHA256 签名
@@ -132,6 +136,7 @@ CREATE INDEX IF NOT EXISTS idx_buffered_status_lease
 ```
 
 Worker 端收到请求后执行三步校验：
+
 1. **防重放时间窗**：校验 `|now - X-Timestamp| <= 300` 秒，过期请求直接返回 `401`。
 2. **常量时间比对（Timing-Safe Equal）**：使用 `crypto.subtle.verify`（Web Crypto API）校验 HMAC-SHA256 签名，避免时序攻击。
 3. **响应双向签名（可选但推荐）**：Worker 返回拉取数据时，同样用 `RELAY_SECRET` 对响应体签名，确保后端不会收到中间人伪造的虚假表单数据。
@@ -141,7 +146,7 @@ Worker 端收到请求后执行三步校验：
 async function verifyHmacSignature(
   secret: string,
   canonical: string,
-  signatureHex: string,
+  signatureHex: string
 ): Promise<boolean> {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -149,11 +154,11 @@ async function verifyHmacSignature(
     encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["verify"],
+    ["verify"]
   );
 
   const sigBytes = new Uint8Array(
-    signatureHex.match(/.{1,2}/g)?.map((b) => parseInt(b, 16)) ?? [],
+    signatureHex.match(/.{1,2}/g)?.map(b => parseInt(b, 16)) ?? []
   );
 
   return crypto.subtle.verify("HMAC", key, sigBytes, encoder.encode(canonical));
@@ -167,6 +172,7 @@ async function verifyHmacSignature(
 在实际应用中，不同页面或不同时期的表单字段经常变化。如果每加一个字段就给后端数据库 `ALTER TABLE` 加列，很快就会难以维护。
 
 更稳妥的做法是采用**“固定核心列 + 版本化动态字段”**：
+
 1. **固定核心列（强类型）**：`contact_name`、`email`、`message`、`privacy_consent` 等所有表单都必需的字段，在后端数据库中使用强类型列存储，方便索引与检索。
 2. **版本化扩展字段（JSONB + Immutable Schema）**：每个表单发布一个不可变的 `form_version`（例如 `v1`、`v2`），提交载荷里只携带 `form_version` 与 `custom_fields` 键值对。
    - 修改字段名、类型或下拉选项时只递增版本号，**历史数据永远保留当时的 `form_version` 映射**，不会因为新版改了字段定义导致旧数据的展示标签错乱。
@@ -185,5 +191,6 @@ async function verifyHmacSignature(
 ## 总结
 
 **Cloudflare Worker + D1 边缘表单网关**本质上是把“边缘零信任防护”和“轻量级持久化消息队列”结合在一起：
+
 - 对外，它是一层抗刷、限流、与前端框架解耦的统一 HTTPS 入口；
 - 对内，它通过 **D1 缓冲 + 租约锁 + 双向 HMAC 验签 + 幂等 ACK**，保证核心业务系统即便部署在内网或经历短时重启，也不会丢失任何一条有效提交。

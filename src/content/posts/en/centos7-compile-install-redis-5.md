@@ -141,7 +141,7 @@ cat redis.log
 
 You should see startup output similar to:
 
-```shell
+````shell
 8118:C 03 Apr 2021 04:38:52.898 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
 8118:C 03 Apr 2021 04:38:52.898 # Redis version=5.0.9, bits=64, commit=00000000, modified=0, pid=8118, just started
 8118:C 03 Apr 2021 04:38:52.898 # Configuration loaded
@@ -167,4 +167,4 @@ You should see startup output similar to:
 8119:M 03 Apr 2021 04:38:52.902 # Server initialized
 8119:M 03 Apr 2021 04:38:52.902 # WARNING you have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis. To fix this issue run the command 'echo never > /sys/kernel/mm/transparent_hugepage/enabled' as root, and add it to your /etc/rc.local in order to retain the setting after a reboot. Redis must be restarted after THP is disabled.
 8119:M 03 Apr 2021 04:38:52.902 * Ready to accept connections
-```
+````

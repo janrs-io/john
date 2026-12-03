@@ -12,7 +12,7 @@ description: "Verifying kube-controller-manager and kube-scheduler leader electi
 > [!TIP]
 > Kubernetes Binary Deployment — High Availability (HA)
 
-***
+---
 
 > [!WARNING]
 > Cloud providers such as Alibaba Cloud ECS do not support Keepalived multicast/VRRP VIPs. In cloud environments, test Keepalived locally or use Nginx TCP reverse proxying (or a cloud LB) directly. Ensure every Nginx/LB IP and VIP is included in `kube-apiserver`'s `hosts` SAN list!
@@ -284,6 +284,6 @@ Receiving a JSON `401 Unauthorized` response confirms TLS connectivity through N
 
 Simulate a failure by running `systemctl stop nginx` on `k8s-ha-master`: `nginx_heartbeat.sh` exits `1`, `keepalived` enters `FAULT STATE` and releases `172.16.222.110`, and `k8s-ha-backup` automatically claims the VIP so `curl -k https://172.16.222.110:8443/version` keeps working seamlessly.
 
-***
+---
 
 Control-plane high availability is now live.

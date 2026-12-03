@@ -11,7 +11,7 @@ description: "Issuing the kube-scheduler client certificate, creating scheduler.
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `kube-scheduler`
 
-***
+---
 
 # Deploying `kube-scheduler`
 
@@ -205,6 +205,6 @@ systemctl status kube-scheduler
 journalctl -l --no-pager -u kube-scheduler
 ```
 
-***
+---
 
 `kube-scheduler` is now deployed and healthy.

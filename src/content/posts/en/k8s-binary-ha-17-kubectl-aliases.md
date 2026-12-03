@@ -12,7 +12,7 @@ description: "A collection of time-saving bash aliases for kubectl, systemd cont
 > [!TIP]
 > Kubernetes Binary Deployment — Practical Command Aliases
 
-***
+---
 
 # Kubernetes Command Aliases
 

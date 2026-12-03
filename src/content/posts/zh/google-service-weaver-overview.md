@@ -14,7 +14,7 @@ description: "感觉就像永远，总是在什么是更好的之间来来回回
 
 项目GitHub地址：[https://github.com/ServiceWeaver/weaver](https://github.com/ServiceWeaver/weaver "https://github.com/ServiceWeaver/weaver")
 
-*感觉就像永远，总是在什么是更好的之间来来回回：单体还是微服务？*
+_感觉就像永远，总是在什么是更好的之间来来回回：单体还是微服务？_
 
 取决于你问谁，以及他们的经验，你每次都会得到不同的答案。但在大多数情况下，这往往取决于许多因素，如公司的规模，你需要服务的流量有多大，以及提供的产品。
 

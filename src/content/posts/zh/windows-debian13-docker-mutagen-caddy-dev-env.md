@@ -37,6 +37,7 @@ description: "一份完全通用的本地混合开发环境搭建手册：源码
 ```
 
 ### 为什么选这套方案？
+
 1. **源码真源在 Windows，依赖留在 Linux**：Windows 只存干净源码；`node_modules`、`Go mod cache`、数据库数据全部放在 Debian 13 原生 `ext4` 的 Docker Volume 中，既不占 Windows 同步带宽，又能触发 Linux 原生 `inotify` 毫秒级热更新。
 2. **自定义 `.test` 域名 + Caddy 离线 HTTPS，而不是 `IP:端口`**：
    - **浏览器安全上下文**：只有 `localhost` 和 `https://` 属于安全上下文。若用局域网 `http://192.168.x.x:5173`，诸如 `navigator.clipboard.writeText`（剪贴板复制）、`crypto.subtle`、`Secure` Cookie 等现代 Web API 会被浏览器禁用。
@@ -51,6 +52,7 @@ description: "一份完全通用的本地混合开发环境搭建手册：源码
 假设你已经在 VMware Workstation 中安装好了 **Debian 13**，配置好静态局域网 IP（本文示例为 `192.168.200.50`），并已安装官方 **Docker Engine + Docker Compose**。
 
 ### 1. 确保 Docker 开机自启与 `open-vm-tools` 就绪
+
 ```bash
 systemctl enable --now docker
 systemctl is-enabled docker
@@ -61,6 +63,7 @@ systemctl is-active open-vm-tools
 ```
 
 ### 2. 配置 Swap 与 `swappiness`（防止多容器并发编译 OOM）
+
 ```bash
 # 创建 4G Swap 文件（如已存在可跳过）
 fallocate -l 4G /swapfile
@@ -75,7 +78,9 @@ sysctl -p /etc/sysctl.d/99-swappiness.conf
 ```
 
 ### 3. 调高 `inotify` 文件监听上限（关键！）
+
 同时运行 Mutagen、Go `air`、多个 Vite / Astro 开发服务器时，Debian 默认的 `fs.inotify.max_user_instances`（通常仅 `128`）极易耗尽，导致热更新静默失效：
+
 ```bash
 cat <<'EOF' > /etc/sysctl.d/99-inotify.conf
 fs.inotify.max_user_watches=524288
@@ -85,6 +90,7 @@ sysctl -p /etc/sysctl.d/99-inotify.conf
 ```
 
 ### 4. 创建统一栈根目录
+
 ```bash
 mkdir -p /opt/stacks
 ```
@@ -96,6 +102,7 @@ mkdir -p /opt/stacks
 Mutagen 需要在后台长期保持 SSH 隧道同步，必须配置公钥免密登录。在 **Windows PowerShell** 中执行：
 
 ### 1. 检查或生成 `ed25519` 密钥
+
 ```powershell
 if (-not (Test-Path "$env:USERPROFILE\.ssh\id_ed25519.pub")) {
   ssh-keygen -t ed25519 -N '""' -f "$env:USERPROFILE\.ssh\id_ed25519"
@@ -103,13 +110,16 @@ if (-not (Test-Path "$env:USERPROFILE\.ssh\id_ed25519.pub")) {
 ```
 
 ### 2. 上传公钥到 Debian 13
+
 ```powershell
 $pubKey = (Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" -Raw).Trim()
 ssh root@192.168.200.50 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && (grep -qxF '$pubKey' ~/.ssh/authorized_keys || echo '$pubKey' >> ~/.ssh/authorized_keys)"
 ```
 
 ### 3. 配置 SSH 别名（带断线保活）
+
 编辑 `C:\Users\<你的用户名>\.ssh\config`，追加：
+
 ```sshconfig
 Host debian-dev
     HostName 192.168.200.50
@@ -119,6 +129,7 @@ Host debian-dev
     ServerAliveInterval 30
     ServerAliveCountMax 3
 ```
+
 验证免密登录：`ssh -o BatchMode=yes debian-dev "hostname"` 能直接输出主机名即成功。
 
 ---
@@ -132,6 +143,7 @@ Host debian-dev
 Caddy 内置本地私有 CA（`tls internal`），**完全不需要联网或公网域名**即可签发受信任的本地 HTTPS 证书。
 
 在 Debian 13 创建 `/opt/stacks/caddy/compose.yaml`（锁定精确版本，不使用 `:latest`）：
+
 ```yaml
 services:
   caddy:
@@ -159,6 +171,7 @@ networks:
 ```
 
 创建 `/opt/stacks/caddy/Caddyfile`：
+
 ```caddyfile
 dockge.test {
     tls internal
@@ -182,6 +195,7 @@ blog.test {
 ```
 
 启动 Caddy：
+
 ```bash
 cd /opt/stacks/caddy && docker compose up -d
 ```
@@ -209,6 +223,7 @@ cd /opt/stacks/caddy && docker compose up -d
 ### 3. 部署 Dockge 容器管理面板（`/opt/stacks/dockge/`）
 
 创建 `/opt/stacks/dockge/compose.yaml`：
+
 ```yaml
 services:
   dockge:
@@ -232,6 +247,7 @@ networks:
   dev-proxy:
     external: true
 ```
+
 启动：`cd /opt/stacks/dockge && mkdir -p data && docker compose up -d`。
 随后即可在浏览器打开 `https://dockge.test` 创建管理员账号，统一管理 `/opt/stacks/` 下的全部栈与实时日志。
 
@@ -240,6 +256,7 @@ networks:
 将数据库独立成栈，好处是：**重启任何业务前后端时数据库不会跟着重启**，且多个项目可共享同一实例，按 `DATABASE` 隔离，内存占用极低。
 
 创建 `/opt/stacks/postgres/compose.yaml`：
+
 ```yaml
 services:
   postgres:
@@ -270,7 +287,9 @@ networks:
     name: dev-db
     driver: bridge
 ```
+
 启动并创建项目专用库：
+
 ```bash
 cd /opt/stacks/postgres && docker compose up -d
 docker exec dev-postgres createdb -U postgres app_dev
@@ -282,7 +301,9 @@ docker exec dev-postgres createdb -U postgres app_test
 ## 五、Windows 安装 Mutagen 并建立实时单向同步
 
 ### 1. 安装 Mutagen 并加入 `PATH`
+
 从 [mutagen-io/mutagen Releases](https://github.com/mutagen-io/mutagen/releases) 下载 `mutagen_windows_amd64_<version>.tar.gz`（示例 `v0.18.1`），解压到 `C:\Users\<你的用户名>\bin\mutagen\` 并加入用户环境变量 `PATH`：
+
 ```powershell
 $installDir = "$env:USERPROFILE\bin\mutagen"
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
@@ -294,7 +315,9 @@ if ($userPath -notlike "*$installDir*") {
 ```
 
 ### 2. 创建单向同步会话（`one-way-replica`）
+
 先在 Debian 13 创建对应项目目录（如 `/opt/stacks/app-fullstack`、`/opt/stacks/blog-site`），然后在 Windows 执行：
+
 ```powershell
 mutagen daemon start
 
@@ -325,12 +348,16 @@ mutagen sync create "D:\Projects\blog-site" "debian-dev:/opt/stacks/blog-site" `
   --ignore "*.log" `
   --ignore /compose.yaml
 ```
+
 > **重要细节**：
+>
 > 1. 强烈建议使用 `one-way-replica`，确保 **Windows 永远是唯一真源**；同时务必把 Debian 上独立维护的 `/compose.yaml`、`/server/.env` 等加入 `--ignore`，否则 `one-way-replica` 会把 Linux 上多出来的文件删掉。
 > 2. 如果 Go 项目中有类似 `//go:embed all:dist` 的静态嵌入目录，忽略前端构建目录时请写精确路径 `--ignore /web/dist`，不要写全局 `--ignore dist`，以免误忽略后端所需的空占位目录。
 
 ### 3. 配置 Windows 登录自动启动 Mutagen
+
 打开 **任务计划程序 (`taskschd.msc`)** → **创建基本任务**：
+
 - **触发器**：当前用户登录时
 - **操作**：启动程序
   - **程序或脚本**：`C:\Users\<你的用户名>\bin\mutagen\mutagen.exe`
@@ -370,7 +397,9 @@ networks:
   dev-proxy:
     external: true
 ```
+
 同时在项目的 `astro.config.*` 或 `vite.config.*` 中将本地测试域名加入 `server.allowedHosts`（仅影响 `dev` 开发服务器，不影响正式生产构建）：
+
 ```ts
 server: {
   allowedHosts: ['blog.test'],

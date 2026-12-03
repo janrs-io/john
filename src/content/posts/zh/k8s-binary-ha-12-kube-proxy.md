@@ -12,15 +12,12 @@ description: "kube-proxy 主要作为 k8s 的网络代理与负载均衡，只�
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `kube-proxy`
 
-***
+---
 
 # 部署 `kube-proxy`
 
 `kube-proxy` 主要作为 `k8s` 的网络代理与负载均衡，只负责定时通过 `kube-apiserver` 从 `etcd` 数据库获取 `service`
 的信息来做创建网络代理。
-  
-
-  
 
 同样的，`kube-proxy` 是需要访问 `kube-apiserver` 服务的，这就要求 `kube-apiserver` 需要为其颁发客户端 `client` 证书。
 
@@ -29,9 +26,9 @@ description: "kube-proxy 主要作为 k8s 的网络代理与负载均衡，只�
 ### 1-1.创建 `csr` 请求文件
 
 > [!NOTE]
-> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-proxy`  
+> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-proxy`
 
-> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-proxy`  
+> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-proxy`
 
 > `kube-proxy` 同样作为客户端，不需要设置 `hosts` 参数。
 
@@ -76,14 +73,13 @@ scp /ssl/apiserver-kube-proxy-client*.pem root@172.16.222.231:/etc/kubernetes/pk
 ## 3.创建 `kubeconfig`
 
 > [!NOTE]
-> `kube-proxy` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。  
+> `kube-proxy` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。
 
-> `kubeconfig` 配置文件中会包含了 `kube-scheduler` 的客户端 `client` 证书信息以及身份信息。  
+> `kubeconfig` 配置文件中会包含了 `kube-scheduler` 的客户端 `client` 证书信息以及身份信息。
 
->   
+>
 
 > 由于已经部署了 `master` 高可用，所以设置集群参数的时候指定的参数：`--server` 需要指向 `vip` 地址。
->   
 
 > 也就是前面创建的 `172.16.222.110`，并且端口为 `8443`。
 
@@ -260,6 +256,6 @@ journalctl -l --no-pager  -u kube-proxy
 rm -rvf /var/log/journal/*
 ```
 
-***
+---
 
 ## 至此。`kube-proxy` 组件部署成功。

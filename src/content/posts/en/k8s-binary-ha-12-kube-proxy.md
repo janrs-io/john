@@ -12,7 +12,7 @@ description: "Generating the kube-proxy client certificate, creating kubeconfig 
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `kube-proxy`
 
-***
+---
 
 # Deploying `kube-proxy`
 
@@ -192,6 +192,6 @@ journalctl -l --no-pager -u kube-proxy
 rm -rvf /var/log/journal/*
 ```
 
-***
+---
 
 `kube-proxy` is now running on the worker node.

@@ -12,7 +12,7 @@ description: "之前需要配置一下网络。具体查看官网说明。 下�
 > [!TIP]
 > 二进制部署 `k8s` - `node` 节点部署 `calico`
 
-***
+---
 
 # 部署 `calico`
 
@@ -23,7 +23,6 @@ description: "之前需要配置一下网络。具体查看官网说明。 下�
 
 部署 `calico`
 之前需要配置一下网络。具体查看官网说明。
-  
 
 地址：(https://projectcalico.docs.tigera.io/maintenance/troubleshoot/troubleshooting#configure-networkmanager)
 
@@ -44,13 +43,10 @@ systemctl restart NetworkManager
 
 > [!NOTE]
 > 官方不推荐手动二进制部署。推荐使用 `tigera-operator` 部署。
->   
 
 > 我的是自建群，就按照官方推荐的方式部署。
->   
 
 > 地址：(https://projectcalico.docs.tigera.io/getting-started/kubernetes/self-managed-onprem/onpremises)
->   
 
 > `yaml` 已经复制到我的博客，直接下载就行。
 
@@ -72,7 +68,7 @@ kubectl create -f /etc/kubernetes/init_k8s_config/calico-tigera-operator.yaml
 kubectl get pods -A
 ```
 
-*显示*
+_显示_
 
 ```text
 NAMESPACE          NAME                                       READY   STATUS    RESTARTS       AGE
@@ -86,14 +82,13 @@ tigera-operator    tigera-operator-6dcd98c8ff-f2rw4           1/1     Running   
 
 下载 `yaml` 并部署
 
-````shell
+```shell
 cd /etc/kubernetes/init_k8s_config/ && \
-````
+```
 
 修改网段。修改 `ippool` 的网段为：`10.100.0.0/16`
-  
 
-*官方自带的是 `192.168.0.0/16` 网段。这里使用的是自定义的。*
+_官方自带的是 `192.168.0.0/16` 网段。这里使用的是自定义的。_
 
 ```text
 ...
@@ -122,7 +117,7 @@ kubectl create -f /etc/kubernetes/init_k8s_config/calico-custom-resources.yaml
 kubectl get pods -A
 ```
 
-*显示*
+_显示_
 
 ```text
 NAMESPACE          NAME                                       READY   STATUS    RESTARTS       AGE
@@ -143,13 +138,13 @@ tigera-operator    tigera-operator-6dcd98c8ff-f2rw4           1/1     Running   
 kubectl get nodes
 ```
 
-*显示*
+_显示_
 
 ```text
 NAME         STATUS   ROLES    AGE    VERSION
 k8s-node01   Ready    <none>   108m   v1.23.9
 ```
 
-***
+---
 
 ## 至此。网络插件 `calico` 部署成功。

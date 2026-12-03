@@ -454,7 +454,7 @@ Expected JSON response:
 
 ```json
 {
-    "msg": "response ping msg:best practice and msg from pong service is: response pong msg:request from ping service"
+  "msg": "response ping msg:best practice and msg from pong service is: response pong msg:request from ping service"
 }
 ```
 
@@ -462,4 +462,4 @@ Expected JSON response:
 
 We now have `pingservice` calling `pongservice` over gRPC with Wire dependency injection and `grpc-gateway` HTTP transcoding. In Part 3, we automate CI/CD deployment onto Kubernetes and Istio.
 
-***
+---

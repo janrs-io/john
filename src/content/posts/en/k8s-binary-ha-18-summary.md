@@ -11,7 +11,7 @@ description: "Wrapping up the 18-part Kubernetes binary HA cluster series: key t
 > [!TIP]
 > Kubernetes Binary Deployment — Final Summary
 
-***
+---
 
 # Final Summary
 
@@ -32,6 +32,7 @@ The real challenge in Kubernetes is understanding how its components interact—
 ## 2. `kubelet` Certificate Modes
 
 `kubelet` supports three certificate provisioning approaches:
+
 - **Manual certificates** (explicit `kubeconfig` + `server` cert per node)
 - **Self-signed serving certificates** (automatic `server` cert generation)
 - **TLS Bootstrapping** (automatic `client` and `server` CSR issuance, auto-approval, and certificate rotation)
@@ -45,6 +46,7 @@ Kubernetes does not ship built-in HA for `kube-apiserver`; front it with **Nginx
 ## 4. RBAC Authorization
 
 Kubernetes maps client X.509 certificate fields directly into RBAC identities:
+
 - `CN` -> **User**
 - `O` -> **Group**
 
@@ -54,4 +56,4 @@ Built-in cluster roles/identities include `system:kube-controller-manager`, `sys
 
 A `kubeconfig` file bundles cluster endpoint + CA trust, client credentials/certs, and contexts—making it easy to switch between clusters and identities cleanly.
 
-***
+---

@@ -233,9 +233,7 @@ cp -a /usr/local/etc/xray/config.json "/usr/local/etc/xray/config.json.bak.$(dat
       },
       {
         "type": "field",
-        "protocol": [
-          "bittorrent"
-        ],
+        "protocol": ["bittorrent"],
         "outboundTag": "blocked"
       }
     ]
@@ -246,6 +244,7 @@ cp -a /usr/local/etc/xray/config.json "/usr/local/etc/xray/config.json.bak.$(dat
 #### 规则拆解与选型权衡
 
 各条规则分别解决对应服务的拦截点：
+
 - **Antigravity**：`full:daily-cloudcode-pa.googleapis.com`（若同时遇到 `cloudcode-pa.googleapis.com` 也可一并保留或由下方的 `domain:googleapis.com` 覆盖）。
 - **Gemini 与开发者接口**：`domain:gemini.google.com`、`domain:ai.google.dev`、`domain:deepmind.google`、`domain:generativelanguage.googleapis.com`。
 - **AI Studio 及其后端**：`domain:aistudio.google.com`、`domain:clients6.google.com`、`domain:makersuite.google.com`。
@@ -253,8 +252,22 @@ cp -a /usr/local/etc/xray/config.json "/usr/local/etc/xray/config.json.bak.$(dat
 - **全量一致性兜底（`geosite:google`）**：确保 `accounts.google.com`、`gstatic.com`、`googleusercontent.com` 等所有 Google 关联域名与上述 AI 服务保持**完全一致的 WARP 出口 IP**，彻底消除因鉴权域名与业务域名 IP 不一致导致的拦截。
 
 > **关于 `geosite:google` 的取舍**：
+>
 > - **保留 `geosite:google`（全量兜底，最彻底）**：适合同时重度使用 NotebookLM、AI Studio、Gemini 等全套服务的场景。需注意两个小影响：① 访问 `www.google.com` 搜索时因 WARP 共享 IP 可能比原生 IP 更容易弹出一次性的图形验证码（reCAPTCHA）；② YouTube、Gmail、Google Drive 等流量也会经过本地 `127.0.0.1:40000`（延迟略微增加，通常感知不明显），但**完全不影响非 Google 网站与服务器上的其他业务**。
 > - **精简模式（按需移除 `geosite:google`）**：如果你只用 Antigravity 或希望 Google 搜索走原生出口，可移除 `geosite:google`，仅保留上面明确列出的业务域名（若需兼容 NotebookLM 登录态，可单独补充 `"domain:accounts.google.com"`）。
+
+### 5.4 重要例外：WARP 出口也可能被拒绝
+
+Cloudflare WARP 提供的是另一组共享出口，并不保证一定能被 Google 判定为受支持地区。不同时间、WARP 出口 IP 段或其 ASN，仍可能触发相同的 `HTTP 400 / User location is not supported for the API use` 错误。因此，在把当前配置视为最终方案前，必须使用相同账号、相同客户端节点和相同测试页面执行 A/B 对照：
+
+1. 先按上述规则，将目标 Google AI 域名路由到 `warp-out`，完成一次真实业务请求。
+2. 如果仍然返回 `User location is not supported for the API use.`，仅将同一组目标域名的 `outboundTag` 改为 `direct`，再次发起真实业务请求。
+3. 如果 `direct` 可以正常使用、`warp-out` 持续失败，说明当前 VPS 的原生出口恰好被 Google 接受，应保留 `direct`，不要为了套用 WARP 方案恢复 `warp-out`。
+4. 反过来，如果 `direct` 被拒绝而 `warp-out` 成功，才应使用前述 WARP 分流方案。
+
+> **注意**：`curl` 对 API 根路径返回 `404` 只表示网络链路可达，不能证明 Google 允许该出口。最终应以 Antigravity 能否正常发起请求，以及 Gemini、AI Studio、NotebookLM 实际能否完成核心操作为准。
+
+`direct` 成功只代表当前服务器出口在测试时被接受，并非所有 VPS 都适用。使用 `geosite:google` 时，应让账号登录、鉴权资源与 AI API 保持一致的出口策略，避免同一会话中一部分走 WARP、另一部分走原生出口。
 
 ---
 
@@ -296,6 +309,7 @@ systemctl is-active xray warp-svc
 ### 7.1 用无痕窗口未登录测试，区分“网络问题”与“账号锁区”
 
 在无痕窗口、**不登录任何 Google 账号**的情况下直接打开 `https://aistudio.google.com/`、`https://gemini.google.com/` 或 `https://notebooklm.google.com/`：
+
 - **未登录时就报错**：说明仍有相关域名未走 WARP 或存在出口 IP 不一致，检查 Xray 配置是否已启用 `geosite:google` 及 `sniffing` 规则，并确认 `xray.service` 与 `warp-svc` 均为 `active`。
 - **未登录时能正常打开落地页，一登录就报错**：说明 **100% 是 Google 账号归属地或资格限制**，调整网络出口无法解决，需核对账号本身设置。
 
@@ -309,6 +323,7 @@ systemctl is-active xray warp-svc
 ### 7.3 检查隐藏的 Google Payments 支付资料冲突
 
 即使主账号已经改区，如果 Google Payments 中仍残留旧国家/地区（如不支持地区）的付款资料，依然会被系统拦截：
+
 1. 访问 [pay.google.com](https://pay.google.com) → **设置（Settings）**；
 2. 检查 **国家/地区（Country/Region）**（若有多个付款资料，需在页面顶部下拉切换逐一核对）；
 3. 若发现旧地区的付款资料，可在页面最底部点击**关闭付款资料**（状态同步通常需要 3~7 天生效）。

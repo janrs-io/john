@@ -71,7 +71,9 @@ const zhHomeStructuredData = JSON.stringify({
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-10 pb-10">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div class="flex items-center gap-5">
           <Image
             src={johnAvatar}
@@ -81,7 +83,9 @@ const zhHomeStructuredData = JSON.stringify({
             class="border-border h-20 w-20 shrink-0 rounded-2xl border object-cover shadow-md sm:h-24 sm:w-24"
           />
           <div>
-            <p class="text-accent mb-1 text-xs font-semibold tracking-widest uppercase">
+            <p
+              class="text-accent mb-1 text-xs font-semibold tracking-widest uppercase"
+            >
               高级软件工程师 · 系统架构师
             </p>
             <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
@@ -91,9 +95,12 @@ const zhHomeStructuredData = JSON.stringify({
         </div>
       </div>
 
-      <p class="text-foreground/90 mt-6 max-w-3xl text-base leading-relaxed sm:text-lg">
-        10+ 年软件工程与系统架构经验——专注于高并发 Go 后端服务、裸金属 Kubernetes
-        高可用集群、Linux 底层网络与系统调优，以及现代全栈与边缘计算平台（Next.js、React、Astro、PostgreSQL、Cloudflare）。
+      <p
+        class="text-foreground/90 mt-6 max-w-3xl text-base leading-relaxed sm:text-lg"
+      >
+        10+ 年软件工程与系统架构经验——专注于高并发 Go 后端服务、裸金属
+        Kubernetes 高可用集群、Linux
+        底层网络与系统调优，以及现代全栈与边缘计算平台（Next.js、React、Astro、PostgreSQL、Cloudflare）。
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -114,7 +121,7 @@ const zhHomeStructuredData = JSON.stringify({
 
       {
         socials.length > 0 && (
-          <div class="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <div class="text-muted-foreground mt-6 flex items-center gap-2 text-sm">
             <span class="whitespace-nowrap">{t.home.socialLinks}：</span>
             <Socials />
           </div>
@@ -130,22 +137,32 @@ const zhHomeStructuredData = JSON.stringify({
         </span>
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
           <h3 class="text-base font-semibold">后端与高并发架构</h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Go（Gin、gRPC、pgx、sqlc）、PostgreSQL、动态 RBAC 与行级权限隔离、乐观锁/原子锁、Single-Flight 请求合并与单二进制交付。
+            Go（Gin、gRPC、pgx、sqlc）、PostgreSQL、动态 RBAC
+            与行级权限隔离、乐观锁/原子锁、Single-Flight
+            请求合并与单二进制交付。
           </p>
         </div>
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
           <h3 class="text-base font-semibold">云原生与 Linux 基础设施</h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            裸金属二进制部署 Kubernetes 高可用集群、Istio 服务网格、Linux 内核与 epoll 网络调优、Docker 及自托管运维体系。
+            裸金属二进制部署 Kubernetes 高可用集群、Istio 服务网格、Linux 内核与
+            epoll 网络调优、Docker 及自托管运维体系。
           </p>
         </div>
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
           <h3 class="text-base font-semibold">现代全栈与边缘系统</h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Next.js、React、TypeScript、Astro、Tailwind CSS、Cloudflare Pages / Workers / D1 / R2、多语言 i18n/SEO 与企业级系统集成。
+            Next.js、React、TypeScript、Astro、Tailwind CSS、Cloudflare Pages /
+            Workers / D1 / R2、多语言 i18n/SEO 与企业级系统集成。
           </p>
         </div>
       </div>

@@ -20,7 +20,14 @@ const capabilities = [
   },
   {
     title: "云原生、Kubernetes 与自托管基础设施",
-    tags: ["Kubernetes HA", "Istio", "Docker Compose", "Coolify", "pgvector", "Linux / epoll"],
+    tags: [
+      "Kubernetes HA",
+      "Istio",
+      "Docker Compose",
+      "Coolify",
+      "pgvector",
+      "Linux / epoll",
+    ],
     points: [
       "裸金属二进制部署 Kubernetes 高可用集群全栈实战（Control Plane HA、etcd、Calico、CoreDNS、TLS Bootstrap 与 Istio 服务网格）。",
       "基于 Coolify 与 Docker Compose 的多栈生产级自托管架构：跨栈内网隔离（数据库/Redis 零宿主机端口暴露）、PostgreSQL 17 + pgvector、MariaDB 与 Cloudflare R2 自动异地备份。",
@@ -29,7 +36,14 @@ const capabilities = [
   },
   {
     title: "现代全栈与边缘计算平台",
-    tags: ["Next.js", "React", "Astro", "TypeScript", "Tailwind CSS", "Cloudflare"],
+    tags: [
+      "Next.js",
+      "React",
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare",
+    ],
     points: [
       "使用 Next.js（App Router）、React、Astro 与 Drizzle ORM 构建现代全栈 Web 平台，并配套自动化并发与 E2E 测试。",
       "基于 Cloudflare Pages、Workers、D1 与 R2 对象存储/CDN 构建全球低延迟边缘原生应用。",
@@ -66,10 +80,7 @@ const zhProfileStructuredData = JSON.stringify({
 }).replace(/</g, "\\u003c");
 ---
 
-<Layout
-  title="关于我 | 杨建勇"
-  description={zhAboutDesc}
->
+<Layout title="关于我 | 杨建勇" description={zhAboutDesc}>
   <Fragment slot="head">
     <script
       type="application/ld+json"
@@ -82,15 +93,19 @@ const zhProfileStructuredData = JSON.stringify({
   <Breadcrumb />
 
   <Main pageTitle="关于我">
-    <section class="border-border mt-4 grid gap-10 border-b pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+    <section
+      class="border-border mt-4 grid gap-10 border-b pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+    >
       <div class="space-y-5">
         <p class="text-accent text-xs font-semibold tracking-widest uppercase">
           10+ 年工程经验 · 高级软件工程师 &amp; 系统架构师
         </p>
 
         <p class="text-foreground/95 text-base leading-relaxed sm:text-lg">
-          你好，我是<strong>杨建勇</strong>。过去十余年里，我长期在一线设计、开发并运维生产级软件系统——涵盖底层
-          Linux 内核网络与裸金属 Kubernetes 高可用集群，到高并发 Go 后端服务以及面向全球的现代全栈与边缘 Web 平台。
+          你好，我是<strong>杨建勇</strong
+          >。过去十余年里，我长期在一线设计、开发并运维生产级软件系统——涵盖底层
+          Linux 内核网络与裸金属 Kubernetes 高可用集群，到高并发 Go
+          后端服务以及面向全球的现代全栈与边缘 Web 平台。
         </p>
 
         <p class="text-muted-foreground text-base leading-relaxed">
@@ -103,18 +118,28 @@ const zhProfileStructuredData = JSON.stringify({
             <div class="text-muted-foreground mt-0.5 text-xs">年工程经验</div>
           </div>
           <div class="border-border bg-muted/50 rounded-xl border p-3.5">
-            <div class="text-accent text-xl font-bold sm:text-2xl">Go &amp; K8s</div>
-            <div class="text-muted-foreground mt-0.5 text-xs">核心后端与底座</div>
+            <div class="text-accent text-xl font-bold sm:text-2xl">
+              Go &amp; K8s
+            </div>
+            <div class="text-muted-foreground mt-0.5 text-xs">
+              核心后端与底座
+            </div>
           </div>
           <div class="border-border bg-muted/50 rounded-xl border p-3.5">
-            <div class="text-accent text-xl font-bold sm:text-2xl">Full-Stack</div>
-            <div class="text-muted-foreground mt-0.5 text-xs">Next.js / Astro / Edge</div>
+            <div class="text-accent text-xl font-bold sm:text-2xl">
+              Full-Stack
+            </div>
+            <div class="text-muted-foreground mt-0.5 text-xs">
+              Next.js / Astro / Edge
+            </div>
           </div>
         </div>
       </div>
 
       <div class="mx-auto w-full max-w-sm lg:max-w-none">
-        <div class="border-border bg-muted/30 overflow-hidden rounded-2xl border p-2 shadow-sm">
+        <div
+          class="border-border bg-muted/30 overflow-hidden rounded-2xl border p-2 shadow-sm"
+        >
           <Image
             src={johnAbout}
             alt="John Yang"
@@ -135,35 +160,42 @@ const zhProfileStructuredData = JSON.stringify({
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
-        {capabilities.map(cap => (
-          <div class="border-border bg-muted/30 flex flex-col justify-between rounded-2xl border p-6 transition hover:border-accent/40">
-            <div>
-              <h3 class="text-lg font-semibold tracking-tight">{cap.title}</h3>
-              <ul class="text-foreground/85 mt-3 space-y-2 text-sm leading-relaxed">
-                {cap.points.map(point => (
-                  <li class="flex gap-2">
-                    <span class="text-accent mt-1 shrink-0 text-xs">●</span>
-                    <span>{point}</span>
-                  </li>
+        {
+          capabilities.map(cap => (
+            <div class="border-border bg-muted/30 hover:border-accent/40 flex flex-col justify-between rounded-2xl border p-6 transition">
+              <div>
+                <h3 class="text-lg font-semibold tracking-tight">
+                  {cap.title}
+                </h3>
+                <ul class="text-foreground/85 mt-3 space-y-2 text-sm leading-relaxed">
+                  {cap.points.map(point => (
+                    <li class="flex gap-2">
+                      <span class="text-accent mt-1 shrink-0 text-xs">●</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="border-border/60 mt-5 flex flex-wrap gap-1.5 border-t pt-3">
+                {cap.tags.map(tag => (
+                  <span class="bg-background border-border text-muted-foreground rounded-md border px-2 py-0.5 text-xs font-medium">
+                    {tag}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-border/60">
-              {cap.tags.map(tag => (
-                <span class="bg-background border-border text-muted-foreground rounded-md border px-2 py-0.5 text-xs font-medium">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </section>
 
     <section class="border-border bg-muted/40 rounded-2xl border p-6 sm:p-8">
       <h2 class="text-xl font-bold tracking-tight">交流与合作</h2>
-      <p class="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed sm:text-base">
-        欢迎围绕 Go 高并发系统、Kubernetes / Istio 架构、现代全栈与边缘平台工程进行技术交流。你可以通过{" "}
+      <p
+        class="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed sm:text-base"
+      >
+        欢迎围绕 Go 高并发系统、Kubernetes / Istio
+        架构、现代全栈与边缘平台工程进行技术交流。你可以通过{" "}
         <a
           href="https://github.com/janrs-io"
           target="_blank"

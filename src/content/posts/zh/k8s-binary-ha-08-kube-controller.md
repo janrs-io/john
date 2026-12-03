@@ -11,18 +11,14 @@ description: "kube-controller-mangae 作为 kube-apiserver 的控制器，需要
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `kube-controller-manager`
 
-***
+---
 
 # 部署 `kube-controll-manager`
 
 `kube-controller-mangae` 作为 `kube-apiserver` 的控制器，需要访问 `kube-apiserver` 的服务，所以需要 `kube-apiserver`
 的 `ca` 机构为其签发客户端 `client` 证书。
-  
-
-  
 
 这里 `kube-controller` 部署在 `kube-apiserver` 的服务器上，不单独部署。
-  
 
 `ip` 设置成 `kube-apiserver` 的一样的就行。
 
@@ -31,12 +27,12 @@ description: "kube-controller-mangae 作为 kube-apiserver 的控制器，需要
 ### 1-1.创建 `csr` 请求文件
 
 > [!NOTE]
-> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-controller-manager`  
+> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-controller-manager`
 
-> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-controller-manager`  
+> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-controller-manager`
 
 > `kubernetes` 内置的 `ClusterRoleBindings` 中，`system:kube-controller-manager` 赋予 `kube-controller-manager`
-> 工作所需的权限。  
+> 工作所需的权限。
 
 > `kube-controller-manager` 同样作为客户端，不需要设置 `hosts` 参数。
 
@@ -84,10 +80,8 @@ scp /ssl/apiserver-controller-client*.pem root@172.16.222.123:/etc/kubernetes/pk
 
 > [!NOTE]
 > 二进制安装的 `kube-controller-manager` 没有操作其他命名空间的资源，需要赋予一些权限。
->   
 
 > 这里我直接赋予了最高权限的集群角色：`cluster-admin`，省的再研究需要啥权限了。
->   
 
 > 如果角色权限太大，自行裁剪权限。
 
@@ -112,13 +106,13 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/controller-bind-cluster-admin-c
 ## 3.创建 `kubeconfig`
 
 > [!NOTE]
-> `kube-controller-manager` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。  
+> `kube-controller-manager` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。
 
-> 在 `kubeconfig` 配置文件中会包含了 `kube-controller-manager` 的客户端 `client` 证书信息以及身份信息。  
+> 在 `kubeconfig` 配置文件中会包含了 `kube-controller-manager` 的客户端 `client` 证书信息以及身份信息。
 
->   
+>
 
-> 需要在每台服务器都创建该请求文件。  
+> 需要在每台服务器都创建该请求文件。
 
 > 以下操作在每台 `master` 服务器创建，`ip` 地址设置为本地的 `kube-apiserver` 的服务地址 `ip`。
 
@@ -242,12 +236,10 @@ kubectl config use-context system:kube-controller-manager \
 
 > [!NOTE]
 > 每台 `master` 服务器都要创建。每台服务器的启动配置文件一样。
->   
 
 > 需要注意的是：参数 `--service-cluster-ip-range` 设置的值必须要跟 `kube-apiserver` 设置的一致。
->   
 
->   
+>
 
 > 注意：以下配置中，日志等级设置为：`6` 。产生的日志的速度会非常快。学习部署后可以修改为：`2`。
 
@@ -336,9 +328,10 @@ systemctl start kube-controller-manager
 kubectl get cs
 ```
 
-*显示*
+_显示_
+
 > [!NOTE]
-> 可以看到 `kube-controller-manager` 的 `STATUS` 为 `Healthy`。  
+> 可以看到 `kube-controller-manager` 的 `STATUS` 为 `Healthy`。
 
 > `kube-scheduler` 的状态为 `Unhealthy` 是因为还没部署。接下来开始部署。
 
@@ -380,6 +373,6 @@ systemctl status kube-controller-manager
 journalctl -l --no-pager  -u kube-controller-manager
 ```
 
-***
+---
 
 ## 至此。`kube-controller-manager` 部署成功。

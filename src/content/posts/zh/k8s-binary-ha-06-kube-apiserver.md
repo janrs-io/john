@@ -11,7 +11,7 @@ description: "分发 etcd-ca.pem 密钥给 kube-apiserver 分发 kube-apiserver 
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `kube-apiserver`
 
-***
+---
 
 # 部署 `kube-apiserver`
 
@@ -39,7 +39,7 @@ mkdir -p /var/log/kubernetes/{apiserver/,controller/,scheduler/}
 ### 2-1.创建 `ca` 根证书
 
 > [!NOTE]
-> `ca` 根证书采用 `4096` 位加密。  
+> `ca` 根证书采用 `4096` 位加密。
 
 > 创建证书可以在其他地方生成后再上传，设置好对应的 `ip` 就行。
 
@@ -219,9 +219,8 @@ scp /tmp/kubernetes-server-linux-amd64.tar.gz root@172.16.222.123:/home/
 ```
 
 解压
-  
 
-*到每台 `master` 服务器解压*
+_到每台 `master` 服务器解压_
 
 ```shell
 cd /home/ && \
@@ -229,9 +228,8 @@ tar -zxvf kubernetes-server-linux-amd64.tar.gz
 ```
 
 复制二进制执行文件到 `/usr/local/bin/`
-  
 
-*到每台 `master` 服务器复制*
+_到每台 `master` 服务器复制_
 
 ```shell
 cd /home/kubernetes/server/bin/ && \
@@ -243,12 +241,11 @@ cp kube-apiserver kube-controller-manager kubectl kube-scheduler /usr/local/bin/
 ### 5-1.创建服务启动配置文件
 
 > [!NOTE]
-> 以下操作需要登录到对应的 `master` 服务器操作。  
+> 以下操作需要登录到对应的 `master` 服务器操作。
 
 > 只需要修改配置参数中的 `ip` 地址即可。
->   
 
->   
+>
 
 > 注意：以下配置中，日志等级设置为：`6` 。产生的日志的速度会非常快。学习部署后可以修改为：`2`。
 
@@ -483,7 +480,7 @@ EOF
 ### 5-2.创建服务启动文件
 
 > [!NOTE]
-> 使用 `cat` 命令创建文件时，环境变量参数会丢失。需要在开头的 `EOF` 加上单引号即可。  
+> 使用 `cat` 命令创建文件时，环境变量参数会丢失。需要在开头的 `EOF` 加上单引号即可。
 
 > 在每台 `master` 服务器都要创建。每个启动文件都一样。
 
@@ -549,6 +546,6 @@ journalctl -l --no-pager  -u kube-apiserver
 rm -rvf /var/log/journal/*
 ```
 
-***
+---
 
 ## 至此。`kube-apiserver` 组件部署成功。

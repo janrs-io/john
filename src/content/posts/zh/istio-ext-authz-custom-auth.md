@@ -14,9 +14,9 @@ description: "可以实现基于 redis 的 token 鉴权以及实现 rbac 鉴权�
 
 可以实现基于 `redis` 的 `token` 鉴权以及实现 `rbac` 鉴权。
 
-***
+---
 
-`Istio` 的外部鉴权本质是基于 `Envoy` 实现的，直接看 `Envoy`  的代码，链接地址：[点击自动跳转](https://github.com/envoyproxy/envoy/blob/e98e41a8e168af7acae8079fc0cd68155f699aa3/api/envoy/service/auth/v3/external_auth.proto "点击自动跳转")
+`Istio` 的外部鉴权本质是基于 `Envoy` 实现的，直接看 `Envoy` 的代码，链接地址：[点击自动跳转](https://github.com/envoyproxy/envoy/blob/e98e41a8e168af7acae8079fc0cd68155f699aa3/api/envoy/service/auth/v3/external_auth.proto "点击自动跳转")
 
 `Isio` 官方的 `Demo` 代码，链接：[点击自动跳转](https://github.com/istio/istio/tree/master/samples/extauthz "点击自动跳转")
 
@@ -30,10 +30,10 @@ description: "可以实现基于 redis 的 token 鉴权以及实现 rbac 鉴权�
 
 ```yaml
 extensionProviders:
-    - name: "rgrpc-dev-authz-grpc-provider"
-      envoyExtAuthzGrpc:
-        service: "auth.rgrpc-dev.svc.cluster.local"
-        port: 50051
+  - name: "rgrpc-dev-authz-grpc-provider"
+    envoyExtAuthzGrpc:
+      service: "auth.rgrpc-dev.svc.cluster.local"
+      port: 50051
 ```
 
 **截图如下**
@@ -223,4 +223,4 @@ spec:
               - api.your-domain.com:31380
 ```
 
-***
+---

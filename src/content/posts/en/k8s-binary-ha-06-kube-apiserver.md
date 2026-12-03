@@ -11,7 +11,7 @@ description: "Generating apiserver CA, server, and etcd client certificates, dis
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `kube-apiserver`
 
-***
+---
 
 # Deploying `kube-apiserver`
 
@@ -364,6 +364,6 @@ journalctl -l --no-pager -u kube-apiserver
 rm -rvf /var/log/journal/*
 ```
 
-***
+---
 
 `kube-apiserver` is now deployed across all three master nodes.

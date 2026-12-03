@@ -69,7 +69,7 @@
     }
 
     a {
-      @apply text-accent hover:opacity-80 wrap-break-word underline decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-accent wrap-break-word underline decoration-dashed underline-offset-4 hover:opacity-80 focus-visible:no-underline;
     }
 
     ul {

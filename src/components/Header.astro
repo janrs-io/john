@@ -28,14 +28,13 @@ const pathWithoutTrailingSlash =
 const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 
 const targetLocale = locale === "zh" ? "en" : "zh";
-const switchTargetPath =
-  currentPath.startsWith("/posts/")
-    ? "posts"
-    : currentPath.startsWith("/tags/")
-      ? "tags"
-      : currentPath === "/"
-        ? ""
-        : currentPath.replace(/^\//, "");
+const switchTargetPath = currentPath.startsWith("/posts/")
+  ? "posts"
+  : currentPath.startsWith("/tags/")
+    ? "tags"
+    : currentPath === "/"
+      ? ""
+      : currentPath.replace(/^\//, "");
 const langSwitchHref = getRelativeLocaleUrl(targetLocale, switchTargetPath);
 const langSwitchLabel = locale === "zh" ? "EN" : "中文";
 

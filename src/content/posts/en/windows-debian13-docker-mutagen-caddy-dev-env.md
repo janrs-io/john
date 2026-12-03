@@ -37,6 +37,7 @@ This guide walks through a **100% offline-capable, auto-starting, live-reloading
 ```
 
 ### Why This Stack?
+
 1. **Source on Windows, Dependencies on Linux**: Windows stores clean source files; `node_modules`, Go module caches, and database volumes live inside Debian 13 native `ext4` Docker volumes, preserving native `inotify` millisecond-level HMR.
 2. **Custom `.test` Domains + Caddy Offline HTTPS instead of `IP:Port`**:
    - **Browser Secure Context**: Browsers only treat `localhost` and `https://` as Secure Contexts. Plain LAN `http://192.168.x.x:5173` disables `navigator.clipboard.writeText`, `crypto.subtle`, and `Secure` cookies.
@@ -51,6 +52,7 @@ This guide walks through a **100% offline-capable, auto-starting, live-reloading
 Assuming you have a Debian 13 VM in VMware Workstation with a static LAN IP (e.g., `192.168.200.50`) and official **Docker Engine + Docker Compose** installed:
 
 ### 1. Enable Docker on Boot & Verify `open-vm-tools`
+
 ```bash
 systemctl enable --now docker
 systemctl is-enabled docker
@@ -61,6 +63,7 @@ systemctl is-active open-vm-tools
 ```
 
 ### 2. Configure Swap & `swappiness`
+
 ```bash
 fallocate -l 4G /swapfile
 chmod 600 /swapfile
@@ -73,7 +76,9 @@ sysctl -p /etc/sysctl.d/99-swappiness.conf
 ```
 
 ### 3. Raise `inotify` Limits (Critical for Multiple Watchers)
+
 Running Mutagen alongside Go `air` and multiple Vite/Astro dev servers quickly exhausts Debian's default `fs.inotify.max_user_instances` (`128`), causing silent HMR failures:
+
 ```bash
 cat <<'EOF' > /etc/sysctl.d/99-inotify.conf
 fs.inotify.max_user_watches=524288
@@ -83,6 +88,7 @@ sysctl -p /etc/sysctl.d/99-inotify.conf
 ```
 
 ### 4. Create the Unified Stacks Directory
+
 ```bash
 mkdir -p /opt/stacks
 ```
@@ -105,6 +111,7 @@ ssh root@192.168.200.50 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/aut
 ```
 
 Add an SSH alias with keepalive to `C:\Users\<Username>\.ssh\config`:
+
 ```sshconfig
 Host debian-dev
     HostName 192.168.200.50
@@ -114,6 +121,7 @@ Host debian-dev
     ServerAliveInterval 30
     ServerAliveCountMax 3
 ```
+
 Verify with `ssh -o BatchMode=yes debian-dev "hostname"`.
 
 ---
@@ -125,6 +133,7 @@ Verify with `ssh -o BatchMode=yes debian-dev "hostname"`.
 Caddy's `tls internal` directive uses an embedded local CA to issue trusted HTTPS certificates **completely offline**.
 
 Create `/opt/stacks/caddy/compose.yaml` (pinning an exact version tag):
+
 ```yaml
 services:
   caddy:
@@ -152,6 +161,7 @@ networks:
 ```
 
 Create `/opt/stacks/caddy/Caddyfile`:
+
 ```caddyfile
 dockge.test {
     tls internal
@@ -175,6 +185,7 @@ blog.test {
 ```
 
 Start Caddy:
+
 ```bash
 cd /opt/stacks/caddy && docker compose up -d
 ```
@@ -200,6 +211,7 @@ cd /opt/stacks/caddy && docker compose up -d
 ### 3. Dockge Container Manager (`/opt/stacks/dockge/`)
 
 Create `/opt/stacks/dockge/compose.yaml`:
+
 ```yaml
 services:
   dockge:
@@ -223,6 +235,7 @@ networks:
   dev-proxy:
     external: true
 ```
+
 Start it with `cd /opt/stacks/dockge && mkdir -p data && docker compose up -d`, then open `https://dockge.test`.
 
 ### 4. Shared PostgreSQL 17 Stack (`/opt/stacks/postgres/`)
@@ -259,7 +272,9 @@ networks:
     name: dev-db
     driver: bridge
 ```
+
 Start and create databases:
+
 ```bash
 cd /opt/stacks/postgres && docker compose up -d
 docker exec dev-postgres createdb -U postgres app_dev
@@ -271,10 +286,13 @@ docker exec dev-postgres createdb -U postgres app_test
 ## 5. Install Mutagen on Windows & Create Sync Sessions
 
 ### 1. Install Mutagen
+
 Download `mutagen_windows_amd64_<version>.tar.gz` (e.g., `v0.18.1`) from [mutagen-io/mutagen Releases](https://github.com/mutagen-io/mutagen/releases), extract to `C:\Users\<Username>\bin\mutagen\`, and add that folder to your user `PATH`.
 
 ### 2. Create `one-way-replica` Sessions
+
 Create the target directories on Debian 13 first, then run on Windows:
+
 ```powershell
 mutagen daemon start
 
@@ -307,11 +325,14 @@ mutagen sync create "D:\Projects\blog-site" "debian-dev:/opt/stacks/blog-site" `
 ```
 
 > **Important**:
+>
 > - Always ignore Debian-specific files (`/compose.yaml`, `/server/.env`, etc.) in `one-way-replica` mode so Mutagen does not delete them on the VM.
 > - If your Go backend uses `//go:embed all:dist`, use a scoped ignore like `--ignore /web/dist` rather than a global `--ignore dist` so placeholder directories in `server/` are preserved.
 
 ### 3. Auto-Start Mutagen on Windows Login
+
 Open **Task Scheduler (`taskschd.msc`)** → **Create Basic Task**:
+
 - **Trigger**: When I log on
 - **Action**: Start a program
   - **Program/script**: `C:\Users\<Username>\bin\mutagen\mutagen.exe`
@@ -351,6 +372,7 @@ networks:
   dev-proxy:
     external: true
 ```
+
 Remember to add `'blog.test'` to `server.allowedHosts` in `astro.config.*` / `vite.config.*` (this only affects the dev server and has zero impact on production builds).
 
 ### Template B: Go (`air` Live Reload) + Dual Vite Frontends (Real API + Demo Mock)

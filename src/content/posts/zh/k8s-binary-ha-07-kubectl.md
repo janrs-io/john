@@ -11,7 +11,7 @@ description: "kubectl 作为 kube-apiserver 的客户端工具，需要访问 ku
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `kubectl`
 
-***
+---
 
 # 部署 `kubectl`
 
@@ -23,14 +23,13 @@ description: "kubectl 作为 kube-apiserver 的客户端工具，需要访问 ku
 ### 1-1.创建 `csr` 请求文件
 
 > [!NOTE]
-> `CN` 参数表示用户名，这里设置为 `k8s` 中设定的 `admin`  
+> `CN` 参数表示用户名，这里设置为 `k8s` 中设定的 `admin`
 
-> `O` 参数表示用户组，这里设置为 `k8s` 中设定的 `system:masters`  
+> `O` 参数表示用户组，这里设置为 `k8s` 中设定的 `system:masters`
 
 > `kubectl` 作为客户端，不需要设置 `hosts` 参数。
->   
 
->   
+>
 
 > `CN` 可以设置其他的，这里设置常用的 `admin` 用户角色就行。不推荐设置成 `cluster-admin` 超级管理员角色。
 
@@ -77,13 +76,13 @@ scp /ssl/apiserver-admin-client*.pem root@172.16.222.123:/etc/kubernetes/pki/api
 ## 2.创建 `kubeconfig`
 
 > [!NOTE]
-> `kubectl` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。  
+> `kubectl` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。
 
-> 在 `kubeconfig` 配置文件中会包含了 `kubectl` 的客户端 `client` 证书信息以及身份信息。  
+> 在 `kubeconfig` 配置文件中会包含了 `kubectl` 的客户端 `client` 证书信息以及身份信息。
 
-> 需要在每台服务器都创建该请求文件。  
+> 需要在每台服务器都创建该请求文件。
 
-> 以下操作在每台 `master` 服务器创建，`ip` 地址设置为本地的 `kube-apiserver` 的服务地址 `ip`。  
+> 以下操作在每台 `master` 服务器创建，`ip` 地址设置为本地的 `kube-apiserver` 的服务地址 `ip`。
 
 > 文件存放目录为：`/etc/kubernetes/kubeconfig/`。
 
@@ -126,9 +125,8 @@ kubectl config use-context kubernetes \
 ```
 
 复制到 `k8s` 默认的引用目录位置
-  
 
-*一般是 `/root/.kube/` 目录*
+_一般是 `/root/.kube/` 目录_
 
 ```shell
 cp /etc/kubernetes/kubeconfig/admin.kubeconfig /root/.kube/config
@@ -173,9 +171,8 @@ kubectl config use-context kubernetes \
 ```
 
 复制到 `k8s` 默认的引用目录位置
-  
 
-*一般是 `/root/.kube/` 目录*
+_一般是 `/root/.kube/` 目录_
 
 ```shell
 cp /etc/kubernetes/kubeconfig/admin.kubeconfig /root/.kube/config
@@ -220,9 +217,8 @@ kubectl config use-context kubernetes \
 ```
 
 复制到 `k8s` 默认的引用目录位置
-  
 
-*一般是 `/root/.kube/` 目录*
+_一般是 `/root/.kube/` 目录_
 
 ```shell
 cp /etc/kubernetes/kubeconfig/admin.kubeconfig /root/.kube/config
@@ -234,9 +230,6 @@ cp /etc/kubernetes/kubeconfig/admin.kubeconfig /root/.kube/config
 > 每台 `master` 服务器配置 `admin.kubeconfig` 都验证一遍。
 
 随便执行 `kubectl` 命令查看是否可以正常访问 `kube-apiserver`
-  
-
-  
 
 查看集群信息
 
@@ -244,7 +237,7 @@ cp /etc/kubernetes/kubeconfig/admin.kubeconfig /root/.kube/config
 kubectl cluster-info
 ```
 
-*显示*
+_显示_
 
 ```text
 Kubernetes control plane is running at https://172.16.222.122:6443
@@ -258,7 +251,7 @@ To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 kubectl get all --all-namespaces
 ```
 
-*显示*
+_显示_
 
 ```text
 NAMESPACE   NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
@@ -269,13 +262,10 @@ default     service/kubernetes   ClusterIP   10.68.0.1    <none>        443/TCP 
 
 > [!NOTE]
 > `kubectl` 很多时候需要查看 `pod` 的日志等其他信息，
->   
 
 > `kubectl` 是通过 `kube-apiserver` 访问 `kubelet` 的服务的。
->   
 
 > `k8s` 有自带的集群角色：`system:kubelet-api-admin` 拥有此权限，需要绑定到 `kubectl` 的用户上。
->   
 
 > `kubectl` 的用户这里设置的是：`kubernetes`。
 
@@ -297,6 +287,6 @@ EOF
 kubectl apply -f /etc/kubernetes/init_k8s_config/allow-kubectl-access-kube-apiserver-kubelet-apis.yaml
 ```
 
-***
+---
 
 ## 至此。`kubectl` 部署成功。

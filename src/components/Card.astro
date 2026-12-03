@@ -15,11 +15,15 @@ const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
 ---
 
 <li class="my-4">
-  <article class="group border-border bg-muted/20 hover:border-accent/40 hover:bg-muted/40 rounded-xl border p-5 transition duration-200">
-    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+  <article
+    class="group border-border bg-muted/20 hover:border-accent/40 hover:bg-muted/40 rounded-xl border p-5 transition duration-200"
+  >
+    <div
+      class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+    >
       <a
         href={postUrl}
-        class="text-foreground group-hover:text-accent focus-visible:text-accent text-lg font-semibold leading-snug tracking-tight transition sm:text-xl"
+        class="text-foreground group-hover:text-accent focus-visible:text-accent text-lg leading-snug font-semibold tracking-tight transition sm:text-xl"
       >
         <Heading transition:name={toTransitionName(id)}>
           {title}
@@ -30,7 +34,9 @@ const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
       </div>
     </div>
 
-    <p class="text-muted-foreground mt-2.5 line-clamp-2 text-sm leading-relaxed sm:text-[15px]">
+    <p
+      class="text-muted-foreground mt-2.5 line-clamp-2 text-sm leading-relaxed sm:text-[15px]"
+    >
       {description}
     </p>
 

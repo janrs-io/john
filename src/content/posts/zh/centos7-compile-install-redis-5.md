@@ -12,6 +12,7 @@ description: "最后出现如下代码表示成功，路径根据自己的环境
 ## CentOS7下编译安装redis-5.0.9
 
 #### **下载redis**
+
 ```shell
 #code start
 
@@ -21,6 +22,7 @@ wget https://download.redis.io/releases/redis-5.0.9.tar.gz
 ```
 
 #### **解压**
+
 ```shell
 #code start
 
@@ -30,6 +32,7 @@ tar -zxvf redis-5.0.9.tar.gz
 ```
 
 #### **安装**
+
 ```shell
 #code start
 
@@ -39,7 +42,9 @@ make && make install
 
 #code end
 ```
+
 最后出现如下代码表示成功，路径根据自己的环境可能不同
+
 ```shell
 #code start
 
@@ -63,8 +68,11 @@ make[1]: Leaving directory `/docker_share/redis-5.0.9/src'
 
 #code end
 ```
+
 #### **配置**
+
 复制配置文件到/etc/下
+
 ```shell
 #code start
 
@@ -74,6 +82,7 @@ cp redis.conf /etc/
 ```
 
 新建日志文件地址
+
 ```shell
 #code start
 
@@ -89,6 +98,7 @@ touch redis.log
 ```
 
 复制redis执行文件到/usr/bin/下
+
 ```shell
 #code start
 
@@ -98,7 +108,9 @@ cp redis-cli redis-benchmark redis-server /usr/bin
 
 #code end
 ```
+
 修改默认配置文件
+
 ```shell
 #code start
 
@@ -121,7 +133,9 @@ requirepass redisPassword
 
 #code end
 ```
+
 #### **设置开机启动**
+
 ```shell
 #code start
 
@@ -149,7 +163,9 @@ WantedBy=multi-user.target
 
 #code end
 ```
+
 #### **设置开机启动并启动redis**
+
 ```shell
 #code start
 
@@ -163,6 +179,7 @@ systemctl start redis
 ```
 
 #### **启动redis**
+
 ```shell
 #code start
 
@@ -172,6 +189,7 @@ systemctl start redis
 ```
 
 #### **查看redis日志**
+
 ```shell
 #code start
 
@@ -183,7 +201,8 @@ cat redis.log
 ```
 
 显示日志内容如下
-```shell
+
+````shell
 #code start
 
 8118:C 03 Apr 2021 04:38:52.898 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
@@ -213,4 +232,4 @@ cat redis.log
 8119:M 03 Apr 2021 04:38:52.902 * Ready to accept connections
 
 #code end
-```
+````

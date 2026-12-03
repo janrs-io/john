@@ -12,7 +12,7 @@ description: "Configuring NetworkManager for Calico, deploying Tigera Operator a
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `calico` CNI
 
-***
+---
 
 # Deploying `calico`
 
@@ -60,17 +60,18 @@ tigera-operator    tigera-operator-6dcd98c8ff-f2rw4           1/1     Running   
 Update `ipPools[0].cidr` in `calico-custom-resources.yaml` to match our cluster Pod CIDR (`10.100.0.0/16`, overriding Calico's default `192.168.0.0/16`):
 
 ```yaml
+
 ...
 spec:
   # Configures Calico networking.
   calicoNetwork:
     # Note: The ipPools section cannot be modified post-install.
     ipPools:
-    - blockSize: 26
-      cidr: 10.100.0.0/16
-      encapsulation: VXLANCrossSubnet
-      natOutgoing: Enabled
-      nodeSelector: all()
+      - blockSize: 26
+        cidr: 10.100.0.0/16
+        encapsulation: VXLANCrossSubnet
+        natOutgoing: Enabled
+        nodeSelector: all()
 ...
 ```
 
@@ -110,6 +111,6 @@ NAME         STATUS   ROLES    AGE    VERSION
 k8s-node01   Ready    <none>   108m   v1.23.9
 ```
 
-***
+---
 
 Calico CNI is now deployed and active.

@@ -69,7 +69,9 @@ const homeStructuredData = JSON.stringify({
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-10 pb-10">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div class="flex items-center gap-5">
           <Image
             src={johnAvatar}
@@ -79,7 +81,9 @@ const homeStructuredData = JSON.stringify({
             class="border-border h-20 w-20 shrink-0 rounded-2xl border object-cover shadow-md sm:h-24 sm:w-24"
           />
           <div>
-            <p class="text-accent mb-1 text-xs font-semibold tracking-widest uppercase">
+            <p
+              class="text-accent mb-1 text-xs font-semibold tracking-widest uppercase"
+            >
               Senior Software Engineer · Junior Architect
             </p>
             <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
@@ -89,11 +93,13 @@ const homeStructuredData = JSON.stringify({
         </div>
       </div>
 
-      <p class="text-foreground/90 mt-6 max-w-3xl text-base leading-relaxed sm:text-lg">
-        10+ years of software engineering and architecture experience — designing
-        high-concurrency Go services, bare-metal Kubernetes HA clusters, Linux
-        systems, and modern full-stack &amp; edge platforms (Next.js, React,
-        Astro, PostgreSQL, Cloudflare).
+      <p
+        class="text-foreground/90 mt-6 max-w-3xl text-base leading-relaxed sm:text-lg"
+      >
+        10+ years of software engineering and architecture experience —
+        designing high-concurrency Go services, bare-metal Kubernetes HA
+        clusters, Linux systems, and modern full-stack &amp; edge platforms
+        (Next.js, React, Astro, PostgreSQL, Cloudflare).
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -114,7 +120,7 @@ const homeStructuredData = JSON.stringify({
 
       {
         socials.length > 0 && (
-          <div class="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <div class="text-muted-foreground mt-6 flex items-center gap-2 text-sm">
             <span class="whitespace-nowrap">{t.home.socialLinks}:</span>
             <Socials />
           </div>
@@ -130,23 +136,33 @@ const homeStructuredData = JSON.stringify({
         </span>
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
-          <h3 class="text-base font-semibold">Backend &amp; High Concurrency</h3>
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
+          <h3 class="text-base font-semibold">
+            Backend &amp; High Concurrency
+          </h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
             Go (Gin, gRPC, pgx, sqlc), PostgreSQL, dynamic RBAC &amp; row-level
             isolation, optimistic/atomic locking, Single-Flight caching, and
             single-binary delivery.
           </p>
         </div>
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
-          <h3 class="text-base font-semibold">Cloud Native &amp; Linux Infra</h3>
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
+          <h3 class="text-base font-semibold">
+            Cloud Native &amp; Linux Infra
+          </h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
             Bare-metal binary Kubernetes HA clusters, Istio, Linux internals
             (epoll, networking &amp; kernel tuning), Docker, and Coolify
             self-hosting.
           </p>
         </div>
-        <div class="border-border bg-muted/40 rounded-xl border p-5 transition hover:border-accent/40">
+        <div
+          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
+        >
           <h3 class="text-base font-semibold">Full-Stack &amp; Edge Systems</h3>
           <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
             Next.js, React, TypeScript, Astro, Tailwind CSS, Cloudflare Pages /

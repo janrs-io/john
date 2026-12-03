@@ -12,7 +12,7 @@ description: "Cluster topology, software versions (Kubernetes 1.23.9, CoreDNS 1.
 > [!TIP]
 > Kubernetes Binary Deployment — Cluster Architecture & Plan
 
-***
+---
 
 # Deployment Plan
 
@@ -35,16 +35,16 @@ description: "Cluster topology, software versions (Kubernetes 1.23.9, CoreDNS 1.
 - 2 servers for `nginx + keepalived` HA load balancing
 - 1 server for the worker `node`
 
-*All hosts are `4 vCPU / 4 GB RAM`:*
+_All hosts are `4 vCPU / 4 GB RAM`:_
 
-| Hostname | OS | Spec | IP Address | Components |
-| --- | --- | --- | --- | --- |
-| `etcd-01` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.111` | `etcd` |
-| `etcd-02` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.112` | `etcd` |
-| `etcd-03` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.113` | `etcd` |
-| `k8s-master-01` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.121` | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
-| `k8s-master-02` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.122` | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
-| `k8s-master-03` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.123` | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
-| `k8s-ha-master` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.201`, VIP `172.16.222.110` | `nginx`, `keepalived` |
-| `k8s-ha-backup` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.202` | `nginx`, `keepalived` |
-| `node` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.231` | `kubelet`, `kube-proxy`, `coredns`, `calico` |
+| Hostname        | OS              | Spec   | IP Address                             | Components                                                    |
+| --------------- | --------------- | ------ | -------------------------------------- | ------------------------------------------------------------- |
+| `etcd-01`       | `AlmaLinux 8.6` | `4c4G` | `172.16.222.111`                       | `etcd`                                                        |
+| `etcd-02`       | `AlmaLinux 8.6` | `4c4G` | `172.16.222.112`                       | `etcd`                                                        |
+| `etcd-03`       | `AlmaLinux 8.6` | `4c4G` | `172.16.222.113`                       | `etcd`                                                        |
+| `k8s-master-01` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.121`                       | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
+| `k8s-master-02` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.122`                       | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
+| `k8s-master-03` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.123`                       | `kube-apiserver`, `kube-controller-manager`, `kube-scheduler` |
+| `k8s-ha-master` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.201`, VIP `172.16.222.110` | `nginx`, `keepalived`                                         |
+| `k8s-ha-backup` | `AlmaLinux 8.6` | `4c4G` | `172.16.222.202`                       | `nginx`, `keepalived`                                         |
+| `node`          | `AlmaLinux 8.6` | `4c4G` | `172.16.222.231`                       | `kubelet`, `kube-proxy`, `coredns`, `calico`                  |

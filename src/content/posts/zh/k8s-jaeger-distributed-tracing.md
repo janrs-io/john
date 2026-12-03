@@ -7,7 +7,7 @@ tags:
   - Kubernetes
   - Observability
   - Jaeger
-description: "作为分布式系统（或任何系统）的一个组成部分，监测基础设施的重要性怎么强调都不过分。监控不仅要跟踪二进制的 \"上升 \"和 \"下降 \"模式，还要参与到复杂的系统行为中。监测基础设施的设置可以让人们深入了解性能、系统健康和长期的行为模式。 这篇文章介绍了监控基础设施的一个方面--分布式跟踪。"
+description: '作为分布式系统（或任何系统）的一个组成部分，监测基础设施的重要性怎么强调都不过分。监控不仅要跟踪二进制的 "上升 "和 "下降 "模式，还要参与到复杂的系统行为中。监测基础设施的设置可以让人们深入了解性能、系统健康和长期的行为模式。 这篇文章介绍了监控基础设施的一个方面--分布式跟踪。'
 ---
 
 作为分布式系统（或任何系统）的一个组成部分，监测基础设施的重要性怎么强调都不过分。监控不仅要跟踪二进制的 "上升 "和 "下降 "模式，还要参与到复杂的系统行为中。监测基础设施的设置可以让人们深入了解性能、系统健康和长期的行为模式。
@@ -22,7 +22,7 @@ Kubernetes已经成为微服务基础设施和部署的事实上的协调器。�
 
 分布式跟踪能够捕获请求，并建立一个从用户请求到数百个服务之间互动的整个调用链的视图。它还能对应用程序的延迟（每个请求花了多长时间）进行检测，跟踪网络调用的生命周期（HTTP、RPC等），并通过获得瓶颈的可见性来确定性能问题。
 
-***
+---
 
 下面的章节将介绍在Kubernetes设置中使用Jaeger对gRPC服务进行分布式跟踪。Jaeger Github Org有专门的Repo，用于Kubernetes中Jaeger的各种部署配置。这些都是很好的例子，我将尝试分解每个Jaeger组件和它的Kubernetes部署。
 
@@ -144,7 +144,7 @@ Jaeger代理是一个守护进程，它通过UDP接收来自Jaeger客户端的�
 
 下文讨论了每种部署策略的优点和缺点。
 
-###  Jaeger SideCar 代理
+### Jaeger SideCar 代理
 
 Jaeger Sidecar 代理是一个容器，与你的应用容器放在同一个舱中。表示为Jaeger服务的应用程序myapp将通过localhost向代理发送Jaeger跨度到6381端口。如前所述，这些配置是通过客户端的环境变量JAEGER_SERVICE_NAME、JAEGER_AGENT_HOST和JAEGER_AGENT_PORT设置的。
 
@@ -167,46 +167,46 @@ spec:
         app: myapp
     spec:
       containers:
-      - name: myapp
-        image: masroorhasan/myapp
-        ports:
-        - containerPort: 80
-        env:
-        - name: JAEGER_SERVICE_NAME
-          value: myapp
-        - name: JAEGER_AGENT_HOST
-          value: localhost  # default
-        - name: JAEGER_AGENT_PORT
-          value: "6831"
-        resources:
-          limits:
-            memory: 500M
-            cpu: 250m
-          requests:
-            memory: 500M
-            cpu: 250m
-      # sidecar agent
-      - name: jaeger-agent
-        image: jaegertracing/jaeger-agent:1.6.0
-        ports:
-        - containerPort: 5775
-          protocol: UDP
-        - containerPort: 5778
-          protocol: TCP
-        - containerPort: 6831
-          protocol: UDP
-        - containerPort: 6832
-          protocol: UDP
-        command:
-          - "/go/bin/agent-linux"
-          - "--collector.host-port=jaeger-collector.monitoring:14267"
-        resources:
-          limits:
-            memory: 50M
-            cpu: 100m
-          requests:
-            memory: 50M
-            cpu: 100m
+        - name: myapp
+          image: masroorhasan/myapp
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAEGER_SERVICE_NAME
+              value: myapp
+            - name: JAEGER_AGENT_HOST
+              value: localhost # default
+            - name: JAEGER_AGENT_PORT
+              value: "6831"
+          resources:
+            limits:
+              memory: 500M
+              cpu: 250m
+            requests:
+              memory: 500M
+              cpu: 250m
+        # sidecar agent
+        - name: jaeger-agent
+          image: jaegertracing/jaeger-agent:1.6.0
+          ports:
+            - containerPort: 5775
+              protocol: UDP
+            - containerPort: 5778
+              protocol: TCP
+            - containerPort: 6831
+              protocol: UDP
+            - containerPort: 6832
+              protocol: UDP
+          command:
+            - "/go/bin/agent-linux"
+            - "--collector.host-port=jaeger-collector.monitoring:14267"
+          resources:
+            limits:
+              memory: 50M
+              cpu: 100m
+            requests:
+              memory: 50M
+              cpu: 100m
 ```
 
 通过这种方法，每个代理（也就是每个应用）都可以被配置为向不同的收集器（也就是不同的后端存储）发送痕迹。
@@ -220,7 +220,6 @@ spec:
 在这种情况下，每个代理守护程序负责从其节点中安排的所有运行中的应用程序（配置了Jaeger客户端）中获取追踪信息。这是通过在客户端设置JAEGER_AGENT_HOST指向节点中代理的IP来配置的。代理DaemonSet被配置为hostNetwork: true和适当的DNS策略，以便Pod使用与主机相同的IP。由于代理的6831端口是通过UDP接受jaeger.thrift消息的，所以守护的Pod配置端口也与hostPort: 6831绑定。
 
 ```yaml
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -239,26 +238,26 @@ spec:
         app: myapp
     spec:
       containers:
-      - name: myapp
-        image: masroorhasan/myapp
-        ports:
-        - containerPort: 80
-        env:
-        - name: JAEGER_SERVICE_NAME
-          value: myapp
-        - name: JAEGER_AGENT_HOST   # NOTE: Point to the Agent daemon on the Node
-          valueFrom:
-            fieldRef:
-              fieldPath: status.hostIP
-        - name: JAEGER_AGENT_PORT
-          value: "6831"
-        resources:
-          limits:
-            memory: 500M
-            cpu: 250m
-          requests:
-            memory: 500M
-            cpu: 250m
+        - name: myapp
+          image: masroorhasan/myapp
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAEGER_SERVICE_NAME
+              value: myapp
+            - name: JAEGER_AGENT_HOST # NOTE: Point to the Agent daemon on the Node
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: JAEGER_AGENT_PORT
+              value: "6831"
+          resources:
+            limits:
+              memory: 500M
+              cpu: 250m
+            requests:
+              memory: 500M
+              cpu: 250m
 ---
 apiVersion: extensions/v1beta1
 kind: DaemonSet
@@ -275,33 +274,33 @@ spec:
         app: jaeger
         jaeger-infra: agent-instance
     spec:
-      hostNetwork: true     # NOTE: Agent is configured to have same IP as the host/node
+      hostNetwork: true # NOTE: Agent is configured to have same IP as the host/node
       dnsPolicy: ClusterFirstWithHostNet
       containers:
-      - name: agent-instance
-        image: jaegertracing/jaeger-agent:1.6.0
-        command:
-          - "/go/bin/agent-linux"
-          - "--collector.host-port=jaeger-collector.monitoring:14267"
-          - "--processor.jaeger-binary.server-queue-size=2000"
-          - "--discovery.conn-check-timeout=500ms"
-        ports:
-        - containerPort: 5775
-          protocol: UDP
-        - containerPort: 6831
-          protocol: UDP
-          hostPort: 6831
-        - containerPort: 6832
-          protocol: UDP
-        - containerPort: 5778
-          protocol: TCP
-        resources:
-          requests:
-            memory: 200M
-            cpu: 200m
-          limits:
-            memory: 200M
-            cpu: 200m
+        - name: agent-instance
+          image: jaegertracing/jaeger-agent:1.6.0
+          command:
+            - "/go/bin/agent-linux"
+            - "--collector.host-port=jaeger-collector.monitoring:14267"
+            - "--processor.jaeger-binary.server-queue-size=2000"
+            - "--discovery.conn-check-timeout=500ms"
+          ports:
+            - containerPort: 5775
+              protocol: UDP
+            - containerPort: 6831
+              protocol: UDP
+              hostPort: 6831
+            - containerPort: 6832
+              protocol: UDP
+            - containerPort: 5778
+              protocol: TCP
+          resources:
+            requests:
+              memory: 200M
+              cpu: 200m
+            limits:
+              memory: 200M
+              cpu: 200m
 ```
 
 人们可能会被诱惑（就像我一样），用Kubernetes服务来引导DaemonSet。这背后的想法是，不要把应用程序的痕迹绑定到当前节点的单一代理上。使用服务可以将工作负载（跨度）分散到集群中的所有代理。这在理论上减少了在受影响节点的单个代理荚发生故障的情况下，应用实例丢失跨度的机会。
@@ -420,32 +419,32 @@ spec:
         jaeger-infra: query-pod
     spec:
       containers:
-      - image: jaegertracing/jaeger-query:1.6.0
-        name: jaeger-query
-        args: ["--config-file=/conf/query.yaml"]
-        ports:
-        - containerPort: 16686
-          protocol: TCP
-        readinessProbe:
-          httpGet:
-            path: "/"
-            port: 16687
-        volumeMounts:
-        - name: jaeger-configuration-volume
-          mountPath: /conf
-        env:
-        - name: SPAN_STORAGE_TYPE
-          valueFrom:
-            configMapKeyRef:
-              name: jaeger-configuration
-              key: span-storage-type
-        resources:
-          requests:
-            memory: 100M
-            cpu: 100m
-          limits:
-            memory: 100M
-            cpu: 100m
+        - image: jaegertracing/jaeger-query:1.6.0
+          name: jaeger-query
+          args: ["--config-file=/conf/query.yaml"]
+          ports:
+            - containerPort: 16686
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: "/"
+              port: 16687
+          volumeMounts:
+            - name: jaeger-configuration-volume
+              mountPath: /conf
+          env:
+            - name: SPAN_STORAGE_TYPE
+              valueFrom:
+                configMapKeyRef:
+                  name: jaeger-configuration
+                  key: span-storage-type
+          resources:
+            requests:
+              memory: 100M
+              cpu: 100m
+            limits:
+              memory: 100M
+              cpu: 100m
       volumes:
         - configMap:
             name: jaeger-configuration
@@ -464,9 +463,9 @@ metadata:
     jaeger-infra: query-service
 spec:
   ports:
-  - name: jaeger-query
-    port: 16686
-    targetPort: 16686
+    - name: jaeger-query
+      port: 16686
+      targetPort: 16686
   selector:
     jaeger-infra: query-pod
   type: ClusterIP
@@ -474,18 +473,18 @@ spec:
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
- name: jaeger-ui
- namespace: monitoring
- annotations:
-   kubernetes.io/ingress.class: traefik # or nginx or whatever ingress controller
+  name: jaeger-ui
+  namespace: monitoring
+  annotations:
+    kubernetes.io/ingress.class: traefik # or nginx or whatever ingress controller
 spec:
- rules:
- - host: jaeger.internal-host # your jaeger internal endpoint
-   http:
-     paths:
-     - backend:
-         serviceName: jaeger-query
-         servicePort: 16686
+  rules:
+    - host: jaeger.internal-host # your jaeger internal endpoint
+      http:
+        paths:
+          - backend:
+              serviceName: jaeger-query
+              servicePort: 16686
 ```
 
 ## Storage Configuration 存储配置
@@ -516,7 +515,7 @@ data:
       server-urls: http://elasticsearch:9200
 ```
 
-***
+---
 
 # 监控
 
@@ -529,20 +528,20 @@ Jaeger在每个组件的特定端口上以Prometheus格式[暴露指标](https:/
 一些需要跟踪的重要指标。
 
 - Health of each component — memory usage:
-`sum(rate(container_memory_usage_bytes{container_name=~”^jaeger-.+”}[1m])) by (pod_name)`
+  `sum(rate(container_memory_usage_bytes{container_name=~”^jaeger-.+”}[1m])) by (pod_name)`
 
 - Health of each component — CPU usage:
-`sum(rate(container_cpu_usage_seconds_total{container_name=~"^jaeger-.+"}[1m])) by (pod_name)`
+  `sum(rate(container_cpu_usage_seconds_total{container_name=~"^jaeger-.+"}[1m])) by (pod_name)`
 
 - Batch failures by Jaeger Agent:
-`sum(rate(jaeger_agent_tc_reporter_jaeger_batches_failures[1m])) by (pod)`
+  `sum(rate(jaeger_agent_tc_reporter_jaeger_batches_failures[1m])) by (pod)`
 
 - Spans dropped by Collector:
-`sum(rate(jaeger_collector_spans_dropped[1m])) by (pod)`
+  `sum(rate(jaeger_collector_spans_dropped[1m])) by (pod)`
 
 - Queue latency (p95) of Collector:
-`histogram_quantile(0.95, sum(rate(jaeger_collector_in_queue_latency_bucket[1m])) by (le, pod))`
+  `histogram_quantile(0.95, sum(rate(jaeger_collector_in_queue_latency_bucket[1m])) by (le, pod))`
 
 这些指标为了解每个组件的性能提供了重要的见解，历史数据应被用来进行最佳设置。
 
-***
+---

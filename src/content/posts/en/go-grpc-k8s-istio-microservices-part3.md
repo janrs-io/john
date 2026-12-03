@@ -62,4 +62,4 @@ Thanks to the contributors behind these resources:
 - [wire](https://github.com/google/wire "wire")
 - [gRPC Ecosystem](https://github.com/grpc-ecosystem "gRPC Ecosystem")
 
-***
+---

@@ -12,22 +12,18 @@ description: "master 中的 kube-apiserver , kube-controller-manager , kube-sche
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `HA` 高可用
 
-***
+---
 
 > [!WARNING]
 > 如果该环节在阿里云 `ecs` 部署，因为阿里云现在已经不支持 `vip` 了。
->   
 
 > `HA` 部署环节可以在本地测试。或者线上不使用 `keepalived` 做高可用。
->   
 
 > 直接用 `nginx` 的 `tcp` 反向代理也是可以。
->   
 
->   
+>
 
 > 主要要注意学习的地方就是：`kube-apiserver` 的 `server` 证书地址需要把 `nginx` 的服务器 `ip` 写进 `hosts` 参数。
->   
 
 > 否则会报无权限错误。
 
@@ -37,24 +33,16 @@ description: "master 中的 kube-apiserver , kube-controller-manager , kube-sche
 
 > [!NOTE]
 > `k8s` 中 `master` 的三大组件，其中 `kube-controller-manager` 与 `kube-scheduler` 有提供高可用机制。
->   
 
 > `kube-apiserver` 没有，需要自己实现。
 
 ### 1-1.`kube-controlle` 与 `kube-scheduler` 的 `HA`
 
 `master` 中的 `kube-apiserver` , `kube-controller-manager` , `kube-scheduler` 这三大组件中。
-  
 
 `kube-controller-manager` 与 `kube-scheduler` 有自带的 `leader` 选举机制。
-  
-
-  
 
 通过部署的时候设置参数：`--leader-elect=true` 启动 `leader` 自选举。
-  
-
-  
 
 在部署完三台 `master` 服务器，可以在任意一台 `master` 输入以下命令查看 `leader`
 
@@ -63,9 +51,8 @@ kubectl get leases -n kube-system
 ```
 
 显示如下
-  
 
-*可以看出，`kube-controller-manager` 和 `kube-scheduler` 的 `leader` 是在 `master-01` 服务器上*
+_可以看出，`kube-controller-manager` 和 `kube-scheduler` 的 `leader` 是在 `master-01` 服务器上_
 
 ```text
 NAME                      HOLDER                                              AGE
@@ -74,9 +61,6 @@ kube-scheduler            k8s-master01_54254610-53a8-4c3a-b3ea-a4fa5f549119   99
 ```
 
 在三台 `master` 任意一台停止这个三个组件，然后再次查看。
-  
-
-  
 
 在 `master-01` 服务器停止三个组件的服务
 
@@ -93,9 +77,8 @@ kubectl get leases -n kube-system
 ```
 
 显示如下
-  
 
-*可以看出，`leader` 的 `HOLDER` 服务器已经改变了*
+_可以看出，`leader` 的 `HOLDER` 服务器已经改变了_
 
 ```text
 NAME                      HOLDER                                              AGE
@@ -106,7 +89,6 @@ kube-scheduler            k8s-master03_e350060d-68ad-4f59-82a8-456f835b7f3d   30
 ### 1-2.`kube-apiserver` 的 `HA`
 
 `k8s` 没有提供 `kube-apiserver` 的 `HA`，需要手动实现。
-  
 
 因为 `kube-apiserver` 是无状态的应用，并且对外提供 `http/https` 的接口调用方式提供服务，所以可以用 `nginx` 来做负载均衡达到高可用。
 
@@ -168,7 +150,7 @@ systemctl start chronyd
 timedatectl status
 ```
 
-*显示*
+_显示_
 
 ```text
                Local time: Sun 2022-10-02 13:30:23 CST
@@ -243,9 +225,8 @@ ip a
 ```
 
 如果没有开启，执行以下命令打开
-  
 
-*`ens160` 为网卡名称*
+_`ens160` 为网卡名称_
 
 ```shell
 ip link set multicast on dev ens160
@@ -271,7 +252,6 @@ dnf install keepalived nginx -y
 
 > [!NOTE]
 > 在两台 `HA` 服务器都创建。
->   
 
 > 这里使用的是 `8443` 端口代理 `kube-apiserver` 的 `6443` 端口。
 
@@ -343,10 +323,8 @@ EOF
 
 > [!NOTE]
 > 其中：
->   
 
 > `k8s-ha-master` 作为 `nginx master` 主负载均衡服务器，
->   
 
 > `k8s-ha-backup` 作为 `nginx slave` 备用负载均衡服务器。
 
@@ -531,9 +509,8 @@ systemctl start keepalived
 ```
 
 查看服务状态
-  
 
-*查看状态是否都为 `Active`*
+_查看状态是否都为 `Active`_
 
 ```shell
 systemctl status nginx && \
@@ -558,9 +535,8 @@ curl -k https://172.16.222.110:8443/version
 ```
 
 显示如下表示可以访问到 `kube-apiserver`
-  
 
-*没有详细信息和 `401` 是因为没有 `ssl` 验证。此时已经可以访问 `kube-apiserver`*
+_没有详细信息和 `401` 是因为没有 `ssl` 验证。此时已经可以访问 `kube-apiserver`_
 
 ```text
 {
@@ -587,9 +563,8 @@ ip a
 ```
 
 显示如下
-  
 
-*可以看到有 `vip ip` 地址：`172.16.222.110`*
+_可以看到有 `vip ip` 地址：`172.16.222.110`_
 
 ```text
 2: ens160: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
@@ -609,9 +584,8 @@ systemctl status keepalived
 ```
 
 显示如下
-  
 
-*可以看到此时 `vip ip` 地址 `172.16.222.110` 在此服务器上*
+_可以看到此时 `vip ip` 地址 `172.16.222.110` 在此服务器上_
 
 ```text
 ● keepalived.service - LVS and VRRP High Availability Monitor
@@ -644,12 +618,10 @@ systemctl status keepalived
 ```
 
 显示如下
-  
 
-*从最后三条信息中可以看出，`BACKUP` 的权重比较低*
-  
+_从最后三条信息中可以看出，`BACKUP` 的权重比较低_
 
-*而且 `MASTER` 有在工作，所以进入 `BACKUP` 状态，并且移除了 `vip` 地址*
+_而且 `MASTER` 有在工作，所以进入 `BACKUP` 状态，并且移除了 `vip` 地址_
 
 ```text
 ● keepalived.service - LVS and VRRP High Availability Monitor
@@ -689,12 +661,10 @@ systemctl status keepalived
 ```
 
 显示如下
-  
 
-*可以看到通过 `nginx_heartbeat.sh` 脚本检测不到 `nginx` 进程*
-  
+_可以看到通过 `nginx_heartbeat.sh` 脚本检测不到 `nginx` 进程_
 
-*从而停止了 `vip` 的创建*
+_从而停止了 `vip` 的创建_
 
 ```text
 Oct 02 14:41:56 k8s-master-ha-01 Keepalived_vrrp[7343]: Sending gratuitous ARP on ens160 for 172.16.222.110
@@ -716,9 +686,8 @@ ip a
 ```
 
 显示如下
-  
 
-*可以看到在 `k8s-ha-backup` 服务器上已经有创建 `vip` 地址*
+_可以看到在 `k8s-ha-backup` 服务器上已经有创建 `vip` 地址_
 
 ```text
 2: ens160: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
@@ -738,9 +707,8 @@ systemctl status keepalived
 ```
 
 显示如下
-  
 
-*可以看出此时已经在 `k8s-ha-backup` 服务器创建了 `vip` 地址了*
+_可以看出此时已经在 `k8s-ha-backup` 服务器创建了 `vip` 地址了_
 
 ```text
 ● keepalived.service - LVS and VRRP High Availability Monitor
@@ -772,9 +740,8 @@ curl -k https://172.16.222.110:8443/version
 ```
 
 显示如下
-  
 
-*可以看到一样能够访问到 `kube-apiserver`*
+_可以看到一样能够访问到 `kube-apiserver`_
 
 ```text
 {
@@ -788,6 +755,6 @@ curl -k https://172.16.222.110:8443/version
 }
 ```
 
-***
+---
 
 ## 至此。`kube-apiserver` 高可用已经部署成功。也就是 `k8s` 高可用部署成功。

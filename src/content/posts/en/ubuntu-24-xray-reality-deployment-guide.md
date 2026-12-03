@@ -160,6 +160,7 @@ openssl rand -hex 4
 ```
 
 Keep track of each value:
+
 - **`UUID`**: Used in both server `clients.id` and client config.
 - **`PrivateKey`**: **Server-only** (`privateKey`). Never share this.
 - **`PublicKey`**: **Client-only** (`pbk` parameter).
@@ -249,6 +250,7 @@ vless://<YOUR_UUID>@<SERVER_IP>:<XRAY_PORT>?security=reality&encryption=none&pbk
 ```
 
 ### Recommended Client Settings
+
 1. **Routing Mode**: Use **`Rule Mode`** so local/direct traffic connects directly without unnecessary hops, and only designated development or research traffic traverses the encrypted tunnel.
 2. **TUN Mode**: Enable **TUN mode** if you want CLI tools (`git`, `curl`, `docker`) to route according to your configured rules.
 

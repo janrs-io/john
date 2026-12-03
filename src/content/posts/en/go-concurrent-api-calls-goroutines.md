@@ -13,7 +13,7 @@ Go is remarkably efficient, largely thanks to how it abstracts concurrency. Wher
 
 So how do we make multiple HTTP calls concurrently in Go? If you come from C# or modern JavaScript, you are probably used to `async`/`await`. Go takes a different, lower-level approach in the name of efficiency. Every Go program has at least one goroutine running `main()`. You spawn a new goroutine simply by prefixing a function call with the `go` keyword. The Go scheduler lets you spin up thousands of these lightweight goroutines and manages CPU time across them. As soon as a `go` statement executes, the calling goroutine continues immediately without waiting, until it hits a blocking operation (such as reading from a channel or waiting on a `sync.WaitGroup`).
 
-***
+---
 
 ## Sequential Calls (Baseline)
 
@@ -54,7 +54,7 @@ func checkUrl(url string) {
 }
 ```
 
-***
+---
 
 ## Concurrent Calls with Goroutines, Channels, and `WaitGroup`
 
@@ -116,4 +116,4 @@ func checkUrl(url string, c chan string, wg *sync.WaitGroup) {
 }
 ```
 
-***
+---

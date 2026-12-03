@@ -15,7 +15,7 @@ Microservices have become one of the most popular software architectures for sca
 
 ![Microservices service registration and discovery](../../../assets/images/posts/img-de1c7f158310.jpg)
 
-***
+---
 
 ## Core Characteristics of Microservices
 
@@ -23,7 +23,7 @@ Microservices have become one of the most popular software architectures for sca
 - **Autonomous**: Each service can choose its own tech stack, deploy independently, and run in isolation.
 - **Lightweight communication**: Services typically communicate over lightweight protocols such as REST/HTTP or RPC.
 
-***
+---
 
 ## Key Benefits
 
@@ -34,7 +34,7 @@ Microservices have become one of the most popular software architectures for sca
 - **Reusable capabilities**: Well-defined services act as building blocks that new features can compose without rewriting core logic.
 - **Resilience**: A failure in one non-critical service can degrade gracefully instead of crashing the entire system.
 
-***
+---
 
 ## Problems Microservices Solve
 
@@ -43,7 +43,7 @@ Microservices have become one of the most popular software architectures for sca
 - **Easier extensibility**: Adding new modules or capabilities is cleaner when boundaries are explicit.
 - **Higher availability**: Redundant replicas of critical services keep the overall platform stable even when individual instances fail.
 
-***
+---
 
 ## Service Registration and Discovery
 

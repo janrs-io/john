@@ -11,7 +11,7 @@ description: "Installing Docker on worker nodes, issuing manual kubelet CA/serve
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `kubelet` (Manual Certificate Mode)
 
-***
+---
 
 # Deploying `kubelet`
 
@@ -19,6 +19,7 @@ description: "Installing Docker on worker nodes, issuing manual kubelet CA/serve
 > Complete [Server Initialization](../k8s-binary-ha-05-server-init/) on the worker node before proceeding.
 
 Because `kubelet` exposes its own HTTPS API (called by `kube-apiserver`) and connects back to `kube-apiserver` as a client, manual certificate provisioning involves:
+
 - A `kubelet` CA root certificate
 - A `kubelet` server certificate
 - A client certificate issued by `kubelet`'s CA for `kube-apiserver`
@@ -336,4 +337,4 @@ k8s-node01   NotReady   <none>   4h38m   v1.23.9
 
 `NotReady` is expected until we deploy the CNI network plugin (Calico) in the upcoming steps.
 
-***
+---

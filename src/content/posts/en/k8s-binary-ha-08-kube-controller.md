@@ -11,7 +11,7 @@ description: "Generating client certs, binding RBAC roles, creating controller.k
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `kube-controller-manager`
 
-***
+---
 
 # Deploying `kube-controller-manager`
 
@@ -244,6 +244,6 @@ systemctl status kube-controller-manager
 journalctl -l --no-pager -u kube-controller-manager
 ```
 
-***
+---
 
 `kube-controller-manager` is now deployed.

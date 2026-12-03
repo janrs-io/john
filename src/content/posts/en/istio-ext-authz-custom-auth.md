@@ -14,7 +14,7 @@ description: "How to implement a gRPC external authorization service in Go using
 
 This approach enables Redis-backed token authentication and RBAC authorization at the Istio ingress/mesh layer.
 
-***
+---
 
 Istio's external authorization is built on top of Envoy's `ext_authz` filter. You can inspect the Envoy protobuf definition and Istio's official demo here:
 
@@ -31,10 +31,10 @@ Edit the `istio` `ConfigMap` (usually in `istio-system`) and add an `extensionPr
 
 ```yaml
 extensionProviders:
-    - name: "rgrpc-dev-authz-grpc-provider"
-      envoyExtAuthzGrpc:
-        service: "auth.rgrpc-dev.svc.cluster.local"
-        port: 50051
+  - name: "rgrpc-dev-authz-grpc-provider"
+    envoyExtAuthzGrpc:
+      service: "auth.rgrpc-dev.svc.cluster.local"
+      port: 50051
 ```
 
 ### 2. Build the Istio gRPC Auth Service
@@ -221,4 +221,4 @@ spec:
               - api.your-domain.com:31380
 ```
 
-***
+---

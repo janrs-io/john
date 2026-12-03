@@ -12,19 +12,18 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 > [!TIP]
 > 二进制部署 `k8s` - `ssl` 证书
 
-***
+---
 
 # 1.`ssl` 证书简介
 
 > [!NOTE]
-> 在这里只做应用的简介，原理不做介绍。自行谷歌查阅。  
+> 在这里只做应用的简介，原理不做介绍。自行谷歌查阅。
 
 > 涉及到安全的，也不整理文档了。自行研究。
 
 ## 1-1.什么是 `ssl` 证书
 
 其实。。。`ssl` 证书没啥的，就是加密通讯用的，真正让大家头疼的不是 `ssl` 证书，而是跟 `k8s` 放在一块，结合 `k8s` 产生各种证书绕晕了。
-  
 
 先扫除这个疑虑，不要在有这个心智负担的情况下学习二进制部署`k8s`。把它认为是一件简单的事。
 
@@ -69,38 +68,25 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 ## 1-5.`ssl` 单向认证
 
 从最简单最常用的场景理解 `ssl` 单向认证：
-  
-
-  
 
 有一个 `web` 网站，向世界上所有人提供访问。原来是 `http` 类型的，现在是 `https` 类型的，客户端在跟 `web`
 服务端交互的时候，数据已经被加密了。这就是在 `web` 端，也就是 `server` 端使用了 `ssl` 证书。
-  
 
 注意：此时的 `web` 网站是面向所有人公开访问的，此时的 `web` 端，也就是 `server` 提供的通讯加密不指定客户端。
-  
-
-  
 
 **此时，`web` 端的证书称为 `server` 证书。没有客户端 `client` 证书。这时候就叫 `单向认证`。**
 
 ## 1-6.`ssl` 双向认证
 
 接上面的 `web` 应用场景，在上面的 `web` 服务中，是向所有用户提供服务的。
-  
-
-  
 
 如果 `web` 不向所有人提供访问，只让客户 `A` 访问，这时候就需要 `web` 颁发一个客户端证书(`client` 证书)给客户 `A` ，让 `web`
 的 `server`
 端来校验是否是合法的用户。
-  
 
 如果客户端没有 `client` 证书，是没法访问 `server` 端的。
-  
 
 > 典型的应用场景就是金融行业的网站需要认证客户。
-  
 
 **此时，`web` 端的证书还是叫 `server` 证书，颁发给客户的证书就是 `client` 证书。客户端要访问服务端，就要使用 `client`
 证书。这时候就叫`双向认证`。**
@@ -109,19 +95,12 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 `peer` 对等认证。`peer` 跟以上的区别就在于，`server` 端不仅只是单纯的 `server` 端，同时也是 `client` 端；`client`
 点不仅只是单纯的 `client` 端，同时也是 `server` 端。
-  
-
-  
 
 在集群上的每一个节点，都要提供服务给其他节点访问。在上面已经提到了，只要对外提供服务，就要有服务端的 `server`
 证书，所以每个节点都要有 `server` 证书。
-  
 
 在 `etcd` 集群上，由于每个节点既要作为服务端和客户端，这时候就需要一个叫 `peer`
 双向认证的证书，而不是跟上面一样的叫客户端(`client`)证书。
-  
-
-  
 
 **此时，集群上每个节点都需要一个 `server` 证书，并且同时要为每个节点颁发 `peer`
 双向认证证书。每个节点之间互相访问，就要使用 `peer` 证书。这时候在 `etcd` 集群上，就叫`对等认证`。**
@@ -129,25 +108,23 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 # 2.`cfssl` 简介
 
 `cfssl` 是用来生成 `X509` 格式的工具，除了该工具，用 `openssl` 或者其他工具。
-  
 
 无论使用什么工具，只需要能够生成 `X.509` 格式的加密证书就行。在 `etcd` 集群和 `k8s` 中都是使用的 `X.509` 格式的证书。
 
 > [!NOTE]
 > 在 `cfssl` 工具中，需要创建一个生成 `ca` 根证书的配置文件。格式为 `json`。
->   
 
->   
+>
 
-> `signing` 参数表示可以签发不同的证书  
+> `signing` 参数表示可以签发不同的证书
 
-> `expiry` 参数表示过期时间  
+> `expiry` 参数表示过期时间
 
-> `profile` 用于生成证书的时候指定的配置  
+> `profile` 用于生成证书的时候指定的配置
 
-> `server auth` 参数表示用于 `server` 端的证书  
+> `server auth` 参数表示用于 `server` 端的证书
 
-> `client auth` 参数表示用于 `client` 端的证书  
+> `client auth` 参数表示用于 `client` 端的证书
 
 > `server auth` / `client auth` 同时指定表示两端都可以使用
 
@@ -155,38 +132,25 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 ```json
 {
-    "signing": {
-        "default": {
-            "expiry": "43800h"
-        },
-        "profiles": {
-            "server": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "server auth"
-                ]
-            },
-            "client": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "client auth"
-                ]
-            },
-            "peer": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "server auth",
-                    "client auth"
-                ]
-            }
-        }
+  "signing": {
+    "default": {
+      "expiry": "43800h"
+    },
+    "profiles": {
+      "server": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "server auth"]
+      },
+      "client": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "client auth"]
+      },
+      "peer": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "server auth", "client auth"]
+      }
     }
+  }
 }
 ```
 
@@ -194,15 +158,10 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 `etcd` 集群中的证书就比较简单。在上面提到的，每个 `etcd` 节点对外提供服务，所以需要 `server`
 证书；每个节点对于其他节点来说，也是客户端，所以需要 `peer` 对等证书。
-  
 
 如果有其他客户端需要访问 `etcd` 服务，例如 `kube-apiserver` ，就需要为客户端颁发 `client` 证书。
-  
 
 同时，每个证书都需要一个 `ca` 根证书来签发。
-  
-
-  
 
 所以，在 `etcd` 集群服务中，有以下三种证书：
 
@@ -210,26 +169,18 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 - 集群每个节点的 `peer` 双向对等证书
 - 颁发给客户端的 `client` 证书。例如：`kube-apiserver`
 
-# 4.`k8s`  所需证书
+# 4.`k8s` 所需证书
 
-在 `k8s` 中，让人感到费劲的地方不在于 `ssl` 证书的概念不好理解。  
+在 `k8s` 中，让人感到费劲的地方不在于 `ssl` 证书的概念不好理解。
 
 而是在于在 `k8s` 中，所有服务必须是要使用 `ssl` 证书才能正常运行。
-  
 
 又因为 `k8s` 拥有足够的灵活性，每个组件都可以单独拆分部署，一旦服务单独部署，复杂度就升上去了。
-  
-
-  
 
 这跟在日常的开发中，一个项目从单体转为微服务架构，管理的复杂度就升上去同个道理。
-  
-
-  
 
 **所以，不需要有心智上的负担。要搞清楚 `k8s` 中的的 `ssl` 证书就必须要理清楚整个 `k8s`
 有哪些服务组件，各个组件是怎么工作的。这跟理解微服务是一样的。**
-  
 
 **所以学习 `k8s` ，直接撸二进制部署是最好的学习 `k8s`
 ，因为每个不同的服务组件谷歌都提供了二进制文件进行部署。**
@@ -253,18 +204,11 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 理解 `k8s` 中的证书前，需要理解有哪些服务以及组件之间通信的过程。因为 `ssl`
 就是对通信加密的。只要理清楚了有哪些通信过程，也就搞明白了 `ssl` 证书了。
-  
-
-  
 
 所有的通信都跟 `kube-apiserver` 有关，直接看 `kube-apiserver` 参数就能搞明白需要哪些证书了。因为 `kube-apiserver`
 的参数都有指定证书文件地址的参数。
-  
-
-  
 
 组件参数查看官方文档，地址：(https://kubernetes.io/zh-cn/docs/reference/command-line-tools-reference/)
-  
 
 有关 `PKI` 证书以及要求查看官方文档地址：(https://kubernetes.io/zh-cn/docs/setup/best-practices/certificates/)
 
@@ -275,9 +219,6 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 ### 4-3-1.自己的 `ca` 根证书
 
 `kube-apiserver` 作为独立的服务，所以可以自建 `ca` 签发机构。
-  
-
-  
 
 生成的 `ca` 证书需要使用以下参数指定：
 
@@ -305,29 +246,21 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 `kube-controller-manager` 作为 `kube-apiserver` 的客户端调用 `kube-apiserver` 的服务。所以需要 `kube-apiserver` 的 `ca`
 机构为其颁发 `client` 证书。
-  
-
-  
 
 `kube-controller-manager` 是使用 `kubeconfig` 的方式访问 `kube-apiserver` 的服务。
-  
 
 在设置 `kubeconfig`
 的时候需要指定 `kube-apiserver` 的 `ca` 证书的地址以及 `kube-controller-manager` 的 `client` 证书的地址。
-  
-
-  
 
 `kubeconfig` 相关参数如下：
-  
 
-*设置集群参数指定 `ca` 证书地址*
+_设置集群参数指定 `ca` 证书地址_
 
 ```text
 --certificate-authority
 ```
 
-*设置客户端认证参数指定 `client` 证书地址*
+_设置客户端认证参数指定 `client` 证书地址_
 
 ```text
 --client-certificate
@@ -338,28 +271,20 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 `kube-scheduler` 作为 `kube-apiserver` 的客户端调用 `kube-apiserver` 的服务。所以需要 `kube-apiserver` 的 `ca`
 机构为其颁发 `client` 证书。
-  
-
-  
 
 `kube-scheduler` 也是使用 `kubeconfig` 的方式访问 `kube-apiserver` 的服务。
-  
 
 在设置 `kubeconfig` 的时候同样需要指定 `kube-apiserver` 的 `ca` 证书的地址以及 `kube-scheduler` 的 `client` 的证书地址。
-  
-
-  
 
 `kubeconfig` 相关参数如下：
-  
 
-*设置集群参数指定 `ca` 证书地址*
+_设置集群参数指定 `ca` 证书地址_
 
 ```text
 --certificate-authority
 ```
 
-*设置客户端认证指定 `client` 证书地址*
+_设置客户端认证指定 `client` 证书地址_
 
 ```text
 --client-certificate
@@ -370,7 +295,6 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 
 `kubelet` 同样作为一个单独的服务，所以可以拥有自己的 `ca` 签发机构。对于 `kubelet` ，只有 `kube-apiserver`
 这个客户端，只需要为其签发客户端 `client` 证书就行了。
-  
 
 那么在 `kubelet` 这个服务中，需要以下四种证书：
 
@@ -380,17 +304,12 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 - `kube-apiserver` 访问 `kubelet` 的 `client` 证书
 
 但是在 `kubelet` 中，存在一个证书管理的问题的。
-  
 
 该问题就是，`kubelet` 作为 `node` 节点上的服务。`node`
 节点会随着服务的增加而增加，或者经常变动和删除节点。
-  
 
 如果手动为每个节点颁发 `server` 端证书以及创建 `kubelet` 客户端 `client` 证书，那么当 `node`
 的节点越来越多的时候，证书将变得难以管理。
-  
-
-  
 
 所以 `k8s` 在 `1.4` 版本中，引入了 `TLS Bootstrap` 自动引导颁发证书的功能。
 
@@ -399,7 +318,6 @@ description: "其实。。。ssl 证书没啥的，就是加密通讯用的，�
 > **注意：配置了手动颁发证书的参数后，自签名证书的参数将失效。**
 
 手动颁发证书涉及到的参数如下：
-  
 
 `kubelet` 的配置参数：
 
@@ -442,9 +360,6 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 ### 5-2.自签名证书
 
 自签名就是手动颁发证书的自动化。跟手动颁发证书的区别在于，不需要指定 `ca` 机构以及 `kubelet` 的 `tls` 证书参数。
-  
-
-  
 
 注释掉 `kubelet` 的配置
 
@@ -454,9 +369,8 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 ```
 
 删除掉 `kube-apiserver` 的配置
-  
 
-*是删除，不是注释*
+_是删除，不是注释_
 
 ```shell
 --kubelet-certificate-authority string
@@ -465,9 +379,6 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 ### 5-3.`TLS Bootstrap` 自动颁发证书
 
 在 `TLS Bootstrap` 自动引导颁发证书中，`kubelet` 的客户端是由 `kube-apiserver` 颁发的。
-  
-
-  
 
 `TLS Bootsrap` 涉及到的地方比较多，后面部署会有详细操作过程。
 
@@ -480,10 +391,8 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 
 > [!NOTE]
 > 该文档部署使用的是 `kube-apiserver` 的 `ca` 机构作为 `sa` 服务的 `ca` 机构。
->   
 
 > 要把 `sa` 服务的 `ca` 独立出来，就跟 `kube-apiserver` 一样的自己创建一个 `ca`。然后参数指定证书地址就就行。
->   
 
 > 这里不再折腾研究了，太特么折腾了。后期有空再研究验证后补充。
 
@@ -491,12 +400,10 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 
 > [!NOTE]
 > 证书申请服务，即 `sign/client` 服务。创建 `ca` 同 `sa` 一样。这里也不再折腾研究了，后期有空再补上来，太特么折腾了。
->   
 
 > 涉及到到参数如下，非常多，折腾一遍脑袋瓜直接炸裂。
->   
 
->   
+>
 
 > 该文档二进制部署同样使用的是 `kube-apiserver` 的 `ca` 机构。
 
@@ -548,16 +455,11 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 ## 9.`etcd` 服务
 
 `etcd` 作为一个单独的服务，所以可以拥有自己的 `ca` 签发机构。
-  
 
 使用 `etcd` 这个服务的客户端只有 `kube-apiserver` ，所以除了以上提到的
 每个 `etcd` 节点自身需要的 `server` 证书以及 `peer` 对等证书外，
-  
 
 还需要生成一个 `client` 证书提供给 `kube-apiserver` 使用。
-  
-
-  
 
 配置该证书的 `kube-apiserver` 参数为：
 
@@ -572,4 +474,4 @@ authorization #authorization设置发送给 kubelet 服务器的请求是如何�
 # 用于保护 etcd 通信的 SSL 密钥文件。
 ```
 
-***
+---

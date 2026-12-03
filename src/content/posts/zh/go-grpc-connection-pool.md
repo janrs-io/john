@@ -13,6 +13,7 @@ description: "存在的问题：面临高并发的情况，性能问题很容易
 ## 常规用法
 
 `gRPC` 四种基本使用
+
 - 请求响应模式
 - 客户端数据流模式
 - 服务端数据流模式
@@ -34,9 +35,7 @@ func main(){
 
 存在的问题：面临高并发的情况，性能问题很容易就会出现，例如我们在做性能测试的时候，就会发现，打一会性能测试，客户端请求服务端的时候就会报错：
 
-`
-rpc error: code = Unavailable desc = all SubConns are in TransientFailure, latest connection error: connection error: desc = "transport: Error while dialing dial tcp xxx:xxx: connect: connection refused
-`
+`rpc error: code = Unavailable desc = all SubConns are in TransientFailure, latest connection error: connection error: desc = "transport: Error while dialing dial tcp xxx:xxx: connect: connection refused`
 
 实际去查看问题的时候，很明显，这是 gRPC 的连接数被打满了，很多连接都还未完全释放。
 
@@ -44,7 +43,7 @@ rpc error: code = Unavailable desc = all SubConns are in TransientFailure, lates
 
 在服务端，`gRPC` 服务端的链接管理不用我们操心，但是 `gRPC` 客户端的链接管理非常有必要关心，要实现复用客户端的连接。
 
-***
+---
 
 ## 创建链接池
 
@@ -55,6 +54,7 @@ rpc error: code = Unavailable desc = all SubConns are in TransientFailure, lates
 - 池子满的时候，处理的策略是什么样的
 
 ### 创建链接池接口
+
 ```go
 type Pool interface {
 
@@ -68,6 +68,7 @@ type Pool interface {
    Status() string
 }
 ```
+
 ### 实现链接池接口
 
 **创建链接池代码**
@@ -156,6 +157,7 @@ func (p *pool) reset(index int) {
 ### 关闭链接
 
 代码
+
 ```go
 func (c *conn) reset() error {
    cc := c.cc
@@ -179,11 +181,12 @@ func (c *conn) Close() error {
 
 在使用连接池通过 `pool.Get()` 拿到具体的连接句柄 `conn` 之后，会使用 `conn.Close()`关闭连接，实际上也是会走到上述的 `Close()` 实现的位置，但是并未指定当然也没有权限显示的指定将 `once` 置位为 `false` ，也就是对于调用者来说，是关闭了连接，对于连接池来说，实际上是将连接归还到连接池中。
 
-***
+---
 
 ## 扩缩容
 
 关键代码
+
 ```go
 func (p *pool) Get() (Conn, error) {
    // the first selected from the created connections

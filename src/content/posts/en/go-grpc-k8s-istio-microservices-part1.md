@@ -23,7 +23,7 @@ The series is divided into three parts:
 2. Building the `pingservice` microservice to call `pongservice`
 3. Setting up Jenkins/GitLab/Harbor CI/CD pipelines to deploy onto Kubernetes and Istio
 
-***
+---
 
 # Prerequisites
 
@@ -86,7 +86,7 @@ Jgrpc
 14 directories, 20 files
 ```
 
-***
+---
 
 # Getting Started
 
@@ -417,6 +417,7 @@ func (s *Server) Pong(ctx context.Context, req *v1.PongRequest) (*v1.PongRespons
 ### Create the Server Runner Files
 
 In `pongservice/cmd/server/`, create four files:
+
 - `grpc.go`
 - `http.go`
 - `run.go`
@@ -655,7 +656,7 @@ Expected JSON response:
 
 ```json
 {
-    "msg": "response pong msg:best practice"
+  "msg": "response pong msg:best practice"
 }
 ```
 
@@ -663,4 +664,4 @@ Expected JSON response:
 
 We now have a clean project template for a Go + gRPC + `grpc-gateway` microservice. In Part 2, we build `pingservice` and invoke `pongservice` over gRPC.
 
-***
+---

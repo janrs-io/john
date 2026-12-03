@@ -12,7 +12,7 @@ description: "Preparing Kubernetes master and worker nodes on AlmaLinux 8.6: pac
 > [!TIP]
 > Kubernetes Binary Deployment — Initializing the Server Environment
 
-***
+---
 
 # System Initialization
 
@@ -102,6 +102,7 @@ chmod 755 /etc/sysconfig/modules/ip_conntrack.modules
 
 > [!WARNING]
 > On kernels older than `4.1`, set `fs.may_detach_mounts=1` and `net.ipv4.tcp_tw_recycle=0`.
+>
 > - Enabling `net.ipv4.tcp_tw_recycle=1` breaks internal NAT/load-balanced TCP connections in Kubernetes.
 > - Leaving `fs.may_detach_mounts=0` can cause Pods to get stuck in `Terminating` with `UnmountVolume.TearDown failed for volume` (see [kubernetes/kubernetes#51835](https://github.com/kubernetes/kubernetes/issues/51835) and [Red Hat Bugzilla #1441737](https://bugzilla.redhat.com/show_bug.cgi?id=1441737)).
 
@@ -249,6 +250,6 @@ touch /tmp/k8s_init.lock
 shutdown -r now
 ```
 
-***
+---
 
 Server initialization is now complete.

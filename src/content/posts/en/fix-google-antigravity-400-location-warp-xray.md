@@ -231,9 +231,7 @@ Place the Google AI and ecosystem rule at the top of `routing.rules`:
       },
       {
         "type": "field",
-        "protocol": [
-          "bittorrent"
-        ],
+        "protocol": ["bittorrent"],
         "outboundTag": "blocked"
       }
     ]
@@ -244,6 +242,7 @@ Place the Google AI and ecosystem rule at the top of `routing.rules`:
 #### Rule Breakdown & Trade-offs
 
 Each entry targets a specific part of the Google AI stack:
+
 - **Antigravity**: `full:daily-cloudcode-pa.googleapis.com` (and `cloudcode-pa.googleapis.com`, also covered by `domain:googleapis.com`).
 - **Gemini & Developer APIs**: `domain:gemini.google.com`, `domain:ai.google.dev`, `domain:deepmind.google`, `domain:generativelanguage.googleapis.com`.
 - **AI Studio & Backend**: `domain:aistudio.google.com`, `domain:clients6.google.com`, `domain:makersuite.google.com`.
@@ -251,6 +250,7 @@ Each entry targets a specific part of the Google AI stack:
 - **Full Consistency Fallback (`geosite:google`)**: Ensures auxiliary domains such as `accounts.google.com`, `gstatic.com`, and `googleusercontent.com` share the **exact same WARP egress IP** as the AI apps, eliminating session IP-mismatch blocks.
 
 > **Trade-off on `geosite:google`**:
+>
 > - **Keep `geosite:google` (Recommended for NotebookLM / full Google AI suite)**: Most reliable for preventing hidden subdomain or auth-IP mismatches. Two minor trade-offs apply: (1) `www.google.com` search may occasionally show a one-time reCAPTCHA due to shared WARP IPs; (2) YouTube, Gmail, and Google Drive also traverse `127.0.0.1:40000` with minimal latency overhead. Non-Google traffic and other VPS services remain completely unaffected.
 > - **Minimal Mode (Omit `geosite:google`)**: If you only use Antigravity or prefer direct egress for Google Search, remove `geosite:google` and keep only the explicit service domains above (add `"domain:accounts.google.com"` if needed for NotebookLM login consistency).
 
@@ -294,6 +294,7 @@ If an **incognito window** still shows "region not supported" after routing is v
 ### 7.1 Isolate Network Routing vs. Account Lock (Signed-Out Incognito Test)
 
 Open `https://aistudio.google.com/`, `https://gemini.google.com/`, or `https://notebooklm.google.com/` in an **incognito window without signing in**:
+
 - **Blocked while signed out**: A related domain is still bypassing WARP or hitting an IP-consistency check. Verify `geosite:google` and `sniffing` are active, and confirm both `xray` and `warp-svc` are `active`.
 - **Loads fine signed out, blocked immediately after sign-in**: This is **100% an account region or eligibility restriction**. Changing network egress will not fix it; audit the account settings below.
 
@@ -307,6 +308,7 @@ Open `https://aistudio.google.com/`, `https://gemini.google.com/`, or `https://n
 ### 7.3 Audit Hidden Google Payments Profiles
 
 Even after updating your primary account country, an old payment profile tied to an unsupported region can still trigger blocks:
+
 1. Open [pay.google.com](https://pay.google.com) → **Settings**.
 2. Check **Country/Region** across **all** profiles (use the top dropdown if multiple profiles exist).
 3. Close any legacy profile tied to an unsupported region at the bottom of Settings (propagation typically takes 3–7 days).

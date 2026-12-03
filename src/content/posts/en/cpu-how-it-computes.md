@@ -29,7 +29,7 @@ Switches `a` and `b` control whether electricity reaches the light bulb. Using `
 
 Simple as they look, these three tables represent the physical bedrock of modern computers. A modern CPU is built by composing billions of tiny switches acting according to rules just like these.
 
-***
+---
 
 ## George Boole
 
@@ -55,7 +55,7 @@ Compare these Boolean truth tables with the three electrical circuit tables abov
 
 In 1932, **Claude Shannon** studied George Boole's theory at the University of Michigan and later worked on MIT's mechanical **Differential Analyzer**. Shannon realized that electronic switches (`1`/`0`), binary numbers (`1`/`0`), and Boolean truth tables are all manifestations of the same algebra, founding the field of **Digital Circuit Design** and showing how electronic switches can execute logic and arithmetic.
 
-***
+---
 
 ## Scaling from Binary Addition to Complex Computation
 

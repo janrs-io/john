@@ -14,7 +14,7 @@ description: "An overview of Google's Service Weaver framework for Go, letting y
 
 GitHub Repository: [https://github.com/ServiceWeaver/weaver](https://github.com/ServiceWeaver/weaver "https://github.com/ServiceWeaver/weaver")
 
-*The debate between monoliths and microservices seems endless.*
+_The debate between monoliths and microservices seems endless._
 
 Depending on who you ask and what they have built, you will get a different answer every time. In practice, the right choice depends on team size, traffic volume, and product complexity. Both approaches have clear trade-offs—but what if you could get the best of both worlds? That is exactly what Google's open-source framework aims to offer. Let's take a closer look.
 

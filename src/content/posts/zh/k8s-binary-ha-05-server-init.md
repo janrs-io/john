@@ -12,14 +12,14 @@ description: "安装 k8s 所需软件以及依赖包和常用软件 加载 ipvs 
 > [!TIP]
 > 二进制部署 `k8s` - 初始化系统环境
 
-***
+---
 
 # 初始化系统环境
 
 > [!NOTE]
-> 需要在每台服务器都执行。  
+> 需要在每台服务器都执行。
 
-> 只需要初始化部署 `k8s` 集群的服务器。  
+> 只需要初始化部署 `k8s` 集群的服务器。
 
 > 部署 `etcd` 集群的服务器不需要初始化。
 
@@ -53,7 +53,7 @@ cat /etc/hosts
 dnf install epel-release -y
 ```
 
-安装 `k8s` 所需软件以及依赖包和常用软件  
+安装 `k8s` 所需软件以及依赖包和常用软件
 
 ```shell
 dnf install conntrack ipvsadm ipset jq curl sysstat libseccomp wget vim  net-tools git unzip tar curl iptables rsyslog -y
@@ -68,13 +68,13 @@ systemctl stop firewalld && systemctl disable firewalld
 ## 启动并清空 `iptables` 规则链
 
 > [!NOTE]
-> 参数 `-F` 清空规则链  
+> 参数 `-F` 清空规则链
 
-> 参数 `-X` 清空用户自定义的空链  
+> 参数 `-X` 清空用户自定义的空链
 
-> 参数 `-F -t nat`清空 `nat` 表的所有链  
+> 参数 `-F -t nat`清空 `nat` 表的所有链
 
-> 参数 `-X -t nat` 清空用户自定义的 `nat` 表的所有空链  
+> 参数 `-X -t nat` 清空用户自定义的 `nat` 表的所有空链
 
 ```shell
 iptables -F && iptables -X && iptables -F -t nat && iptables -X -t nat
@@ -83,9 +83,9 @@ iptables -F && iptables -X && iptables -F -t nat && iptables -X -t nat
 ## 关闭 `swap` 分区
 
 > [!NOTE]
-> 关闭 `swap` 分区，否则 `kubelet` 会启动失败  
+> 关闭 `swap` 分区，否则 `kubelet` 会启动失败
 
-> *可以设置 `kubelet` 启动参数 `–fail-swap-on` 为 `false` 关闭 `swap` 检查*
+> _可以设置 `kubelet` 启动参数 `–fail-swap-on` 为 `false` 关闭 `swap` 检查_
 
 ```shell
 swapoff -a && \
@@ -131,22 +131,22 @@ chmod 755 /etc/sysconfig/modules/ip_conntrack.modules
 ## 优化内核参数
 
 > [!WARNING]
-> **内核低于 `4.1` 版本需要添加 `fs.may_detach_mounts=1` 和 `net.ipv4.tcp_tw_recycle=0`**  
+> **内核低于 `4.1` 版本需要添加 `fs.may_detach_mounts=1` 和 `net.ipv4.tcp_tw_recycle=0`**
 
->   
+>
 
 > 在内核低于 `4.1` 中，不要设置 `net.ipv4.tcp_tw_recycle` 这个参数为 `1`
-> ，网上有不少教程没提到或者内核版本过低系统默认设置为 `1`   
+> ，网上有不少教程没提到或者内核版本过低系统默认设置为 `1`
 
 > 开启此参数，对于外网的 `sockets` 链接会快速回收。但是对于内网会导致大量的 `TCP` 链接建立错误。`k8s`
-> 使用的都是在内网，所以要禁用！设置为 `0`  
+> 使用的都是在内网，所以要禁用！设置为 `0`
 
-> 有关 `net.ipv4.tcp_tw_recycle` 参数查看文章(https://cloud.tencent.com/developer/article/1683704)  
+> 有关 `net.ipv4.tcp_tw_recycle` 参数查看文章(https://cloud.tencent.com/developer/article/1683704)
 
->   
+>
 
 > 参数 `fs.may_detach_mounts` 则是跟容器相关的。该参数如果设置为 `0`，会导致服务变更后旧 `pod`
-> 在回收时会一直卡在 `Terminating` 的状态，会重复出现 `UnmountVolume.TearDown failed for volume` 错误。  
+> 在回收时会一直卡在 `Terminating` 的状态，会重复出现 `UnmountVolume.TearDown failed for volume` 错误。
 
 > 有关 `fs.may_detach_mounts` 参数产生的 `bug` 查看文章(https://github.com/kubernetes/kubernetes/issues/51835)
 > 以及 (https://bugzilla.redhat.com/show_bug.cgi?id=1441737) 。
@@ -270,11 +270,12 @@ systemctl start chronyd
 timedatectl status
 ```
 
-*显示如下*
-> [!NOTE]
-> `Time zone: Asia/Shanghai (CST, +0800)` 表示使用东八区时区  
+_显示如下_
 
-> `System clock synchronized: yes` 表示时区有同步  
+> [!NOTE]
+> `Time zone: Asia/Shanghai (CST, +0800)` 表示使用东八区时区
+
+> `System clock synchronized: yes` 表示时区有同步
 
 > `NTP service: active` 表示开启了时区同步服务
 
@@ -332,7 +333,6 @@ systemctl restart systemd-journald
 ## 创建 `k8s_init.lock`
 
 初始化后创建 `k8s_init.lock` 文件。
-  
 
 下次初始化查看是否有该文件，以免重复初始化造成意外问题。
 
@@ -346,6 +346,6 @@ touch /tmp/k8s_init.lock
 shutdown -r now
 ```
 
-***
+---
 
 ## 至此。初始化系统环境完成。

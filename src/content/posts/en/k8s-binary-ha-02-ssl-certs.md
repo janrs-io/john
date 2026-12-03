@@ -12,7 +12,7 @@ description: "Demystifying X.509 SSL/TLS certificates in Kubernetes and etcd: CA
 > [!TIP]
 > Kubernetes Binary Deployment — SSL/TLS Certificates
 
-***
+---
 
 # 1. Introduction to SSL/TLS Certificates
 
@@ -68,6 +68,7 @@ In a distributed cluster like `etcd`, every node simultaneously acts as a server
 
 > [!NOTE]
 > `cfssl` uses a JSON CA config file:
+>
 > - `expiry`: Certificate validity duration
 > - `profiles`: Named signing profiles (`server`, `client`, `peer`)
 > - `server auth`: Usage for server-side TLS
@@ -78,44 +79,32 @@ Example `ca-config.json`:
 
 ```json
 {
-    "signing": {
-        "default": {
-            "expiry": "43800h"
-        },
-        "profiles": {
-            "server": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "server auth"
-                ]
-            },
-            "client": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "client auth"
-                ]
-            },
-            "peer": {
-                "expiry": "43800h",
-                "usages": [
-                    "signing",
-                    "key encipherment",
-                    "server auth",
-                    "client auth"
-                ]
-            }
-        }
+  "signing": {
+    "default": {
+      "expiry": "43800h"
+    },
+    "profiles": {
+      "server": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "server auth"]
+      },
+      "client": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "client auth"]
+      },
+      "peer": {
+        "expiry": "43800h",
+        "usages": ["signing", "key encipherment", "server auth", "client auth"]
+      }
     }
+  }
 }
 ```
 
 # 3. Certificates Required by `etcd`
 
 An `etcd` cluster needs:
+
 - An `etcd` **CA root certificate**
 - A **`server` certificate** for each `etcd` node
 - A **`peer` certificate** for node-to-node communication
@@ -141,6 +130,7 @@ Kubernetes feels complex certificate-wise only because its control-plane and nod
 > Virtually all cluster control-plane communication flows through `kube-apiserver`. Inspecting `kube-apiserver`'s CLI flags makes every required certificate obvious.
 
 Official references:
+
 - [Kubernetes Command-Line Tools Reference](https://kubernetes.io/docs/reference/command-line-tools-reference/)
 - [PKI Certificates and Requirements](https://kubernetes.io/docs/setup/best-practices/certificates/)
 
@@ -187,6 +177,7 @@ Official references:
 ## 5. `kubelet`
 
 `kubelet` runs on every worker node and involves four certificates:
+
 - `kubelet` CA root certificate (or cluster CA)
 - `kubelet` server certificate
 - `kubelet` client certificate (when calling `kube-apiserver`)
@@ -277,4 +268,4 @@ With **TLS Bootstrapping**, `kubelet` starts with a bootstrap token and automati
 --etcd-keyfile
 ```
 
-***
+---

@@ -11,18 +11,14 @@ description: "kube-scheduler 作为 kube-apiserver 的调度器，需要访问 k
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `kube-scheduler`
 
-***
+---
 
 # 部署 `kube-scheduler`
 
 `kube-scheduler` 作为 `kube-apiserver` 的调度器，需要访问 `kube-apiserver` 的服务，所以需要 `kube-apiserver` 的 `ca`
 机构为其签发客户端 `client` 证书。
-  
-
-  
 
 这里 `kube-controller` 部署在 `kube-apiserver` 的服务器上，不单独部署。
-  
 
 `ip` 设置成 `kube-apiserver` 的一样的就行。
 
@@ -31,12 +27,12 @@ description: "kube-scheduler 作为 kube-apiserver 的调度器，需要访问 k
 ### 1-1.创建 `csr` 请求文件
 
 > [!NOTE]
-> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-scheduler`  
+> `CN` 参数表示用户名，必须设置为 `k8s` 中设定的 `system:kube-scheduler`
 
-> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-scheduler`  
+> `O` 参数表示用户组，必须设置为 `k8s` 中设定的 `system:kube-scheduler`
 
 > `kubernetes` 内置的 `ClusterRoleBindings` 中，`system:kube-scheduler` 赋予 `kube-scheduler`
-> 工作所需的权限。  
+> 工作所需的权限。
 
 > `kube-schduler` 同样作为客户端，不需要设置 `hosts` 参数。
 
@@ -83,13 +79,13 @@ scp /ssl/apiserver-scheduler-client*.pem root@172.16.222.123:/etc/kubernetes/pki
 ## 3.创建 `kubeconfig`
 
 > [!NOTE]
-> `kube-scheduler` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。  
+> `kube-scheduler` 是使用 `kubeconfig` 跟 `kube-apiserver` 进行通信的。
 
-> `kubeconfig` 配置文件中会包含了 `kube-scheduler` 的客户端 `client` 证书信息以及身份信息。  
+> `kubeconfig` 配置文件中会包含了 `kube-scheduler` 的客户端 `client` 证书信息以及身份信息。
 
->   
+>
 
-> 需要在每台服务器都创建该请求文件。  
+> 需要在每台服务器都创建该请求文件。
 
 > 以下操作在每台 `master` 服务器创建，`ip` 地址设置为本地的 `kube-apiserver` 的服务地址 `ip`。
 
@@ -213,9 +209,8 @@ kubectl config use-context system:kube-scheduler \
 
 > [!NOTE]
 > 每台 `master` 服务器都要创建。每台服务器的启动配置文件一样。
->   
 
->   
+>
 
 > 注意：以下的配置中，日志等级设置为：`4`。日志产生的速度会非常快。学习部署后可以设置为：`2`。
 
@@ -284,7 +279,8 @@ systemctl start kube-scheduler
 kubectl get cs
 ```
 
-*显示*
+_显示_
+
 > [!NOTE]
 > 可以看到 `kube-controller-manager` 和 `kube-scheduler` 的 `STATUS` 都为 `Healthy`。
 
@@ -326,6 +322,6 @@ systemctl status kube-scheduler
 journalctl -l --no-pager  -u kube-scheduler
 ```
 
-***
+---
 
 ## 至此。`kube-scheduler` 部署成功。

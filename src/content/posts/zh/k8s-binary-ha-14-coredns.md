@@ -12,7 +12,7 @@ description: "直接下载对应硬件架构的 coredns。 如果 wget 下载慢
 > [!TIP]
 > 二进制部署 `k8s` - 部署 `coredns` 插件
 
-***
+---
 
 # 部署 `coredns` 插件
 
@@ -22,9 +22,8 @@ description: "直接下载对应硬件架构的 coredns。 如果 wget 下载慢
 ## 安装
 
 直接下载对应硬件架构的 `coredns`。
-  
 
-*如果 `wget` 下载慢的手动下载再上传*
+_如果 `wget` 下载慢的手动下载再上传_
 
 ```shell
 cd /home/ && \
@@ -47,7 +46,6 @@ mkdir -p /etc/coredns/
 
 > [!NOTE]
 > `coredns` 需要访问 `kube-apiserver` 获取数据。
->   
 
 > 需要 `kube-apiserver` 的 `ca` 机构为其颁发客户端 `client` 证书。
 
@@ -84,9 +82,8 @@ grep apiserver-coredns-client
 ```
 
 分发证书
-  
 
-*分发到 `node` 节点*
+_分发到 `node` 节点_
 
 ```shell
 scp /ssl/apiserver-coredns-client*.pem root@172.16.222.231:/etc/kubernetes/pki/apiserver/ && \
@@ -98,12 +95,10 @@ scp /ssl/apiserver-ca.pem root@172.16.222.231:/etc/kubernetes/pki/apiserver/
 
 > [!NOTE]
 > 需要指定 `tls` 证书。也就是场面创建的 `client` 证书以及 `ca` 证书。
->   
 
 > 官方文档地址：(https://coredns.io/plugins/kubernetes/)
->   
 
->   
+>
 
 > 在 `node` 节点操作。
 
@@ -133,12 +128,10 @@ EOF
 
 > [!NOTE]
 > 除了需要创建客户端证书外，还需要创建 `RBAC` 授权。因为前面部署的 `kube-apiserver` 开启了 `RBAC` 鉴权。
->   
 
 > 这里的集群用户跟上面创建客户端证书指定的用户一致：`coredns`。
->   
 
->   
+>
 
 > 在 `master` 节点操作。
 
@@ -226,15 +219,14 @@ systemctl status coredns --no-pager -l
 ```
 
 检查是否有错误。直接打印日志文件查看
-  
 
-*没有显示任何错误表示启动成功*
+_没有显示任何错误表示启动成功_
 
 ```shell
 cat /var/log/coredns/coredns.log
 ```
 
-*显示如下，没有任何错误*
+_显示如下，没有任何错误_
 
 ```text
 .:53
@@ -258,7 +250,6 @@ systemctl enable coredns
 
 > [!NOTE]
 > `busybox` 不要用 `1.28.4` 的版本，有 `bug`。就算是 `coredns` 正常运行，也无法正常测试。
->   
 
 > 用 `1.28.3` 版本的进行测试。并且创建一个 `dev` 命名空间进行测试。
 
@@ -316,7 +307,7 @@ kubectl apply -f /home/busybox.yaml
 kubectl get pods -n dev
 ```
 
-*显示*
+_显示_
 
 ```text
 NAME                       READY   STATUS    RESTARTS   AGE
@@ -329,7 +320,7 @@ busybox-5b75bcbcb8-pqrqr   1/1     Running   0          118s
 kubectl exec -it busybox-5b75bcbcb8-pqrqr -n dev cat /etc/resolv.conf
 ```
 
-*显示*
+_显示_
 
 ```text
 kubectl exec [POD] [COMMAND] is DEPRECATED and will be removed in a future version. Use kubectl exec [POD] -- [COMMAND] instead.
@@ -346,7 +337,7 @@ options ndots:5
 kubectl exec -it busybox-5b75bcbcb8-pqrqr -n dev -- nslookup www.baidu.com
 ```
 
-*显示如下表示有正常解析*
+_显示如下表示有正常解析_
 
 ```text
 Server:    10.68.0.1
@@ -365,7 +356,7 @@ Address 2: 14.215.177.39
 kubectl exec -it busybox-5b75bcbcb8-pqrqr -n dev -- nslookup kubernetes.default
 ```
 
-*显示如下表示有正常解析*
+_显示如下表示有正常解析_
 
 ```text
 Server:    10.68.0.1
@@ -379,7 +370,6 @@ Address 1: 10.68.0.1
 
 > [!NOTE]
 > 部署 `nginx` 并且创建 `nginx` 服务，再用 `busybox` 检测是否能自动发现服务。
->   
 
 > `nginx` 部署在跟 `busybox` 同个命名空间 `dev` 下。
 
@@ -433,7 +423,7 @@ kubectl apply -f /home/nginx.yaml
 kubectl get svc -n dev
 ```
 
-*显示*
+_显示_
 
 ```text
 NAME        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
@@ -446,7 +436,7 @@ nginx-svc   ClusterIP   10.68.141.101   <none>        80/TCP    2m48s
 kubectl exec -it busybox-5b75bcbcb8-pqrqr -n dev -- nslookup nginx-svc
 ```
 
-*显示*
+_显示_
 
 ```text
 Server:    10.68.0.1
@@ -459,9 +449,9 @@ Address 1: 10.68.141.101
 ### 10.检测通过
 
 以上测试全部都可以访问到服务，能够正常显示对应的 `ip`
-  
 
 表示 `coredns` 能够访问外网，并且能够进行服务发现，能够访问其他服务。即正常工作。
-***
+
+---
 
 ## 至此。二进制域名解析插件 `coredns` 部署成功。

@@ -12,7 +12,7 @@ description: "Deploying a 3-node TLS-secured etcd v3.5.5 cluster on AlmaLinux 8.
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying the `etcd` Cluster
 
-***
+---
 
 - **OS**: `AlmaLinux 8.6`
 - **etcd**: `3.5.5`
@@ -480,6 +480,6 @@ rm -rvf /etc/etcd/ssl/*
 rm -rvf /etc/etcd/etcd.conf
 ```
 
-***
+---
 
 The `etcd` cluster is now up and healthy.

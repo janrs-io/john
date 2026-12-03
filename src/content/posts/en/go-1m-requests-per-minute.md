@@ -12,7 +12,7 @@ description: "Concise architecture notes on handling 1 million requests per minu
 ---
 
 > [!NOTE] Reference & Attribution
-> These are concise architecture notes based on **Marcio Castilho**'s classic 2015 engineering post: [*Handling 1 Million Requests per Minute with Golang*](http://marcio.io/2015/07/handling-1-million-requests-per-minute-with-golang/) (`marcio.io`). Rather than reproducing the original article verbatim, this post distills the core architectural lessons for high-throughput Go services.
+> These are concise architecture notes based on **Marcio Castilho**'s classic 2015 engineering post: [_Handling 1 Million Requests per Minute with Golang_](http://marcio.io/2015/07/handling-1-million-requests-per-minute-with-golang/) (`marcio.io`). Rather than reproducing the original article verbatim, this post distills the core architectural lessons for high-throughput Go services.
 
 ## The Problem: Ingestion at Scale
 
@@ -50,7 +50,7 @@ HTTP Request -> Handler -> [ Buffered JobQueue ] -> Dispatcher -> [ WorkerPool ]
 - **Eliminate Unnecessary Network Hops**: For stateless, fire-and-forget ingestion tasks where brief in-memory buffering is acceptable, Go's CSP primitives (`goroutines` + `channels`) replace an entire external queue tier.
 - **Keep Per-Request Allocation Minimal**: Reusing buffers, avoiding unnecessary JSON re-marshaling, and bounding concurrency keep GC overhead low at high RPS.
 
-## When *Not* to Use an In-Memory Pool Alone
+## When _Not_ to Use an In-Memory Pool Alone
 
 An in-memory worker pool trades durability for throughput and simplicity:
 

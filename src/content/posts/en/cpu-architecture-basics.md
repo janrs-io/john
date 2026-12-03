@@ -33,7 +33,7 @@ From basic circuit physics, those three circuits produce the following three out
 
 Don't underestimate these three simple switch-and-bulb tables—they form the physical foundation of modern computing. Even a complex modern CPU evolved from building blocks just like these. To see how that leap happened, we need two pioneers: British mathematician **George Boole** and American electrical engineer **Claude Shannon**.
 
-***
+---
 
 ## George Boole
 
@@ -57,7 +57,7 @@ Look closely at those three Boolean truth tables: **they are identical to the th
 
 That bridge between physics and mathematics is the breakthrough: mathematical logic can be physically realized using electrical circuits.
 
-***
+---
 
 ## Claude Shannon
 
@@ -65,7 +65,7 @@ In 1932, **Claude Shannon** entered the University of Michigan, where he encount
 
 Shannon's landmark insight was connecting binary electronic switches (`1` and `0` for on and off) directly to Boolean logic (`1` and `0` in truth tables) and binary arithmetic. By replacing slow mechanical linkages with electronic switching circuits that implement Boolean gates, he laid the foundation for **Digital Circuit Design**.
 
-***
+---
 
 ## From 1-Bit Addition to Complex Math
 

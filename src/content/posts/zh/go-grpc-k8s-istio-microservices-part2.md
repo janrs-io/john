@@ -486,7 +486,7 @@ func InitServer(conf *config.Config) (v1.PingServiceServer, error) {
 
 在 `pingservice` 目录下执行以下 `wire` 命令重新生成依赖注入文件：
 
-> *如果出现 `go.mod` 引入错误，只需在 `pingservice` 目录中再次运行 `go mod tidy`。*
+> _如果出现 `go.mod` 引入错误，只需在 `pingservice` 目录中再次运行 `go mod tidy`。_
 
 ```bash
 wire ./...
@@ -510,7 +510,7 @@ go run cmd/main.go
 
 ```json
 {
-    "msg": "response ping msg:best practice and msg from pong service is: response pong msg:request from ping service"
+  "msg": "response ping msg:best practice and msg from pong service is: response pong msg:request from ping service"
 }
 ```
 
@@ -522,4 +522,4 @@ go run cmd/main.go
 
 在下一部分中，我们将利用 `Jenkins/Gitlab/Harbor` 和 `Kubernets/Istio` 进行 `devops` 的 `CICD` 部署。
 
-***
+---

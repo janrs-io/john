@@ -11,6 +11,7 @@ description: "A clear, analogy-driven guide to the 5 Linux I/O models (BIO, NIO,
 ---
 
 In this post, we answer three classic systems questions:
+
 1. What are the 5 I/O models?
 2. What is the real difference between **synchronous vs. asynchronous** and **blocking vs. non-blocking**?
 3. How do `select`, `poll`, and `epoll` work?
@@ -38,17 +39,18 @@ The **operating system** sits between hardware and applications, protecting hard
 
 To protect the kernel, virtual memory is split into **kernel space** (with direct hardware access) and **user space** (where application processes run). User processes must invoke kernel system calls (such as `read` and `write` on Linux) to interact with hardware.
 
-***
+---
 
 ### 1. Blocking I/O (`BIO`)
 
 ![Blocking I/O model](../../../assets/images/posts/img-1cc63e646f21.png)
 
 When a process calls `recvfrom`, the kernel begins the I/O operation in two phases:
+
 1. Waiting for data to arrive and be ready in kernel space.
 2. Copying the data from kernel space into user space.
 
-In **Blocking I/O**, the calling thread is suspended through *both* phases until data arrives in user space.
+In **Blocking I/O**, the calling thread is suspended through _both_ phases until data arrives in user space.
 
 > **Milk-tea shop analogy:** You (the process) walk into a shop (the OS), order a milk tea (`recvfrom` syscall), and stand at the counter doing nothing until the barista makes it (kernel prepares data) and hands it over (copies to user space).
 
@@ -72,7 +74,7 @@ I/O Multiplexing (also known as **Event-Driven I/O**) uses system calls such as 
 
 ![Asynchronous I/O model](../../../assets/images/posts/img-d921ae42f381.png)
 
-In **Asynchronous I/O**, the process initiates the I/O request and immediately returns to do other work. The kernel handles *both* waiting for data and copying it into the user-space buffer, and only notifies the process (via a signal or callback) once the entire operation is complete.
+In **Asynchronous I/O**, the process initiates the I/O request and immediately returns to do other work. The kernel handles _both_ waiting for data and copying it into the user-space buffer, and only notifies the process (via a signal or callback) once the entire operation is complete.
 
 > **Analogy:** You order a milk tea, leave your phone number, and go run other errands. The barista makes the drink, puts it at pickup, and calls you only when everything is ready.
 
@@ -82,7 +84,7 @@ In **Asynchronous I/O**, the process initiates the I/O request and immediately r
 
 In **Signal-Driven I/O**, the process registers a `SIGIO` signal handler and continues running without blocking. When data is ready in kernel space, the kernel sends `SIGIO` to trigger the handler, which then copies the data from kernel to user space. Because signals are noisy and hard to scale for TCP sockets, this model is rarely used in practice.
 
-***
+---
 
 ## Part 2: Synchronous vs. Asynchronous, Blocking vs. Non-Blocking
 
@@ -101,17 +103,17 @@ In **Signal-Driven I/O**, the process registers a `SIGIO` signal handler and con
 
 ### Mapping the 4 Combinations to the I/O Models
 
-| | **Blocking** | **Non-Blocking** |
-|---|---|---|
-| **Synchronous** | **BIO / I/O Multiplexing** | **NIO** |
-| **Asynchronous** | **—** | **AIO** |
+|                  | **Blocking**               | **Non-Blocking** |
+| ---------------- | -------------------------- | ---------------- |
+| **Synchronous**  | **BIO / I/O Multiplexing** | **NIO**          |
+| **Asynchronous** | **—**                      | **AIO**          |
 
 - **BIO**: Suspended during both waiting and copying, and completion depends directly on the kernel -> **Synchronous Blocking**.
 - **NIO**: Returns immediately while polling (non-blocking), yet the process still actively polls and drives the synchronous copy -> **Synchronous Non-Blocking**.
 - **I/O Multiplexing**: `select`/`poll`/`epoll` still blocks waiting for readiness and synchronously copies data -> **Synchronous Blocking** (multiplexed across many descriptors).
 - **AIO**: Caller neither blocks on waiting nor performs the synchronous copy; kernel notifies on completion -> **Asynchronous Non-Blocking**.
 
-***
+---
 
 ## Part 3: What Are `select`, `poll`, and `epoll`?
 
@@ -121,7 +123,7 @@ In **Signal-Driven I/O**, the process registers a `SIGIO` signal handler and con
 - **`poll`**: Works much like `select` with **$O(N)$** scanning, but uses a linked/array structure of `pollfd` instead of a fixed bitmask, removing the 1024-descriptor limit.
 - **`epoll`**: Registers descriptors once via `epoll_ctl` and attaches kernel callbacks. When a descriptor becomes ready, it is added directly to a ready list returned by `epoll_wait`. There is no full scan of idle descriptors, achieving **$O(1)$** per-event efficiency and scaling smoothly to tens of thousands of concurrent connections.
 
-***
+---
 
 ## Summary
 

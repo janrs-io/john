@@ -11,7 +11,7 @@ description: "Switching kubelet from manual serving certificates to automatic se
 > [!TIP]
 > Kubernetes Binary Deployment — `kubelet` Self-Signed Server Certificates
 
-***
+---
 
 # `kubelet` Self-Signed Server Certificate Mode
 

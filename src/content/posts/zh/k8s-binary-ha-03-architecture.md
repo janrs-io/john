@@ -12,20 +12,17 @@ description: "k8s 版本：1.23.9 coredns 版本：1.9.3 calico 版本：3.24 �
 > [!TIP]
 > 二进制部署 `k8s` - 方案
 
-***
+---
 
 # 方案
 
 ## 版本
 
 `k8s` 版本：`1.23.9`
-  
 
 `coredns` 版本：`1.9.3`
-  
 
 `calico` 版本：`3.24`
-  
 
 系统：`AlamLinux8.6` ，内核版本：`4.18`
 
@@ -42,18 +39,17 @@ description: "k8s 版本：1.23.9 coredns 版本：1.9.3 calico 版本：3.24 �
 - 一台服务器部署 `node` 节点
 
 配置如下：
-  
 
-*全部为 `4c4G`*
+_全部为 `4c4G`_
 
-| 主机名称 | 操作系统 | 配置 | IP | 部署服务 |
-| -- | ---- | --- | --- | ------- |
-| `etcd-01` | `Alma-8.6` | `4c4G` | `172.16.222.111` | `etcd` |
-| `etcd-02` | `Alma-8.6` | `4c4G` | `172.16.222.112` | `etcd` |
-| `etcd-03` | `Alma-8.6` | `4c4G` | `172.16.222.113` | `etcd` |
-| `k8s-master-01` | `Alma-8.6` | `4c4G` | `172.16.222.121` | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
-| `k8-master-02` | `Alma-8.6` | `4c4G` | `172.16.222.122` | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
-| `k8-master-03` | `Alma-8.6` | `4c4G` | `172.16.222.123` | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
-| `k8s-ha-master` | `Alma-8.6` | `4c4G` | `172.16.222.201`,`vip172.16.222.110` | `nginx`,`keepalived` |
-| `k8s-ha-backup` | `Alma-8.6` | `4c4G` | `172.16.222.202` | `nginx`,`keepalived` |
-| `node` | `Alma-8.6` | `4c4G` | `172.16.222.231` | `kubelet` , `kube-proxy`,`coredns`,`calico` |
+| 主机名称        | 操作系统   | 配置   | IP                                   | 部署服务                                                         |
+| --------------- | ---------- | ------ | ------------------------------------ | ---------------------------------------------------------------- |
+| `etcd-01`       | `Alma-8.6` | `4c4G` | `172.16.222.111`                     | `etcd`                                                           |
+| `etcd-02`       | `Alma-8.6` | `4c4G` | `172.16.222.112`                     | `etcd`                                                           |
+| `etcd-03`       | `Alma-8.6` | `4c4G` | `172.16.222.113`                     | `etcd`                                                           |
+| `k8s-master-01` | `Alma-8.6` | `4c4G` | `172.16.222.121`                     | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
+| `k8-master-02`  | `Alma-8.6` | `4c4G` | `172.16.222.122`                     | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
+| `k8-master-03`  | `Alma-8.6` | `4c4G` | `172.16.222.123`                     | `kube-apiserver` , `kuber-controller-manager` , `kube-scheduler` |
+| `k8s-ha-master` | `Alma-8.6` | `4c4G` | `172.16.222.201`,`vip172.16.222.110` | `nginx`,`keepalived`                                             |
+| `k8s-ha-backup` | `Alma-8.6` | `4c4G` | `172.16.222.202`                     | `nginx`,`keepalived`                                             |
+| `node`          | `Alma-8.6` | `4c4G` | `172.16.222.231`                     | `kubelet` , `kube-proxy`,`coredns`,`calico`                      |

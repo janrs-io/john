@@ -13,7 +13,7 @@ Golang是高效的，非常高效。这种效率在很大程度上要归功于�
 
 那么，我们如何使用Golang来并发地进行多个http调用呢？如果你使用过C#或现代JavaScript，你可能使用过async/await来进行多个api调用。Golang并不那么容易，但这都是以效率为名义的。Go总是至少有一个goroutine在运行，它负责运行main()。我们可以在函数调用前用关键字go催生新的例程。如果你从事过Java/C#的异步调用，那么goroutine可能会让你想起上下文的概念。 Go Scheduler允许开发者制作成千上万个这种轻量级的goroutines，并为我们管理每个goroutines所花费的CPU时间。每当一个以go为前缀的函数被执行时，就会创建一个新的goroutine来运行该函数，主goroutine在生成一个新的goroutine后立即继续前进，直到它遇到一个阻塞操作符（类似于C#或Js中的await）。
 
-***
+---
 
 ## 原始调用
 
@@ -55,7 +55,7 @@ func checkUrl(url string) {
 }
 ```
 
-***
+---
 
 ## 高性能调用
 
@@ -64,6 +64,7 @@ func checkUrl(url string) {
 第二，我们需要添加一个跟踪器，来跟踪我们应该期待多少个值从这个通道出来。这可以通过使用sync.WaitGroup.WaitGroup的类型来完成。
 
 落实这两个想法，代码如下。
+
 ```go
 import (
 	"fmt"
@@ -115,4 +116,4 @@ func checkUrl(url string, c chan string, wg *sync.WaitGroup) {
 }
 ```
 
-***
+---

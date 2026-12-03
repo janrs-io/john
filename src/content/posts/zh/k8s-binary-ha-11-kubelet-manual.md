@@ -9,11 +9,11 @@ description: "在 node 节点上，kubelet 是需要对外提供服务的。在 
 ---
 
 > [!TIP]
-> 二进制部署 `k8s` - 部署 `kubelet`   
+> 二进制部署 `k8s` - 部署 `kubelet`
 
 > 手动颁发证书方式
 
-***
+---
 
 # 部署 `kubelet`
 
@@ -21,22 +21,12 @@ description: "在 node 节点上，kubelet 是需要对外提供服务的。在 
 > 部署 `kubelet` 之前需要初始化系统环境。
 
 在 `node` 节点上，`kubelet` 是需要对外提供服务的。在 `k8s` 中，调用 `kubelet` 服务的也只有 `kube-apiserver`。
-  
 
 所以，`kubelet` 可以拥有自身的 `ca` 签发机构。
-  
-
-  
 
 `kubelet` 自身作为服务，需要生成自身的 `server` 证书。
-  
-
-  
 
 并且 `kube-apiserver` 需要调用 `kubelet` 以调度 `pod` ，所以 `kubelet` 需要为 `kube-apiserber` 签发客户端 `client` 证书。
-  
-
-  
 
 `node` 节点上的 `kubelet` 在使用 `kubeconfig` 跟 `kube-apiserver` 建立连接的时候，也需要 `kube-apiserver`
 为其颁发客户端 `client` 证书。
@@ -73,6 +63,7 @@ dnf install docker-ce -y
 ```
 
 创建 `docder` 的 配置文件 `daemon-reload`
+
 > [!NOTE]
 > `Docker` 在默认情况下使用的 `Cgroup Driver` 为 `cgroupfs` ，而 `kubernetes` 推荐使用 `systemd` 来代替 `cgroupfs`
 
@@ -118,9 +109,8 @@ docker pull registry.aliyuncs.com/google_containers/pause:3.6
 ## 4.上传组件
 
 上传 `kubectl` , `kubelet` , `kube-proxy` 组件
-  
 
-*前面已经下载到 `k8s-master01` 服务器，直接上传即可*
+_前面已经下载到 `k8s-master01` 服务器，直接上传即可_
 
 ```shell
 cd /home/kubernetes/server/bin/ && \
@@ -162,7 +152,7 @@ grep kubelet-ca
 ### 5-2.创建 `kubelet` `server` 证书
 
 > [!NOTE]
-> 这里部署的 `node` 节点的 `ip` 地址为：`172.16.222.231`。  
+> 这里部署的 `node` 节点的 `ip` 地址为：`172.16.222.231`。
 
 > 生成的 `server` 证书只针对该服务器生成。
 
@@ -202,7 +192,6 @@ grep kubelet-server
 ### 5-3.创建 `kubelet` 提供给 `kube-apiserver` 访问的 `client` 证书
 
 该证书由 `kubelet` 的 `ca` 签发机构创建。
-  
 
 客户端 `client` 证书不需要设置 `hosts` 参数。
 
@@ -238,22 +227,15 @@ grep kubelet-apiserver-client
 ### 5-4.创建 `kube-apiserver` 提供给 `kubelet` 建立连接的 `client` 证书
 
 > [!NOTE]
-> `kubelet` 是使用 `system:node:<nodeName>` 的用户名以及 `system:nodes` 的用户组访问 `kube-apiserver` 的。  
+> `kubelet` 是使用 `system:node:<nodeName>` 的用户名以及 `system:nodes` 的用户组访问 `kube-apiserver` 的。
 
 > 只有指定了 `<nodeName>` 的 `kubelet` 才会被授权访问 `kube-apiserver`。
 
 关于证书要求以及 `Node` 鉴权查看官方文档说明：
-  
-
-  
 
 证书要求文档：(https://kubernetes.io/zh-cn/docs/setup/best-practices/certificates/)
-  
 
 `Node` 鉴权文档：(https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/node/)
-  
-
-  
 
 该证书由 `kube-apiserver` 的 `ca` 签发机构创建。
 
@@ -342,14 +324,12 @@ scp /ssl/apiserver-ca.pem root@172.16.222.231:/etc/kubernetes/pki/apiserver/
 
 > [!NOTE]
 > `kubelet` 是使用 `kubeconfig` 跟 `kube-apiserver` 建立连接的。
->   
 
-> 在 `kubeconfig` 配置文件中会包含 `kubelet`  的客户端 `client` 证书信息以及身份信息。  
+> 在 `kubeconfig` 配置文件中会包含 `kubelet` 的客户端 `client` 证书信息以及身份信息。
 
->   
+>
 
 > 由于已经部署了 `master` 高可用，所以设置集群参数的时候指定的参数：`--server` 需要指向 `vip` 地址。
->   
 
 > 也就是前面创建的 `172.16.222.110`，并且端口为 `8443`。
 
@@ -394,7 +374,7 @@ kubectl config use-context kubelet \
 ### 8-1.设置 `kube-apiserver` 的客户端证书参数
 
 > [!NOTE]
-> `kube-apiserver` 作为访问 `kubelet` 服务的客户端，需要提供 `kubelet` 的 `ca` 机构为其颁发的客户端证书。  
+> `kube-apiserver` 作为访问 `kubelet` 服务的客户端，需要提供 `kubelet` 的 `ca` 机构为其颁发的客户端证书。
 
 > 需要在每台 `master` 服务器上修改 `kube-apiserver` 的启动参数。
 
@@ -546,7 +526,7 @@ rm -rvf /var/lib/kubelet/*
 kubectl get nodes
 ```
 
-*显示*
+_显示_
 
 ```text
 NAME         STATUS     ROLES    AGE     VERSION
@@ -555,6 +535,6 @@ k8s-node01   NotReady   <none>   4h38m   v1.23.9
 
 可以看到 `node` 节点已经加入进来了，但是显示的 `NotReady` 是因为 `node` 节点还没部署网络插件。后面再部署网络插件。
 
-***
+---
 
 ## 至此。`node` 节点的 `kubelet` 部署成功。

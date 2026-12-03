@@ -22,7 +22,7 @@ Kubernetes has become the de facto orchestrator for microservice workloads. Its 
 
 Distributed tracing captures requests end-to-end and reconstructs the full call graph across hundreds of services. It measures per-request latency, tracks the lifecycle of HTTP/RPC network calls, and pinpoints performance bottlenecks across service boundaries.
 
-***
+---
 
 The sections below walk through setting up distributed tracing for gRPC services using **Jaeger** on **Kubernetes**, breaking down each Jaeger component and its Kubernetes deployment manifest.
 
@@ -163,46 +163,46 @@ spec:
         app: myapp
     spec:
       containers:
-      - name: myapp
-        image: masroorhasan/myapp
-        ports:
-        - containerPort: 80
-        env:
-        - name: JAEGER_SERVICE_NAME
-          value: myapp
-        - name: JAEGER_AGENT_HOST
-          value: localhost  # default
-        - name: JAEGER_AGENT_PORT
-          value: "6831"
-        resources:
-          limits:
-            memory: 500M
-            cpu: 250m
-          requests:
-            memory: 500M
-            cpu: 250m
-      # sidecar agent
-      - name: jaeger-agent
-        image: jaegertracing/jaeger-agent:1.6.0
-        ports:
-        - containerPort: 5775
-          protocol: UDP
-        - containerPort: 5778
-          protocol: TCP
-        - containerPort: 6831
-          protocol: UDP
-        - containerPort: 6832
-          protocol: UDP
-        command:
-          - "/go/bin/agent-linux"
-          - "--collector.host-port=jaeger-collector.monitoring:14267"
-        resources:
-          limits:
-            memory: 50M
-            cpu: 100m
-          requests:
-            memory: 50M
-            cpu: 100m
+        - name: myapp
+          image: masroorhasan/myapp
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAEGER_SERVICE_NAME
+              value: myapp
+            - name: JAEGER_AGENT_HOST
+              value: localhost # default
+            - name: JAEGER_AGENT_PORT
+              value: "6831"
+          resources:
+            limits:
+              memory: 500M
+              cpu: 250m
+            requests:
+              memory: 500M
+              cpu: 250m
+        # sidecar agent
+        - name: jaeger-agent
+          image: jaegertracing/jaeger-agent:1.6.0
+          ports:
+            - containerPort: 5775
+              protocol: UDP
+            - containerPort: 5778
+              protocol: TCP
+            - containerPort: 6831
+              protocol: UDP
+            - containerPort: 6832
+              protocol: UDP
+          command:
+            - "/go/bin/agent-linux"
+            - "--collector.host-port=jaeger-collector.monitoring:14267"
+          resources:
+            limits:
+              memory: 50M
+              cpu: 100m
+            requests:
+              memory: 50M
+              cpu: 100m
 ```
 
 Sidecars allow per-app routing to different collectors/backends, but they tightly couple the agent's lifecycle to the Pod. During Pod termination, the sidecar may exit before the application finishes flushing spans, losing critical shutdown traces. See [this GitHub issue](https://github.com/jaegertracing/jaeger/issues/295 "GitHub issue") for details on handling `SIGTERM` cleanly.
@@ -232,26 +232,26 @@ spec:
         app: myapp
     spec:
       containers:
-      - name: myapp
-        image: masroorhasan/myapp
-        ports:
-        - containerPort: 80
-        env:
-        - name: JAEGER_SERVICE_NAME
-          value: myapp
-        - name: JAEGER_AGENT_HOST   # NOTE: Point to the Agent daemon on the Node
-          valueFrom:
-            fieldRef:
-              fieldPath: status.hostIP
-        - name: JAEGER_AGENT_PORT
-          value: "6831"
-        resources:
-          limits:
-            memory: 500M
-            cpu: 250m
-          requests:
-            memory: 500M
-            cpu: 250m
+        - name: myapp
+          image: masroorhasan/myapp
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAEGER_SERVICE_NAME
+              value: myapp
+            - name: JAEGER_AGENT_HOST # NOTE: Point to the Agent daemon on the Node
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: JAEGER_AGENT_PORT
+              value: "6831"
+          resources:
+            limits:
+              memory: 500M
+              cpu: 250m
+            requests:
+              memory: 500M
+              cpu: 250m
 ---
 apiVersion: extensions/v1beta1
 kind: DaemonSet
@@ -268,33 +268,33 @@ spec:
         app: jaeger
         jaeger-infra: agent-instance
     spec:
-      hostNetwork: true     # NOTE: Agent is configured to have same IP as the host/node
+      hostNetwork: true # NOTE: Agent is configured to have same IP as the host/node
       dnsPolicy: ClusterFirstWithHostNet
       containers:
-      - name: agent-instance
-        image: jaegertracing/jaeger-agent:1.6.0
-        command:
-          - "/go/bin/agent-linux"
-          - "--collector.host-port=jaeger-collector.monitoring:14267"
-          - "--processor.jaeger-binary.server-queue-size=2000"
-          - "--discovery.conn-check-timeout=500ms"
-        ports:
-        - containerPort: 5775
-          protocol: UDP
-        - containerPort: 6831
-          protocol: UDP
-          hostPort: 6831
-        - containerPort: 6832
-          protocol: UDP
-        - containerPort: 5778
-          protocol: TCP
-        resources:
-          requests:
-            memory: 200M
-            cpu: 200m
-          limits:
-            memory: 200M
-            cpu: 200m
+        - name: agent-instance
+          image: jaegertracing/jaeger-agent:1.6.0
+          command:
+            - "/go/bin/agent-linux"
+            - "--collector.host-port=jaeger-collector.monitoring:14267"
+            - "--processor.jaeger-binary.server-queue-size=2000"
+            - "--discovery.conn-check-timeout=500ms"
+          ports:
+            - containerPort: 5775
+              protocol: UDP
+            - containerPort: 6831
+              protocol: UDP
+              hostPort: 6831
+            - containerPort: 6832
+              protocol: UDP
+            - containerPort: 5778
+              protocol: TCP
+          resources:
+            requests:
+              memory: 200M
+              cpu: 200m
+            limits:
+              memory: 200M
+              cpu: 200m
 ```
 
 It can be tempting to put a Kubernetes `Service` in front of the Agent `DaemonSet` to spread spans across nodes. However, under traffic spikes, sending UDP Thrift packets over the cluster network rather than node-local loopback often causes UDP packet size overflows and dropped spans.
@@ -327,29 +327,29 @@ spec:
         jaeger-infra: collector-pod
     spec:
       containers:
-      - image: jaegertracing/jaeger-collector:1.6.0
-        name: jaeger-collector
-        args: ["--config-file=/conf/collector.yaml"]
-        ports:
-        - containerPort: 14267
-          protocol: TCP
-        - containerPort: 14268
-          protocol: TCP
-        - containerPort: 9411
-          protocol: TCP
-        readinessProbe:
-          httpGet:
-            path: "/"
-            port: 14269
-        volumeMounts:
-        - name: jaeger-configuration-volume
-          mountPath: /conf
-        env:
-        - name: SPAN_STORAGE_TYPE
-          valueFrom:
-            configMapKeyRef:
-              name: jaeger-configuration
-              key: span-storage-type
+        - image: jaegertracing/jaeger-collector:1.6.0
+          name: jaeger-collector
+          args: ["--config-file=/conf/collector.yaml"]
+          ports:
+            - containerPort: 14267
+              protocol: TCP
+            - containerPort: 14268
+              protocol: TCP
+            - containerPort: 9411
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: "/"
+              port: 14269
+          volumeMounts:
+            - name: jaeger-configuration-volume
+              mountPath: /conf
+          env:
+            - name: SPAN_STORAGE_TYPE
+              valueFrom:
+                configMapKeyRef:
+                  name: jaeger-configuration
+                  key: span-storage-type
       volumes:
         - configMap:
             name: jaeger-configuration
@@ -375,10 +375,10 @@ metadata:
     jaeger-infra: collector-service
 spec:
   ports:
-  - name: jaeger-collector-tchannel
-    port: 14267
-    protocol: TCP
-    targetPort: 14267
+    - name: jaeger-collector-tchannel
+      port: 14267
+      protocol: TCP
+      targetPort: 14267
   selector:
     jaeger-infra: collector-pod
   type: ClusterIP
@@ -408,32 +408,32 @@ spec:
         jaeger-infra: query-pod
     spec:
       containers:
-      - image: jaegertracing/jaeger-query:1.6.0
-        name: jaeger-query
-        args: ["--config-file=/conf/query.yaml"]
-        ports:
-        - containerPort: 16686
-          protocol: TCP
-        readinessProbe:
-          httpGet:
-            path: "/"
-            port: 16687
-        volumeMounts:
-        - name: jaeger-configuration-volume
-          mountPath: /conf
-        env:
-        - name: SPAN_STORAGE_TYPE
-          valueFrom:
-            configMapKeyRef:
-              name: jaeger-configuration
-              key: span-storage-type
-        resources:
-          requests:
-            memory: 100M
-            cpu: 100m
-          limits:
-            memory: 100M
-            cpu: 100m
+        - image: jaegertracing/jaeger-query:1.6.0
+          name: jaeger-query
+          args: ["--config-file=/conf/query.yaml"]
+          ports:
+            - containerPort: 16686
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: "/"
+              port: 16687
+          volumeMounts:
+            - name: jaeger-configuration-volume
+              mountPath: /conf
+          env:
+            - name: SPAN_STORAGE_TYPE
+              valueFrom:
+                configMapKeyRef:
+                  name: jaeger-configuration
+                  key: span-storage-type
+          resources:
+            requests:
+              memory: 100M
+              cpu: 100m
+            limits:
+              memory: 100M
+              cpu: 100m
       volumes:
         - configMap:
             name: jaeger-configuration
@@ -452,9 +452,9 @@ metadata:
     jaeger-infra: query-service
 spec:
   ports:
-  - name: jaeger-query
-    port: 16686
-    targetPort: 16686
+    - name: jaeger-query
+      port: 16686
+      targetPort: 16686
   selector:
     jaeger-infra: query-pod
   type: ClusterIP
@@ -462,18 +462,18 @@ spec:
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
- name: jaeger-ui
- namespace: monitoring
- annotations:
-   kubernetes.io/ingress.class: traefik # or nginx or whatever ingress controller
+  name: jaeger-ui
+  namespace: monitoring
+  annotations:
+    kubernetes.io/ingress.class: traefik # or nginx or whatever ingress controller
 spec:
- rules:
- - host: jaeger.internal-host # your jaeger internal endpoint
-   http:
-     paths:
-     - backend:
-         serviceName: jaeger-query
-         servicePort: 16686
+  rules:
+    - host: jaeger.internal-host # your jaeger internal endpoint
+      http:
+        paths:
+          - backend:
+              serviceName: jaeger-query
+              servicePort: 16686
 ```
 
 ## Storage Configuration
@@ -502,7 +502,7 @@ data:
       server-urls: http://elasticsearch:9200
 ```
 
-***
+---
 
 # Monitoring Jaeger Itself
 
@@ -523,4 +523,4 @@ Useful PromQL queries to track:
 - **Collector queue latency (p95)**:
   `histogram_quantile(0.95, sum(rate(jaeger_collector_in_queue_latency_bucket[1m])) by (le, pod))`
 
-***
+---

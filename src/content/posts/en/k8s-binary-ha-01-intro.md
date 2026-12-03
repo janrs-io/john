@@ -12,7 +12,7 @@ description: "Preface to the 18-part hands-on guide for deploying a high-availab
 > [!TIP]
 > Deploying a High-Availability Kubernetes Cluster from Binaries
 
-***
+---
 
 This is a step-by-step, hands-on tutorial series for deploying a high-availability Kubernetes cluster directly from official binaries, using **Calico** as the CNI network plugin.
 

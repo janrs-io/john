@@ -26,7 +26,12 @@ export default defineConfig({
   site: config.site.url,
   trailingSlash: "always",
   server: {
-    allowedHosts: ["debian.mshome.net", "john.blog.test", "localhost", "127.0.0.1"],
+    allowedHosts: [
+      "debian.mshome.net",
+      "john.blog.test",
+      "localhost",
+      "127.0.0.1",
+    ],
   },
   integrations: [
     mdx(),
@@ -39,7 +44,10 @@ export default defineConfig({
         },
       },
       filter: page => {
-        if (config.features?.showArchives === false && /\/archives\/?$/.test(page)) {
+        if (
+          config.features?.showArchives === false &&
+          /\/archives\/?$/.test(page)
+        ) {
           return false;
         }
         if (/\/(404|search)(\/|$)/.test(page)) {

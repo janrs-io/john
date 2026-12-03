@@ -29,7 +29,7 @@ description: "本项目为基于 Go/Grpc/kubernetes/Istio 开发微服务的最�
 
 在这一部分中，我们将创建 `pongservice` 微服务。
 
-***
+---
 
 # 前提
 
@@ -97,7 +97,7 @@ Jgrpc
 14 directories, 20 files
 ```
 
-***
+---
 
 # 开始
 
@@ -158,6 +158,7 @@ lint:
 deps:
   - buf.build/googleapis/googleapis
 ```
+
 请查看添加此依赖代码的原因:[https://github.com/grpc-ecosystem/grpc-gateway#3-external-configuration](https://github.com/grpc-ecosystem/grpc-gateway#3-external-configuration "Generate reverse-proxy using protoc-gen-grpc-gateway")
 
 添加依赖代码后完整的 `buf.yaml` 文件如下：
@@ -654,7 +655,7 @@ func main() {
 在 `pongservice` 目录下执行以下命令启动微服务：
 
 > **注意**
-> *在 `pongservice` 目录而不是 `pongservice/cmd` 目录中执行命令*
+> _在 `pongservice` 目录而不是 `pongservice/cmd` 目录中执行命令_
 
 ```bash
 go run cmd/main.go
@@ -687,4 +688,4 @@ Listening http server on port:9001
 
 在接下来的部分中，我们继续创建一个名为 `pingservice` 的微服务，并访问我们在这部分中创建的 `pongservice`。
 
-***
+---

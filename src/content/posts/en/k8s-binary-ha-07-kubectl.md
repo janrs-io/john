@@ -11,7 +11,7 @@ description: "Issuing an admin client certificate for kubectl, generating admin.
 > [!TIP]
 > Kubernetes Binary Deployment — Configuring `kubectl`
 
-***
+---
 
 # Configuring `kubectl`
 
@@ -22,6 +22,7 @@ description: "Issuing an admin client certificate for kubectl, generating admin.
 ### 1.1 Create the CSR and Sign the Certificate
 
 > [!NOTE]
+>
 > - `CN` (`admin`) sets the Kubernetes username (avoiding over-privileged `cluster-admin` naming if not needed).
 > - `O` (`system:masters`) sets the built-in Kubernetes superuser group.
 > - Client certificates do not require a `hosts` list.
@@ -193,4 +194,4 @@ EOF
 kubectl apply -f /etc/kubernetes/init_k8s_config/allow-kubectl-access-kube-apiserver-kubelet-apis.yaml
 ```
 
-***
+---

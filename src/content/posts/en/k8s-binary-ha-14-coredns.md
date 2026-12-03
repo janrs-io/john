@@ -12,7 +12,7 @@ description: "Deploying CoreDNS 1.10.0 as a systemd binary on worker nodes with 
 > [!TIP]
 > Kubernetes Binary Deployment — Deploying `CoreDNS`
 
-***
+---
 
 # Deploying `CoreDNS`
 
@@ -283,4 +283,4 @@ Address 1: 10.68.141.101
 
 Both external resolution and in-cluster service discovery work as expected.
 
-***
+---

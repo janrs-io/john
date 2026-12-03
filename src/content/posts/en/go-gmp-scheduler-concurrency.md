@@ -20,7 +20,7 @@ description: "Comparing processes, OS threads, and goroutines, followed by a dee
 
 **The key difference between a goroutine and an OS thread is who schedules it:** OS threads are scheduled by the kernel, whereas goroutines are scheduled in user space by Go's runtime scheduler.
 
-***
+---
 
 # Deep Dive
 
@@ -52,7 +52,7 @@ Because goroutines are user-space lightweight execution units multiplexed onto O
 - **Developer productivity**: Blocking I/O (files, network requests) can be written in straightforward synchronous-looking code while the runtime handles asynchronous multiplexing under the hood.
 - **Fast switching**: Switching goroutines happens in user space without timer interrupts or kernel syscalls.
 
-***
+---
 
 # The Go GMP Scheduler
 
@@ -137,4 +137,4 @@ func main() {
 
 The scheduler's lifecycle spans the entire lifetime of a Go program—initializing before `runtime.main` starts and terminating only when `runtime.main` exits.
 
-***
+---

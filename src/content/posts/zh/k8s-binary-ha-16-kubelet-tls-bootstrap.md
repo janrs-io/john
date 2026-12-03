@@ -10,11 +10,11 @@ description: "在前面的手动颁发证书教程中提到的，kubelet 是通�
 ---
 
 > [!TIP]
-> 二进制部署 `k8s` - 部署 `kubelet`   
+> 二进制部署 `k8s` - 部署 `kubelet`
 
 > `TLS Bootstrap` 引导证书方式
 
-***
+---
 
 # 部署 `kubelet`
 
@@ -22,47 +22,33 @@ description: "在前面的手动颁发证书教程中提到的，kubelet 是通�
 
 > [!NOTE]
 > 需要搞明白的是：`TLS Bootstrap` 是用来自动管理 `kube-apiserver` 为 `kubelet` 颁发的客户端 `client` 证书的。
->   
 
 > 前面两个手动颁发证书方式以及自动颁发证书方式是用来颁发 `kubelet` 的 `server` 证书的。
->   
 
->   
+>
 
 > 这里的区别也是绝大部分新手被绕晕的地方之一。
 
 官方文档地址：
-  
 
 (https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/bootstrap-tokens/)
-  
 
 (https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/)
-  
 
 (https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/authentication/#static-token-file)
-  
-
-  
 
 在前面的手动颁发证书教程中提到的，`kubelet` 是通过 `kubeconfig` 文件访问 `kube-apiserver` 服务的。
-  
 
 需要为每个节点创建 `system:node:<nodeName>` 的节点用户，并且需要手动设置 `kubeconfig`。
-  
 
 如果节点有几百个或者几千个，并且经常变动，那么管理难度可想而知。`k8s` 就提供了一个全自动的方式来管理 `kubelet` 的 `client`
 证书。
-  
 
 这个方式就是 `TLS Bootstrap` 引导证书方式。具体的工作流程直接查看上面的官方说明。
 
 ### 1-1.停止所有服务
 
 停止 `master` 上的三大组件的服务以及 `node` 节点上的 `kubelet` 以及 `kube-proxy` 服务
-  
-
-  
 
 停止 `master` 三大组件的服务
 
@@ -82,7 +68,6 @@ systemctl stop kube-proxy
 ### 1-2.删除 `kubelet.kubeconfig`
 
 删除 `kubelet` 节点上的 `kubelet.kubeconfig`。使用 `TLS Bootstrap` 机制会创建新的。并且跟原来的不一样。
-  
 
 如果不删除，检测到存在，会直接使用而不创建。从而导致鉴权失败，访问不了 `kube-apiserver`。
 
@@ -94,18 +79,14 @@ rm -rvf /etc/kubernetes/kubeconfig/kubelet.kubeconfig
 
 > [!NOTE]
 > 初次连接 `kube-apiserver` 需要提供简单的身份认证。
->   
 
 > 身份认证方式有很多种，这里使用静态令牌认证文件。即：`auth-token`。
->   
 
 > 格式为：`token,user,uid,"group1,group2,group3"`。多个 `group` 要加双引号，单个不能加。
->   
 
->   
+>
 
 > 该文件在哪里创建都可以，只要随机码至少是 `128` 位，文件格式为 `csv`，
->   
 
 > 并且保证 `master` 跟 `node` 的 `token` 一致就行。
 
@@ -115,16 +96,15 @@ rm -rvf /etc/kubernetes/kubeconfig/kubelet.kubeconfig
 head -c 16 /dev/urandom | od -An -t x | tr -d ' '
 ```
 
-*显示*
+_显示_
 
 ```text
 dafe33bc8fcdae7f9f16df53a95199fa
 ```
 
 创建 `auth-token.csv`
-  
 
-*复制上面生成的随机码*
+_复制上面生成的随机码_
 
 ```shell
 cat > /etc/kubernetes/config/auth-token.csv <<EOF
@@ -133,9 +113,8 @@ EOF
 ```
 
 分发到 `master` 节点
-  
 
-*在哪里创建都可以。只要保证两边的认证数据都一样就行。*
+_在哪里创建都可以。只要保证两边的认证数据都一样就行。_
 
 ```shell
 scp /etc/kubernetes/config/auth-token.csv root@172.16.222.121:/etc/kubernetes/config/ && \
@@ -214,7 +193,6 @@ kubectl config set-cluster bootstrap \
 ```
 
 设置 `kubelet-bootstrap` 认证参数
-  
 
 **此处的 `token` 指定的值就是上面生成的 `128` 位随机码。两者必须一致。**
 
@@ -277,9 +255,8 @@ systemctl start kube-proxy
 ```
 
 当 `kubelet` 启动后，查看服务状态，会显示以下一条信息
-  
 
-*该显示表示正在等待通过授权*
+_该显示表示正在等待通过授权_
 
 ```text
 "Waiting for client certificate to be issued"
@@ -294,9 +271,8 @@ kubectl get csr
 ```
 
 显示如下
-  
 
-*此时状态为 `Pending` ，正在等待批复授权*
+_此时状态为 `Pending` ，正在等待批复授权_
 
 ```text
 NAME                                                   AGE    SIGNERNAME                                    REQUESTOR           REQUESTEDDURATION   CONDITION
@@ -318,10 +294,8 @@ kubectl certificate deny node-csr-RGFX9jfBr_SP-0-yH5Dxl3deBooS3qaqmsH2vN9TGE0
 ### 1-11.检测
 
 当授权通过后，`kubeliet.kubeconfig` 已经生成。
-  
 
 文件位置为：`/etc/kubernetes/kubeconfig/kublet.kubeconfig`，打开文件可以看到已经配置了客户端证书。
-  
 
 证书位于：`--cert-dir` 参数指定的 `/etc/kubernetens/pki/kubelet/` 文件夹中。
 
@@ -349,7 +323,6 @@ users:
 ```
 
 当授权通过后，前面已经部署的所有 `pod` 将会继续调度到该 `node` 节点。
-  
 
 等待 `3-5` 分钟，`pod` 会慢慢的全部部署。部署后查看节点是否变成 `Ready`。
 
@@ -357,7 +330,7 @@ users:
 kubectl get nodes
 ```
 
-*显示状态已经变成 `Ready`*
+_显示状态已经变成 `Ready`_
 
 ```text
 NAME         STATUS   ROLES    AGE   VERSION
@@ -370,7 +343,7 @@ k8s-node01   Ready    <none>   34h   v1.23.9
 kubectl get pods -A
 ```
 
-*显示所有 `pod` 正常运行*
+_显示所有 `pod` 正常运行_
 
 ```text
 NAMESPACE          NAME                                       READY   STATUS    RESTARTS       AGE
@@ -422,7 +395,6 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/allow-auto-approve-kubelet-clie
 
 > [!NOTE]
 > 此处的自动轮换(自动续约)，只针对 `kube-apiserver` 颁发给 `kubelet` 的客户端 `client` 证书。
->   
 
 > `kubelet` 的服务端 `server` 证书也可以自动生成以及自动轮换。下面会讲解。
 
@@ -466,9 +438,8 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/allow-auto-renewal-kubelet-clie
 > `kubelet` 参数
 
 `kubelet` 需要添加一个参数标志开启客户端证书自动轮换。
-  
 
-*添加该参数的配置文件为：`/etc/kubernetes/config/kubelet.yaml`*
+_添加该参数的配置文件为：`/etc/kubernetes/config/kubelet.yaml`_
 
 ```yaml
 # 开启 kubelet 客户端 client 证书自动轮换
@@ -479,32 +450,24 @@ rotateCertificates: true
 
 > [!NOTE]
 > 注意区别上面的 `kubelet` 客户端 `client` 证书。
->   
 
 > 以及注意：`kubelet` 的 `server` 证书是不会自动颁发的，只有自动轮换的特性。
->   
 
->   
+>
 
 > 此处的区别官网文档也是没说的很明白，没有明确的表达出：`kube-apiserver` 或者 `kube-controller` 并不会自动颁发 `kubelet`
 > 的 `server` 证书。
->   
 
->   
+>
 
 > 不管是国内，还是国外。很多人被这一点绕晕了。具体问题描述查看两个博文地址：
->   
 
 > (https://discuss.kubernetes.io/t/how-to-enable-auto-csr-approval-for-kubelet-server-certificates/4495/2)
->   
 
 > (https://github.com/kubernetes/kubernetes/issues/73356)
 
 引导签名方式中， `kubelet` 的 `server` 证书是由 `client/sign` 的 `ca` 机构颁发的。区别于自签名中，是由 `kubelet`
 的 `ca` 机构颁发的。
-  
-
-  
 
 自动颁发 `kubelet` 的 `server` 证书需要开启以下参数标志
 
@@ -517,7 +480,7 @@ rotateCertificates: true
 
 > `kubele` 参数
 
-*添加该参数的配置文件为：`/etc/kubernetes/config/kubelet.yaml`*
+_添加该参数的配置文件为：`/etc/kubernetes/config/kubelet.yaml`_
 
 ```shell
 # 开启颁发 kubelet 服务端证书的标志
@@ -574,7 +537,7 @@ EOF
 kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.yaml
 ```
 
-***
+---
 
 ## 2.总结
 
@@ -583,7 +546,6 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.
 > - 初始引导的身份认证
 
 初始引导的身份认证常用的有两种，一种是 `auth token file` 的方式，也就是本文使用的方式。 另外一种是 `bootstrap token` 方式。
-  
 
 两者区别的地方有两个。一个是在配置 `bootstrap.kubeconfig` 的时候指定的 `token` 值的区别；一个是使用 `bootstrap token`
 方式需要创建 `secret`。
@@ -591,7 +553,6 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.
 > - 授权 `kubelet` 创建 `csr`
 
 在通过了初次引导认证后，还需要创建一个集群角色绑定到请求创建 `csr` 文件的用户组，本文设置的是 `system:bootstrappers`。
-  
 
 如果没有创建该集群角色的绑定，`kubelet`
 服务会启动后又失败。没有注意排查，会以为初始引导认证没通过，实际上已经通过初始认证了。但是由于没有创建 `csr` 的权限，又关闭了服务。
@@ -599,37 +560,21 @@ kubectl apply -f /etc/kubernetes/init_k8s_config/bind-create-kubelet-server-csr.
 > - 三者的区别
 
 在前面已经提到了。手动颁发证书方式跟自签名证书方式，这两个主要是针对 `kubelet` 服务端的 `server` 证书。
-  
 
 自签名证书是不是由 `kube-apiserver` 的 `ca` 机构颁发的，是由 `kubelet` 的 `ca` 机构颁发的。
-  
-
-  
 
 而 `TLS Bootstrap自动引导证书` 是针对 `kube-apiserver` 颁发给 `kubelet` 客户端的 `client` 证书。
-  
-
-  
 
 也就是说，`手动颁发证书/自签名证书` 跟 `TLS Bootstrap自动引导证书` 是无关的。很多人在这里绕晕了。
 
 > 开启 `kubelet` 的服务端 `server` 证书的自动轮换
 
 `kubelet` 的服务端 `server` 证书是可以通过配置参数标志来开启 `kube-apiserver` 为其自动轮换服务端 `server` 证书的。
-  
-
-  
 
 **注意：截止目前位置，并不会自动颁发。这个很多人，不仅国内，国外很多也蒙圈的。**
-  
-
-  
 
 但是 `k8s` 并没有自带的集群角色来授权自动轮换的操作，只提供了创建 `kubelet` 客户端 `client` 证书的角色。
-  
-
-  
 
 需要自己创建一个拥有可以启动轮换 `kubelet` 的 `server` 证书的角色并绑定到 `auth-token.csv` 中指定的用户组。
 
-***
+---

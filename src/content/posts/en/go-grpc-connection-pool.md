@@ -14,6 +14,7 @@ description: "Why naive per-request gRPC dialing fails under high concurrency, a
 ## The Problem with Naive gRPC Usage
 
 `gRPC` supports four core communication patterns:
+
 - Unary RPC (request-response)
 - Client-side streaming
 - Server-side streaming
@@ -48,6 +49,7 @@ Since `gRPC` runs over `TCP`, every new connection incurs a TCP three-way handsh
 ## Designing the Connection Pool
 
 When building a gRPC client pool, consider three key questions:
+
 - Does the pool support dynamic scaling (growing/shrinking)?
 - Are idle connections closed after a timeout or kept alive?
 - What happens when the pool reaches `MaxActive` capacity?
@@ -225,6 +227,7 @@ func (p *pool) Get() (Conn, error) {
 ```
 
 How `Get()` handles concurrency:
+
 1. Increments the reference counter; if within `current * MaxConcurrentStreams`, round-robins across existing pooled connections lock-free.
 2. If the pool is already at `MaxActive`, either reuses an existing connection (`Reuse: true`) or dials a one-off connection (`once: true`) that closes on `Close()`.
 3. Otherwise, acquires the write lock and doubles the active pool size (capped at `MaxActive`). Shrinking can similarly be triggered when `nextRef` drops below a threshold (e.g., 10% of active capacity).

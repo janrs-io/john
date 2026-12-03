@@ -161,6 +161,7 @@ openssl rand -hex 4
 ```
 
 请记好这 4 个值：
+
 - **`UUID`**：填在服务端 `clients.id` 和客户端节点里；
 - **`PrivateKey`**：**仅填在服务端** `privateKey` 中，切勿泄露；
 - **`PublicKey`**：**仅填在客户端** `pbk` 参数中；
@@ -254,6 +255,7 @@ vless://<你的UUID>@<你的服务器IP>:<XRAY_PORT>?security=reality&encryption
 ```
 
 ### 日常使用推荐设置
+
 1. **路由模式**：选择 **`按规则分流（Rule Mode）`**，确保本地直连流量不绕路，仅需要加密传输的特定开发与研究流量走加密隧道。
 2. **终端与命令行接管**：如果需要让 `git`、`curl`、`docker` 等命令行工具按规则走加密通道，可在合规前提下开启客户端的 **TUN 虚拟网卡模式**。
 

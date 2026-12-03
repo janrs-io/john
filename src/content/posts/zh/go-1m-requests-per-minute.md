@@ -12,7 +12,7 @@ description: "在我设计一个分析系统中，我们公司的目标是能够
 ---
 
 > [!NOTE] 原文出处与版权说明
-> 本文译自 **Marcio Castilho** 于 2015 年 7 月发表的经典 Go 高并发架构实战文章：[*Handling 1 Million Requests per Minute with Golang*](http://marcio.io/2015/07/handling-1-million-requests-per-minute-with-golang/)（marcio.io）。中文版由 John Yang 整理翻译并收录于技术笔记。
+> 本文译自 **Marcio Castilho** 于 2015 年 7 月发表的经典 Go 高并发架构实战文章：[_Handling 1 Million Requests per Minute with Golang_](http://marcio.io/2015/07/handling-1-million-requests-per-minute-with-golang/)（marcio.io）。中文版由 John Yang 整理翻译并收录于技术笔记。
 
 # 面临的问题
 
@@ -308,4 +308,4 @@ var (
 
 可以看出利用 Elasticbeanstalk 自动缩放的强大功能以及 Golang 提供的开箱即用的高效和简单的并发方法，就可以构建出一个高性能的处理程序。
 
-***
+---
