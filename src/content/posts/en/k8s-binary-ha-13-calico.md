@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (13/18) — Deploying Cal
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:18:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Networking

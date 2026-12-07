@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2026-11-27T13:30:00+08:00
 featured: true
+category: edge-devops
 tags:
   - DevOps
   - Docker

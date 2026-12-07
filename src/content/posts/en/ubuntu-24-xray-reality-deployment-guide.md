@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2026-11-20T12:00:00Z
 featured: true
+category: linux-network
 tags:
   - DevOps
   - Networking

@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2023-03-02T10:39:00Z
 featured: true
+category: backend-go
 tags:
   - Go
   - gRPC

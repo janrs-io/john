@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群教程系列十一
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:17:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "在 node 节点上，kubelet 是需要对外提供服务的。在 k8s 中，调用 kubelet 服务的也只有 kube-apiserver。 所以，kubelet 可以拥有自身的 ca 签发机构。 kubelet 自身作为服务，需要生成自身的 server 证书。 并且 kube-apiserver..."

@@ -3,6 +3,7 @@ title: "RBAC是什么？怎么实现RBAC ?附表结构"
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-04-02T16:04:00Z
+category: backend-go
 tags:
   - Security
   - Architecture

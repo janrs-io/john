@@ -4,6 +4,7 @@ export default {
   nav: {
     home: "首页",
     posts: "文章",
+    categories: "分类",
     tags: "标签",
     about: "关于",
     archives: "归档",
@@ -44,6 +45,13 @@ export default {
 
     tagsTitle: "标签",
     tagsDesc: "文章中使用的全部技术标签。",
+
+    categoryTitle: "分类",
+    categoryDesc: "该分类下的全部技术文章：",
+
+    categoriesTitle: "文章分类",
+    categoriesDesc: "按技术领域浏览全部文章。",
+    allCategories: "全部分类",
 
     postsTitle: "文章",
     postsDesc: "全部技术笔记与架构实践。",

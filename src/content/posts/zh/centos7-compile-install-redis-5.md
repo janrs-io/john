@@ -3,6 +3,7 @@ title: "CentOS7下编译安装redis-5.0.9"
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-04-03T07:26:00Z
+category: linux-network
 tags:
   - Linux
   - Redis

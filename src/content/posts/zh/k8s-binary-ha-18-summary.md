@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群教程系列十八
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:19:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "这一通二进制部署撸下来，其实可以看出，ssl 证书并不复杂。 ssl 的基本概念就是 ca 签发机构和单向认证/双向认证。 在 k8s 中，难的不是 ssl 证书。难的是了解整个 k8s 的运行机制。 k8s 除了需要 ssl 证书认证之外，还创建了一套鉴权机制。常用的 RBAC 鉴权通过在 ssl 证..."

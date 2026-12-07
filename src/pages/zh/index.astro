@@ -7,195 +7,314 @@ import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import { getCategoriesWithCount } from "@/utils/categories";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { socials, posts: postsConfig } = config;
+const { posts: postsConfig } = config;
 
-const locale = Astro.currentLocale ?? "zh";
+const locale = "zh";
 const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
-const sortedPosts = getSortedPosts(posts, "zh");
+const sortedPosts = getSortedPosts(posts, locale);
+const categories = getCategoriesWithCount(
+  posts.filter(({ data }) => !data.draft && data.lang === locale)
+);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
-const zhDescription =
-  "10+ 年软件工程与系统架构经验——专注于高并发 Go 后端服务、裸金属 Kubernetes 高可用集群、Linux 底层网络与现代全栈边缘平台。";
 
-const zhHomeStructuredData = JSON.stringify({
+const homeStructuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
       "@id": `${config.site.url}zh/#website`,
       url: `${config.site.url}zh/`,
-      name: "杨建勇 (John Yang)",
-      description: zhDescription,
+      name: config.site.title,
+      description: config.site.description,
       inLanguage: "zh-CN",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${config.site.url}zh/search/?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@type": "Person",
-      "@id": `${config.site.url}#person`,
-      name: "杨建勇 (John Yang)",
-      url: `${config.site.url}zh/about/`,
-      jobTitle: "高级软件工程师 · 系统架构师",
-      sameAs: config.socials.map(s => s.url),
     },
   ],
 }).replace(/</g, "\\u003c");
 ---
 
-<Layout title="杨建勇 | 高级软件工程师与系统架构师" description={zhDescription}>
+<Layout>
   <Fragment slot="head">
     <script
       type="application/ld+json"
       is:inline
-      set:html={zhHomeStructuredData}
+      set:html={homeStructuredData}
     />
   </Fragment>
   <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
-  >
-    <section id="hero" class="border-border border-b pt-10 pb-10">
-      <div
-        class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div class="flex items-center gap-5">
-          <Image
-            src={johnAvatar}
-            alt="杨建勇"
-            width={96}
-            height={96}
-            class="border-border h-20 w-20 shrink-0 rounded-2xl border object-cover shadow-md sm:h-24 sm:w-24"
-          />
-          <div>
-            <p
-              class="text-accent mb-1 text-xs font-semibold tracking-widest uppercase"
+  <main id="main-content" data-layout="index" data-home-path={homePath}>
+    <section
+      class="bg-tech-grid border-border relative overflow-hidden border-b"
+    >
+      <div class="app-layout py-14 sm:py-20">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div
+              class="border-accent/30 bg-accent/10 text-accent inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold tracking-wide"
             >
-              高级软件工程师 · 系统架构师
-            </p>
-            <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
-              你好，我是杨建勇
+              <span class="bg-accent h-2 w-2 rounded-full"></span>
+              <span>企业级后端 · 云原生 · 全栈边缘架构</span>
+            </div>
+
+            <h1
+              class="text-foreground mt-5 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+            >
+              构建高可用、可扩展的
+              <span class="text-accent block">生产级技术架构</span>
             </h1>
+
+            <p
+              class="text-muted-foreground mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
+            >
+              10+ 年资深软件工程师与架构实践者，专注 Go 高并发服务、裸金属
+              Kubernetes 高可用集群、Linux 内核调优与现代全栈边缘交付。
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href={getRelativeLocaleUrl(locale, "categories")}
+                class="bg-accent text-accent-foreground inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold shadow-sm transition hover:opacity-90"
+              >
+                浏览技术领域
+                <IconArrowRight class="inline-block h-4 w-4" />
+              </a>
+              <LinkButton
+                href={getRelativeLocaleUrl(locale, "about")}
+                class="border-border bg-background hover:border-accent/50 inline-flex items-center rounded-xl border px-6 py-3 text-sm font-semibold transition"
+              >
+                关于与工程履历
+              </LinkButton>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div
+              class="border-border bg-muted/85 rounded-2xl border p-6 shadow-lg backdrop-blur-sm"
+            >
+              <div class="border-border flex items-center gap-4 border-b pb-5">
+                <Image
+                  src={johnAvatar}
+                  alt="John Yang"
+                  width={72}
+                  height={72}
+                  class="border-border h-14 w-14 shrink-0 rounded-xl border object-cover"
+                />
+                <div>
+                  <div class="text-foreground text-base font-bold">
+                    杨建勇 (John Yang)
+                  </div>
+                  <div class="text-muted-foreground text-xs font-medium">
+                    技术栈与交付矩阵
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <div
+                  class="border-border bg-background/90 rounded-xl border p-3.5"
+                >
+                  <div
+                    class="text-accent text-xs font-semibold tracking-wider uppercase"
+                  >
+                    Backend & RPC
+                  </div>
+                  <div class="text-foreground mt-1 text-sm font-medium">
+                    Go · Gin · gRPC · PostgreSQL · Redis
+                  </div>
+                </div>
+                <div
+                  class="border-border bg-background/90 rounded-xl border p-3.5"
+                >
+                  <div
+                    class="text-accent text-xs font-semibold tracking-wider uppercase"
+                  >
+                    Cloud Native
+                  </div>
+                  <div class="text-foreground mt-1 text-sm font-medium">
+                    Kubernetes Binary HA · Istio · Jaeger
+                  </div>
+                </div>
+                <div
+                  class="border-border bg-background/90 rounded-xl border p-3.5"
+                >
+                  <div
+                    class="text-accent text-xs font-semibold tracking-wider uppercase"
+                  >
+                    Systems & Net
+                  </div>
+                  <div class="text-foreground mt-1 text-sm font-medium">
+                    Linux epoll · iptables · Xray · TLS
+                  </div>
+                </div>
+                <div
+                  class="border-border bg-background/90 rounded-xl border p-3.5"
+                >
+                  <div
+                    class="text-accent text-xs font-semibold tracking-wider uppercase"
+                  >
+                    Edge & Web
+                  </div>
+                  <div class="text-foreground mt-1 text-sm font-medium">
+                    Cloudflare Workers/D1 · Astro · Next.js
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div
+            class="border-border bg-background rounded-2xl border p-5 shadow-xs"
+          >
+            <div
+              class="text-accent text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
+              10+ 年
+            </div>
+            <div
+              class="text-muted-foreground mt-1 text-xs font-medium sm:text-sm"
+            >
+              一线架构与工程实战
+            </div>
+          </div>
+          <div
+            class="border-border bg-background rounded-2xl border p-5 shadow-xs"
+          >
+            <div
+              class="text-accent text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
+              40+ 篇
+            </div>
+            <div
+              class="text-muted-foreground mt-1 text-xs font-medium sm:text-sm"
+            >
+              深度实战与排障方案
+            </div>
+          </div>
+          <div
+            class="border-border bg-background rounded-2xl border p-5 shadow-xs"
+          >
+            <div
+              class="text-accent text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
+              5 大领域
+            </div>
+            <div
+              class="text-muted-foreground mt-1 text-xs font-medium sm:text-sm"
+            >
+              全栈覆盖基础设施到边缘
+            </div>
+          </div>
+          <div
+            class="border-border bg-background rounded-2xl border p-5 shadow-xs"
+          >
+            <div
+              class="text-accent text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
+              99.99%
+            </div>
+            <div
+              class="text-muted-foreground mt-1 text-xs font-medium sm:text-sm"
+            >
+              高可用集群与服务设计
+            </div>
           </div>
         </div>
       </div>
-
-      <p
-        class="text-foreground/90 mt-6 max-w-3xl text-base leading-relaxed sm:text-lg"
-      >
-        10+ 年软件工程与系统架构经验——专注于高并发 Go 后端服务、裸金属
-        Kubernetes 高可用集群、Linux
-        底层网络与系统调优，以及现代全栈与边缘计算平台（Next.js、React、Astro、PostgreSQL、Cloudflare）。
-      </p>
-
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a
-          href={getRelativeLocaleUrl("zh", "posts")}
-          class="bg-accent text-accent-foreground inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-90"
-        >
-          阅读技术笔记
-          <IconArrowRight class="inline-block h-4 w-4" />
-        </a>
-        <LinkButton
-          href={getRelativeLocaleUrl("zh", "about")}
-          class="border-border bg-muted/60 hover:border-accent/50 inline-flex items-center rounded-lg border px-5 py-2.5 text-sm font-medium transition"
-        >
-          关于我与工程经历
-        </LinkButton>
-      </div>
-
-      {
-        socials.length > 0 && (
-          <div class="text-muted-foreground mt-6 flex items-center gap-2 text-sm">
-            <span class="whitespace-nowrap">{t.home.socialLinks}：</span>
-            <Socials />
-          </div>
-        )
-      }
     </section>
 
-    <section id="expertise" class="border-border border-b py-10">
-      <div class="mb-6 flex items-baseline justify-between">
-        <h2 class="text-2xl font-bold tracking-tight">核心工程能力</h2>
-        <span class="text-muted-foreground text-xs tracking-wider uppercase">
-          Engineering Stack
-        </span>
+    <section class="app-layout py-14 sm:py-16">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <h2
+            class="text-foreground text-2xl font-bold tracking-tight sm:text-3xl"
+          >
+            核心技术领域与方案
+          </h2>
+          <p class="text-muted-foreground mt-1.5 text-sm sm:text-base">
+            按系统层级快速检索生产级架构文档与实践指南
+          </p>
+        </div>
+        <a
+          href={getRelativeLocaleUrl(locale, "categories")}
+          class="text-accent text-sm font-semibold hover:underline"
+        >
+          {t.pages.allCategories} →
+        </a>
       </div>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div
-          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
-        >
-          <h3 class="text-base font-semibold">后端与高并发架构</h3>
-          <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Go（Gin、gRPC、pgx、sqlc）、PostgreSQL、动态 RBAC
-            与行级权限隔离、乐观锁/原子锁、Single-Flight
-            请求合并与单二进制交付。
-          </p>
-        </div>
-        <div
-          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
-        >
-          <h3 class="text-base font-semibold">云原生与 Linux 基础设施</h3>
-          <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            裸金属二进制部署 Kubernetes 高可用集群、Istio 服务网格、Linux 内核与
-            epoll 网络调优、Docker 及自托管运维体系。
-          </p>
-        </div>
-        <div
-          class="border-border bg-muted/40 hover:border-accent/40 rounded-xl border p-5 transition"
-        >
-          <h3 class="text-base font-semibold">现代全栈与边缘系统</h3>
-          <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Next.js、React、TypeScript、Astro、Tailwind CSS、Cloudflare Pages /
-            Workers / D1 / R2、多语言 i18n/SEO 与企业级系统集成。
-          </p>
-        </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          categories.map(cat => (
+            <a
+              href={getRelativeLocaleUrl(locale, `categories/${cat.slug}`)}
+              class="group border-border bg-muted/40 hover:border-accent/50 hover:bg-background flex flex-col justify-between rounded-2xl border p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="border-accent/30 bg-accent/10 text-accent rounded-lg border px-2.5 py-1 text-xs font-bold">
+                    {cat.count} 篇方案
+                  </span>
+                  <span class="text-muted-foreground group-hover:text-accent text-sm transition">
+                    →
+                  </span>
+                </div>
+                <h3 class="text-foreground group-hover:text-accent mt-4 text-lg font-bold tracking-tight transition">
+                  {cat.label.zh}
+                </h3>
+                <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  {cat.description.zh}
+                </p>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </section>
 
     {
       featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
+        <section class="border-border bg-muted/25 border-y py-14 sm:py-16">
+          <div class="app-layout">
+            <h2 class="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
+              精选深度方案
+            </h2>
+            <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {featuredPosts.slice(0, 6).map(data => (
+                <Card variant="h3" {...data} />
+              ))}
+            </ul>
+          </div>
         </section>
       )
     }
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
+        <section class="app-layout py-14 sm:py-16">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
+              最新技术洞察
+            </h2>
+            <LinkButton
+              href={getRelativeLocaleUrl(locale, "posts")}
+              class="text-accent text-sm font-semibold"
+            >
+              {t.home.allPosts}
+              <IconArrowRight class="inline-block h-4 w-4" />
+            </LinkButton>
+          </div>
+          <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {recentPosts.slice(0, postsConfig.perIndex).map(data => (
               <Card variant="h3" {...data} />
             ))}
@@ -204,12 +323,36 @@ const zhHomeStructuredData = JSON.stringify({
       )
     }
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
+    <section class="app-layout pb-6">
+      <div
+        class="border-border from-accent/10 via-muted/60 to-accent/5 flex flex-col items-start justify-between gap-6 rounded-2xl border bg-gradient-to-r p-8 sm:flex-row sm:items-center sm:p-10"
+      >
+        <div class="max-w-2xl">
+          <h2 class="text-foreground text-2xl font-bold tracking-tight">
+            需要高可用架构设计或全栈工程落地？
+          </h2>
+          <p
+            class="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base"
+          >
+            查阅完整的工程专栏与系统架构实践，或进一步了解我的技术背景与过往项目经验。
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-3">
+          <a
+            href={getRelativeLocaleUrl(locale, "posts")}
+            class="bg-accent text-accent-foreground rounded-xl px-5 py-2.5 text-sm font-semibold shadow-xs transition hover:opacity-90"
+          >
+            查看全部专栏
+          </a>
+          <a
+            href={getRelativeLocaleUrl(locale, "about")}
+            class="border-border bg-background hover:border-accent/50 rounded-xl border px-5 py-2.5 text-sm font-semibold transition"
+          >
+            查看个人履历
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>

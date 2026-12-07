@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群教程系列四 -�
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:12:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - etcd

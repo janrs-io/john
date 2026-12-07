@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群教程系列十五
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:18:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "自签名其实就是手动颁发证书的自动化。自签名颁发证书也是由 kubelet 的 ca 机构颁发的。 在 /etc/kubernetes/config/kubelet.yaml 配置文件中，不需要指定以下参数： kubelet 启动后会自动生成服务端证书存放在参数 --cert-dir 指定的文件夹位置。"

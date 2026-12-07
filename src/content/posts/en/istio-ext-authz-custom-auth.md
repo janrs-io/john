@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2023-06-01T05:39:00Z
 featured: true
+category: kubernetes
 tags:
   - Istio
   - Kubernetes

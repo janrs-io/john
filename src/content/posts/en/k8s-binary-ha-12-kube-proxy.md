@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (12/18) — Deploying kub
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:17:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Networking

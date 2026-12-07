@@ -3,6 +3,7 @@ title: "What Is RBAC and How to Implement It (with MySQL Schema)"
 author: "John Yang"
 lang: en
 pubDatetime: 2021-04-02T16:04:00Z
+category: backend-go
 tags:
   - Security
   - Architecture

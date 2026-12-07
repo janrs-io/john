@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (3/18) — Architecture &
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:13:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Architecture

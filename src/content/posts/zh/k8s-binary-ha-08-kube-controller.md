@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群系列教程八 - 
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:15:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "kube-controller-mangae 作为 kube-apiserver 的控制器，需要访问 kube-apiserver 的服务，所以需要 kube-apiserver 的 ca 机构为其签发客户端 client 证书。 这里 kube-controller 部署在 kube-apiserve..."

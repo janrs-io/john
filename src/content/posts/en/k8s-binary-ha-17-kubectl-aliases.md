@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (17/18) — Handy kubectl
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:19:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - DevOps

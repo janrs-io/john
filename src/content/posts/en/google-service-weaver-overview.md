@@ -3,6 +3,7 @@ title: "Google Releases Service Weaver: A Framework for Distributed Applications
 author: "John Yang"
 lang: en
 pubDatetime: 2023-03-07T01:50:00Z
+category: backend-go
 tags:
   - Go
   - Microservices

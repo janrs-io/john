@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群教程系列一 - 
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T03:01:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - DevOps

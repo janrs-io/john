@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (9/18) — Deploying kube
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:16:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Issuing the kube-scheduler client certificate, creating scheduler.kubeconfig, and deploying kube-scheduler with leader election on all 3 master nodes."

@@ -3,6 +3,7 @@ title: "Compiling and Installing Redis 5.0.9 on CentOS 7"
 author: "John Yang"
 lang: en
 pubDatetime: 2021-04-03T07:26:00Z
+category: linux-network
 tags:
   - Linux
   - Redis

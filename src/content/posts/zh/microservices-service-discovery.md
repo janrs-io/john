@@ -3,6 +3,7 @@ title: "什么是微服务？什么是服务注册与发现"
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-09-22T02:27:00Z
+category: backend-go
 tags:
   - Microservices
   - Architecture

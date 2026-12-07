@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (15/18) — kubelet Self-
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:18:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Switching kubelet from manual serving certificates to automatic self-signed serving certificates by removing tlsCertFile/tlsPrivateKeyFile and --kubelet-certificate-authority."

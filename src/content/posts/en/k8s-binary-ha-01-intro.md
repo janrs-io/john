@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (1/18) — Preface"
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T03:01:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - DevOps

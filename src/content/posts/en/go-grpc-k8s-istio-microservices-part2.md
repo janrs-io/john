@@ -3,6 +3,7 @@ title: "Microservices Best Practices with Go, gRPC, Kubernetes, and Istio — Pa
 author: "John Yang"
 lang: en
 pubDatetime: 2023-03-31T06:33:00Z
+category: kubernetes
 tags:
   - Go
   - gRPC

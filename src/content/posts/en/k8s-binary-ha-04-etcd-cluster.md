@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (4/18) — Deploying the 
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:12:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - etcd

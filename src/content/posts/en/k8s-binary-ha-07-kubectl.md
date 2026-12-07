@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (7/18) — Configuring ku
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:15:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Issuing an admin client certificate for kubectl, generating admin.kubeconfig across all 3 masters, verifying cluster access, and granting kubelet API permissions."

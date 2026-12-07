@@ -3,6 +3,7 @@ title: "What Is a CPU Really? Why Can It Perform Math?"
 author: "John Yang"
 lang: en
 pubDatetime: 2021-09-22T02:37:00Z
+category: architecture-ai
 tags:
   - Architecture
   - CS-Fundamentals

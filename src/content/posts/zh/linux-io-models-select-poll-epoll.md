@@ -3,6 +3,7 @@ title: "哪5种IO模型？什么是select/poll/epoll？同步异步阻塞非阻�
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-09-23T14:06:00Z
+category: linux-network
 tags:
   - Linux
   - Networking

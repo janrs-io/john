@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (5/18) — Server Initial
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:14:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Linux

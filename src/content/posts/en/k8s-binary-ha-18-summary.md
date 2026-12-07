@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (18/18) — Final Summary
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:19:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Wrapping up the 18-part Kubernetes binary HA cluster series: key takeaways on SSL/TLS CAs, kubelet certificate modes, HA VIPs, RBAC, and kubeconfig."

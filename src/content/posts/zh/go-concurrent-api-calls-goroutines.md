@@ -3,6 +3,7 @@ title: "用GoRoutines高性能同时进行多个Api调用"
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-03-02T11:59:00Z
+category: backend-go
 tags:
   - Go
   - Concurrency

@@ -3,6 +3,7 @@ title: "基于Go/Grpc/kubernetes/Istio开发微服务的最佳实践尝试 - 2/3
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-03-31T06:33:00Z
+category: kubernetes
 tags:
   - Go
   - gRPC

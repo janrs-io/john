@@ -3,6 +3,7 @@ title: "CPU到底是什么东西？它为什么能够执行数学运算？"
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-09-22T02:37:00Z
+category: architecture-ai
 tags:
   - Architecture
   - CS-Fundamentals

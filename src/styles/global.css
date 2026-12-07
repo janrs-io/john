@@ -23,7 +23,7 @@
 }
 
 @utility max-w-app {
-  @apply max-w-6xl;
+  @apply max-w-7xl;
 }
 
 @utility app-layout {
@@ -36,4 +36,19 @@
 
 :target {
   scroll-margin-block: 1rem;
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 45%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 45%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 36px 36px;
 }

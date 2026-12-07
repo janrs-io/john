@@ -3,6 +3,7 @@ title: "Goroutines vs. Threads vs. Processes and the Go GMP Scheduler"
 author: "John Yang"
 lang: en
 pubDatetime: 2023-06-01T05:50:00Z
+category: backend-go
 tags:
   - Go
   - Concurrency

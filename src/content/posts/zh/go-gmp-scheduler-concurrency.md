@@ -3,6 +3,7 @@ title: "Golang 协程/线程/进程 区别以及 GMP 详解"
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-06-01T05:50:00Z
+category: backend-go
 tags:
   - Go
   - Concurrency

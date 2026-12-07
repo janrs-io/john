@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (8/18) — Deploying kube
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:15:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Generating client certs, binding RBAC roles, creating controller.kubeconfig, and deploying kube-controller-manager with leader election across 3 masters."

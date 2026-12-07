@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPathsOptions } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import {
+  CATEGORIES,
+  getCategoryDescription,
+  getCategoryLabel,
+} from "@/utils/categories";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import config from "@/config";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => !data.draft && data.lang === "en"
+  );
+
+  return CATEGORIES.flatMap(cat => {
+    const catPosts = getSortedPosts(
+      posts.filter(({ data }) => data.category === cat.slug),
+      "en"
+    );
+
+    return paginate(catPosts, {
+      params: { category: cat.slug },
+      props: { categorySlug: cat.slug },
+      pageSize: config.posts.perPage,
+    });
+  });
+}
+
+const { page, categorySlug } = Astro.props;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const categoryLabel = getCategoryLabel(categorySlug, locale);
+const categoryDesc = getCategoryDescription(categorySlug, locale);
+---
+
+<Layout title={`${categoryLabel} | ${config.site.title}`}>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={categoryLabel} pageDesc={categoryDesc}>
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

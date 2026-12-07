@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (16/18) — kubelet TLS B
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:19:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Security

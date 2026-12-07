@@ -3,6 +3,7 @@ title: "The 5 I/O Models, select/poll/epoll, and Sync vs. Async & Blocking vs. N
 author: "John Yang"
 lang: en
 pubDatetime: 2021-09-23T14:06:00Z
+category: linux-network
 tags:
   - Linux
   - Networking

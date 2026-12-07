@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (11/18) — Deploying kub
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:17:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Installing Docker on worker nodes, issuing manual kubelet CA/server/client certificates, creating kubelet.kubeconfig, and joining the cluster."

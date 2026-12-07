@@ -3,6 +3,7 @@ title: "Go创建Grpc链接池"
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-03-02T10:39:00Z
+category: backend-go
 tags:
   - Go
   - gRPC

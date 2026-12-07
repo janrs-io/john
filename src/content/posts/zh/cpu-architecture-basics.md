@@ -3,6 +3,7 @@ title: "一篇简文让你明白CPU到底是什么？为什么能够实现计算
 author: "John Yang"
 lang: zh
 pubDatetime: 2021-04-01T14:30:00Z
+category: architecture-ai
 tags:
   - Architecture
   - CS-Fundamentals

@@ -4,6 +4,7 @@ author: "John Yang"
 lang: zh
 pubDatetime: 2026-11-28T09:45:00+08:00
 featured: true
+category: architecture-ai
 tags:
   - AI Engineering
   - Architecture

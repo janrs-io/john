@@ -4,6 +4,7 @@ export default {
   nav: {
     home: "Home",
     posts: "Posts",
+    categories: "Categories",
     tags: "Tags",
     about: "About",
     archives: "Archives",
@@ -44,6 +45,13 @@ export default {
 
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
+
+    categoryTitle: "Category",
+    categoryDesc: "All articles in",
+
+    categoriesTitle: "Categories",
+    categoriesDesc: "Browse technical articles organized by topic.",
+    allCategories: "All Categories",
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",

@@ -3,6 +3,7 @@ title: "Concurrent API Calls in Go with Goroutines"
 author: "John Yang"
 lang: en
 pubDatetime: 2023-03-02T11:59:00Z
+category: backend-go
 tags:
   - Go
   - Concurrency

@@ -5,6 +5,7 @@ lang: zh
 pubDatetime: 2026-11-17T10:00:00Z
 modDatetime: 2026-11-27T02:05:00Z
 featured: true
+category: linux-network
 tags:
   - DevOps
   - Networking

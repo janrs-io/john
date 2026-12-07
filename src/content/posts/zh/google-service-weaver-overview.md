@@ -3,6 +3,7 @@ title: "谷歌发布编写分布式应用的框架Service Weaver"
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-03-07T01:50:00Z
+category: backend-go
 tags:
   - Go
   - Microservices

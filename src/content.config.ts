@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { CATEGORY_SLUGS } from "@/utils/categories";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -16,6 +17,7 @@ const posts = defineCollection({
       lang: z.enum(["en", "zh"]).default("en"),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
+      category: z.enum(CATEGORY_SLUGS),
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),

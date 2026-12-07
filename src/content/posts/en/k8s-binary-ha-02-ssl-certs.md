@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (2/18) — SSL/TLS Certif
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:11:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Security

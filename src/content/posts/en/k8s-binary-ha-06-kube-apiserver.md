@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (6/18) — Deploying kube
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:14:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "Generating apiserver CA, server, and etcd client certificates, distributing Kubernetes server binaries, and running kube-apiserver across 3 master nodes."

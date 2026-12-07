@@ -3,6 +3,7 @@ title: "【实战加详解】二进制部署k8s高可用集群系列教程六 -�
 author: "John Yang"
 lang: zh
 pubDatetime: 2022-10-17T06:14:00Z
+category: kubernetes
 tags:
   - Kubernetes
 description: "分发 etcd-ca.pem 密钥给 kube-apiserver 分发 kube-apiserver 的 ca 根证书 分发 etcd 颁发给 kube-apiserver 的 client 证书 分发所有 kube-apiserver 的 server 证书 分发到每台 master 服务器"

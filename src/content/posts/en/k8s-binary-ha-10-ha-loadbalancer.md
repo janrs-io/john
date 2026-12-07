@@ -3,6 +3,7 @@ title: "Kubernetes Binary HA Cluster Deployment Series (10/18) — High Availabi
 author: "John Yang"
 lang: en
 pubDatetime: 2022-10-17T06:16:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - HA

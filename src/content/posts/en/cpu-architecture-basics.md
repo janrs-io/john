@@ -3,6 +3,7 @@ title: "A Short Guide to Understanding What a CPU Is and How It Computes"
 author: "John Yang"
 lang: en
 pubDatetime: 2021-04-01T14:30:00Z
+category: architecture-ai
 tags:
   - Architecture
   - CS-Fundamentals

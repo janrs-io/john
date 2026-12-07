@@ -3,6 +3,7 @@ title: "Distributed Tracing Infrastructure with Jaeger on Kubernetes"
 author: "John Yang"
 lang: en
 pubDatetime: 2023-03-02T14:49:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Observability

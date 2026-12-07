@@ -3,6 +3,7 @@ title: "在Kubernetes上使用Jaeger的分布式追踪基础设施"
 author: "John Yang"
 lang: zh
 pubDatetime: 2023-03-02T14:49:00Z
+category: kubernetes
 tags:
   - Kubernetes
   - Observability

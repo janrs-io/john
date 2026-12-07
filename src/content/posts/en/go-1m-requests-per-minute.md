@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2023-04-11T01:26:00Z
 featured: true
+category: backend-go
 tags:
   - Go
   - Concurrency

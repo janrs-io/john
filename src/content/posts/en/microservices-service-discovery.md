@@ -3,6 +3,7 @@ title: "What Are Microservices? Service Registration and Discovery Explained"
 author: "John Yang"
 lang: en
 pubDatetime: 2021-09-22T02:27:00Z
+category: backend-go
 tags:
   - Microservices
   - Architecture

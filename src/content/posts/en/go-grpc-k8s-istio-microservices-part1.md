@@ -4,6 +4,7 @@ author: "John Yang"
 lang: en
 pubDatetime: 2023-03-31T06:32:00Z
 featured: true
+category: kubernetes
 tags:
   - Go
   - gRPC
