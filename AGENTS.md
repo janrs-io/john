@@ -2,9 +2,9 @@
 
 ## 1. Development Environment & Single Source of Truth (Debian 13 VM)
 
-- **唯一代码真源**：本项目唯一开发与 Git 真源位于 `debian-dev`（Debian 13 `ext4`）`/opt/stacks/john`（已停用 Windows 侧同步，严禁在 Windows 本地修改）。
+- **唯一代码真源**：本项目唯一开发与 Git 真源位于 `home-vps`（Debian 13 `ext4`）`/opt/stacks/john`（已停用 Windows 侧同步，严禁在 Windows 本地修改）。
 - **连接与预览**：
-  - 人类通过 IDE `Remote-SSH` 连接 `debian-dev:/opt/stacks/john` 开发；
+  - 人类通过 IDE `Remote-SSH` 连接 `home-vps:/opt/stacks/john` 开发；
   - 容器 `john-web` 直接挂载 `/opt/stacks/john` 提供实时热更新预览（Vite / Astro Dev Server）。
 - **宿主机可用工具链**：
   - Node.js `v26.13.1` / npm `11.20.0`、`git`（已配 GitHub SSH）、`rg`、`fd`、`jq`、`ast-grep (sg)`、`agy` CLI（`/usr/local/bin/agy`）。
@@ -39,3 +39,11 @@
 3. **变更卡与一次性授权白名单**：任何写操作前必须先输出方案编号、目标、文件白名单、非目标、命令白名单、风险、验证方式与停止点，并以独立 `text` 代码块给出具体的 `确认执行方案X第N步`；授权仅限已批准的白名单范围，完成后即失效。
 4. **连续失败止损**：同一类报错、命令或构建校验连续修复 `2` 次仍未通过时，必须立即停止写入并汇报根因与上下文，严禁继续盲目试错。
 5. **单写入者边界（如启用 Codex + agy 协同）**：Codex 负责只读评审与独立验收，统一通过 `agy -p --mode accept-edits --model gemini-4-hydrogen-medium --effort medium --print-timeout 10m < prompt.txt` 调度 `agy` 执行写入，严禁手写 JS/Node 流式包装脚本。
+
+---
+
+## 5. RAG 优先检索、汇报与防膨胀规范
+
+1. **跨库写案例优先查 RAG（省 Token）**：将内部运维实录或工程方案脱敏改写为公开博客/作品集案例时，**优先调用 `rag` MCP 工具（`rag_search` 集合 `rakour_docs` 或 `janrs_code` + `rag_read`）**获取精确 `文件路径:行号` 后局部参考，严禁整仓盲搜。
+2. **如实汇报 RAG 状态**：每次回复末尾必须附带一行状态，如实汇报是否调用了 RAG 及工具实际返回的命中条数与最高相关度 `score`（严禁编造或估算）：`[RAG: 已调用 | 集合: ... | 命中: N 条 | 最高相关度: 0.xxxx]` 或 `[RAG: 未调用（原因：...）]`。
+3. **长对话防膨胀提醒**：单篇长文或功能收尾准备切换新任务时，主动提醒新开干净对话或执行 `/compact`，避免上下文滚雪球消耗 Token。
